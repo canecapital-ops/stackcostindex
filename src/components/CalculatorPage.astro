@@ -67,6 +67,20 @@ const sourceMap: Record<string, { label: string; url: string }[]> = {
   ],
 };
 
+const extraSources: Record<string, { label: string; url: string }[]> = {
+  'self-hosting-n8n-on-railway-cost': [
+    { label: 'Railway Pricing (per-second CPU, memory, volume & egress)', url: 'https://railway.com/pricing' },
+  ],
+  'ai-agent-stack-cost': [
+    { label: 'Railway Pricing (per-second CPU, memory, volume & egress)', url: 'https://railway.com/pricing' },
+    { label: 'Firecrawl Pricing', url: 'https://www.firecrawl.dev/pricing' },
+    { label: 'Qdrant Cloud Pricing (free tier)', url: 'https://qdrant.tech/pricing/' },
+    { label: 'Crawl4AI (open-source project)', url: 'https://github.com/unclecode/crawl4ai' },
+    { label: 'LangGraph (open-source project)', url: 'https://github.com/langchain-ai/langgraph' },
+  ],
+};
+const pageSources = [...sourceMap[item.category], ...(extraSources[item.slug] || [])];
+
 const clientPayload = {
   slug: item.slug,
   category: item.category,
@@ -145,9 +159,9 @@ const clientPayload = {
 
         <div style="display:flex; flex-direction:column; gap:20px;">
           <div class="card">
-            <h2 style="font-size: 1.2rem;">Verified Primary Sources (Dec 20, 2026)</h2>
+            <h2 style="font-size: 1.2rem;">Verified Primary Sources ({extraSources[item.slug] ? 'Dec 20–21, 2026' : 'Dec 20, 2026'})</h2>
             <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:0.9rem;">
-              {sourceMap[item.category].map((s) => (
+              {pageSources.map((s) => (
                 <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
               ))}
             </ul>
@@ -247,6 +261,41 @@ const clientPayload = {
         const base = billing === 'annual' ? match.annualMonthlyUsd : match.monthlyUsd;
         const mult = sites > match.sites || visits > match.visits ? Math.max(Math.ceil(sites / match.sites), Math.ceil(visits / match.visits)) : 1;
         return { monthlyUsd: +(base * mult).toFixed(2), planName: 'WP Engine ' + match.name + (mult > 1 ? ' x' + mult : '') };
+      }
+
+
+      // Railway & Firecrawl helpers (primary pricing pages checked Dec 21, 2026)
+      // Railway: CPU $0.00000772/vCPU/s, memory $0.00000386/GB/s, volumes $0.00000006/GB/s, egress $0.05/GB.
+      // Hobby $5/mo minimum incl. $5 usage; Pro $20/mo minimum incl. $20 usage. Month = 730 h = 2,628,000 s.
+      const RW_SEC = 730 * 3600;
+      function calcRailway(services, extra, egressGb, plan) {
+        const list = services.concat(extra ? [extra] : []);
+        let cpu = 0, mem = 0, vol = 0;
+        list.forEach((r) => {
+          cpu += (r.vcpu || 0) * 0.00000772 * RW_SEC;
+          mem += (r.ram || 0) * 0.00000386 * RW_SEC;
+          vol += (r.disk || 0) * 0.00000006 * RW_SEC;
+        });
+        const egr = (egressGb || 0) * 0.05;
+        const usage = cpu + mem + vol + egr;
+        const min = plan === 'pro' ? 20 : 5;
+        const billed = Math.max(min, usage);
+        return { cpu, mem, vol, egr, usage, billed, planLabel: 'Railway ' + (plan === 'pro' ? 'Pro' : 'Hobby'), planName: 'Railway ' + (plan === 'pro' ? 'Pro' : 'Hobby') + (usage < min ? ' (minimum)' : ' (usage)') };
+      }
+
+      // Firecrawl cloud: 1 credit = 1 scraped page. Free 1,000; Hobby 15,000 ($19 monthly / $16 annual);
+      // Standard 100,000 ($99 / $83); Growth 500,000 ($399 / $333); Scale 1,000,000 ($749 / $599).
+      function calcFirecrawl(pages, billing) {
+        const plans = [
+          { name: 'Firecrawl Free (1k credits)', credits: 1000, monthly: 0, annual: 0 },
+          { name: 'Firecrawl Hobby (15k credits)', credits: 15000, monthly: 19, annual: 16 },
+          { name: 'Firecrawl Standard (100k credits)', credits: 100000, monthly: 99, annual: 83 },
+          { name: 'Firecrawl Growth (500k credits)', credits: 500000, monthly: 399, annual: 333 },
+          { name: 'Firecrawl Scale (1M credits)', credits: 1000000, monthly: 749, annual: 599 },
+        ];
+        const m = plans.find((p) => p.credits >= pages);
+        if (!m) return { monthlyUsd: plans[plans.length - 1][billing === 'annual' ? 'annual' : 'monthly'], planName: 'Firecrawl Scale (over 1M credits: contact sales)' };
+        return { monthlyUsd: billing === 'annual' ? m.annual : m.monthly, planName: m.name };
       }
 
       // Dynamic UI builder per calculator
@@ -942,6 +991,154 @@ const clientPayload = {
               bars: hosts.map((h) => ({ label: h.name + ' Net Profit (' + h.margin + '% margin)', value: Math.max(0, h.profit), display: fmtUsd(h.profit) + '/mo', winner: h.name === best.name })),
               columns: ['Host', 'Matched Plan', 'Hosting COGS', 'Net Monthly Profit', 'Gross Margin'],
               rows: hosts.map((h) => [h.name, h.planName, fmtUsd(h.monthlyUsd), fmtUsd(h.profit), h.margin + '%']),
+            };
+          },
+        },
+
+        'self-hosting-n8n-on-railway-cost': {
+          presets: [
+            { label: 'Side project (2.5k runs)', values: { execs: 2500, steps: 6, vcpu: 0.5, ram: 1, disk: 1, pg: 'yes', plan: 'hobby', devOpsHrs: 0, billing: 'annual' } },
+            { label: 'Production (10k runs)', values: { execs: 10000, steps: 12, vcpu: 1, ram: 2, disk: 5, pg: 'yes', plan: 'hobby', devOpsHrs: 2, billing: 'annual' } },
+            { label: 'High volume (50k runs)', values: { execs: 50000, steps: 12, vcpu: 2, ram: 4, disk: 10, pg: 'yes', plan: 'pro', devOpsHrs: 4, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Workflow Executions', type: 'range', min: 500, max: 100000, step: 500, default: 10000 },
+            { key: 'steps', label: 'Avg Nodes / Steps per Execution (Make credits)', type: 'range', min: 2, max: 30, step: 1, default: 12 },
+            { key: 'vcpu', label: 'n8n on Railway: Avg Active vCPU', type: 'range', min: 0.1, max: 8, step: 0.1, default: 1, format: (v) => v.toFixed(1) + ' vCPU' },
+            { key: 'ram', label: 'n8n on Railway: Memory', type: 'range', min: 0.5, max: 16, step: 0.5, default: 2, format: (v) => v.toFixed(1) + ' GB' },
+            { key: 'disk', label: 'n8n Volume Storage', type: 'range', min: 0, max: 50, step: 1, default: 5, format: (v) => v + ' GB' },
+            { key: 'pg', label: 'Postgres Database on Railway', type: 'select', default: 'yes', options: [{ value: 'yes', label: 'Yes - add Postgres (0.25 vCPU, 0.5 GB, 5 GB volume)' }, { value: 'no', label: 'No - SQLite on the n8n volume' }] },
+            { key: 'egress', label: 'Monthly Egress', type: 'range', min: 0, max: 200, step: 5, default: 5, format: (v) => v + ' GB' },
+            { key: 'plan', label: 'Railway Plan', type: 'select', default: 'hobby', options: [{ value: 'hobby', label: 'Hobby ($5/mo minimum, incl. $5 usage)' }, { value: 'pro', label: 'Pro ($20/mo minimum, incl. $20 usage)' }] },
+            { key: 'devOpsHrs', label: 'Self-Hosted DevOps Hours / Mo', type: 'range', min: 0, max: 10, step: 0.5, default: 2, format: (v) => v + ' hrs ($90/hr)' },
+            { key: 'billing', label: 'n8n Cloud / Make Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+          ],
+          compute: (s) => {
+            const rw = calcRailway([{ vcpu: s.vcpu, ram: s.ram, disk: s.disk }], s.pg === 'yes' ? { vcpu: 0.25, ram: 0.5, disk: 5 } : null, s.egress, s.plan);
+            const ops = s.devOpsHrs * 90;
+            const selfTotal = rw.billed + ops;
+            const nc = calcN8nCloud(s.execs, s.billing);
+            const credits = s.execs * s.steps;
+            const mk = calcMake(credits, 'core', s.billing);
+            const opts = [
+              { name: 'n8n self-hosted on Railway', plan: rw.planName, infra: rw.billed, labor: ops },
+              { name: 'n8n Cloud', plan: nc.planName, infra: nc.monthlyUsd, labor: 0 },
+              { name: 'Make', plan: mk.planName, infra: mk.monthlyUsd, labor: 0 },
+            ].map((o) => ({ ...o, total: o.infra + o.labor }));
+            const best = opts.slice().sort((a, b) => a.total - b.total)[0];
+            return {
+              kpis: [
+                { label: 'Railway Usage (measured)', value: fmtUsd(rw.usage, 2), sub: rw.planLabel + ' · billed ' + fmtUsd(rw.billed, 2) + '/mo' },
+                { label: 'n8n on Railway + Ops', value: fmtUsd(selfTotal, 2), sub: fmtUsd(rw.billed, 2) + ' hosting + ' + fmtUsd(ops, 2) + ' ops' },
+                { label: 'n8n Cloud / Make', value: fmtUsd(nc.monthlyUsd, 2) + ' / ' + fmtUsd(mk.monthlyUsd, 2), sub: nc.planName + ' · ' + mk.planName },
+                { label: 'Lowest Monthly TCO', value: fmtUsd(best.total, 2), sub: best.name, highlight: true },
+              ],
+              bars: opts.map((o) => ({ label: o.name + ' — ' + o.plan, value: o.total, display: fmtUsd(o.total, 2) + '/mo', winner: o === best })),
+              columns: ['Option', 'Plan / Sizing', 'Hosting / Subscription', 'Ops Labor', 'Total Monthly', '12-Month TCO'],
+              rows: opts.map((o) => [o.name, o.plan, fmtUsd(o.infra, 2), fmtUsd(o.labor, 2), fmtUsd(o.total, 2), fmtUsd(o.total * 12)])
+                .concat([['Railway usage detail', 'CPU ' + fmtUsd(rw.cpu, 2) + ' · RAM ' + fmtUsd(rw.mem, 2) + ' · Volume ' + fmtUsd(rw.vol, 2) + ' · Egress ' + fmtUsd(rw.egr, 2), fmtUsd(rw.usage, 2), '—', fmtUsd(rw.billed, 2), fmtUsd(rw.billed * 12)]]),
+            };
+          },
+        },
+
+        'zapier-vs-make-vs-n8n-pricing': {
+          presets: [
+            { label: 'Starter (3k runs, 4 steps)', values: { runs: 3000, steps: 4, billing: 'annual', zapTier: 'pro', makeTier: 'core' } },
+            { label: 'Growth (10k runs, 8 steps)', values: { runs: 10000, steps: 8, billing: 'annual', zapTier: 'pro', makeTier: 'core' } },
+            { label: 'Scale (40k runs, 10 steps)', values: { runs: 40000, steps: 10, billing: 'annual', zapTier: 'team', makeTier: 'pro' } },
+          ],
+          fields: [
+            { key: 'runs', label: 'Monthly Workflow Runs', type: 'range', min: 100, max: 60000, step: 100, default: 10000 },
+            { key: 'steps', label: 'Average Action Steps / Run', type: 'range', min: 1, max: 25, step: 1, default: 8 },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+            { key: 'zapTier', label: 'Zapier Plan Tier', type: 'select', default: 'pro', options: [{ value: 'pro', label: 'Zapier Professional' }, { value: 'team', label: 'Zapier Team' }] },
+            { key: 'makeTier', label: 'Make Plan Tier', type: 'select', default: 'core', options: [{ value: 'core', label: 'Make Core' }, { value: 'pro', label: 'Make Pro' }, { value: 'teams', label: 'Make Teams' }] },
+          ],
+          compute: (s) => {
+            const actions = s.runs * s.steps;
+            const zp = calcZapier(actions, s.zapTier, s.billing);
+            const mk = calcMake(actions, s.makeTier, s.billing);
+            const nc = calcN8nCloud(s.runs, s.billing);
+            const all = [
+              { name: 'Zapier', units: fmtNum(actions) + ' tasks', ...zp },
+              { name: 'Make', units: fmtNum(actions) + ' credits', ...mk },
+              { name: 'n8n Cloud', units: fmtNum(s.runs) + ' executions', ...nc },
+            ].sort((a, b) => a.monthlyUsd - b.monthlyUsd);
+            const best = all[0];
+            const worst = all[all.length - 1];
+            return {
+              kpis: [
+                { label: 'Zapier Tasks / Make Credits', value: fmtNum(actions), sub: fmtNum(s.runs) + ' runs x ' + s.steps + ' steps' },
+                { label: 'n8n Executions', value: fmtNum(s.runs), sub: 'Unlimited steps per execution' },
+                { label: 'Lowest Monthly', value: fmtUsd(best.monthlyUsd, 2), sub: best.name + ' · ' + best.planName, highlight: true },
+                { label: 'Annual Spread', value: fmtUsd((worst.monthlyUsd - best.monthlyUsd) * 12), sub: worst.name + ' vs ' + best.name },
+              ],
+              bars: all.map((x, i) => ({ label: x.name + ' — ' + x.planName, value: x.monthlyUsd, display: fmtUsd(x.monthlyUsd, 2) + '/mo', winner: i === 0 })),
+              columns: ['Platform', 'Billing Units / Mo', 'Recommended Tier', 'Monthly Cost', '12-Month Cost', 'Cost / 1k Runs'],
+              rows: all.map((x) => [x.name, x.units, x.planName, fmtUsd(x.monthlyUsd, 2), fmtUsd(x.monthlyUsd * 12), fmtUsd((x.monthlyUsd / s.runs) * 1000, 2)]),
+            };
+          },
+        },
+
+        'ai-agent-stack-cost': {
+          presets: [
+            { label: 'Solo builder (2.5k runs)', values: { execs: 2500, steps: 8, pages: 5000, n8nSize: 'small', crawlSize: 'small', qdSize: 'small', lgSize: 'none', plan: 'hobby', devOpsHrs: 1, billing: 'annual' } },
+            { label: 'Startup agent team (10k runs)', values: { execs: 10000, steps: 12, pages: 50000, n8nSize: 'medium', crawlSize: 'medium', qdSize: 'medium', lgSize: 'small', plan: 'hobby', devOpsHrs: 3, billing: 'annual' } },
+            { label: 'Scale (50k runs)', values: { execs: 50000, steps: 12, pages: 250000, n8nSize: 'large', crawlSize: 'large', qdSize: 'large', lgSize: 'medium', plan: 'pro', devOpsHrs: 6, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Agent / Workflow Runs', type: 'range', min: 500, max: 100000, step: 500, default: 10000 },
+            { key: 'steps', label: 'Avg Steps per Run (Make credits)', type: 'range', min: 2, max: 30, step: 1, default: 12 },
+            { key: 'pages', label: 'Web Pages Crawled / Scraped per Month', type: 'range', min: 0, max: 500000, step: 1000, default: 50000 },
+            { key: 'n8nSize', label: 'n8n Service Size on Railway', type: 'select', default: 'medium', options: [{ value: 'small', label: 'Small - 0.5 vCPU / 1 GB / 1 GB volume' }, { value: 'medium', label: 'Medium - 1 vCPU / 2 GB / 5 GB volume' }, { value: 'large', label: 'Large - 2 vCPU / 4 GB / 10 GB volume' }] },
+            { key: 'crawlSize', label: 'Crawl4AI Service Size on Railway', type: 'select', default: 'medium', options: [{ value: 'none', label: 'Not used' }, { value: 'small', label: 'Small - 0.5 vCPU / 1 GB' }, { value: 'medium', label: 'Medium - 1 vCPU / 2 GB' }, { value: 'large', label: 'Large - 2 vCPU / 4 GB' }] },
+            { key: 'qdSize', label: 'Qdrant Vector DB Size on Railway', type: 'select', default: 'medium', options: [{ value: 'none', label: 'Not used' }, { value: 'small', label: 'Small - 0.25 vCPU / 1 GB / 4 GB volume' }, { value: 'medium', label: 'Medium - 0.5 vCPU / 2 GB / 10 GB volume' }, { value: 'large', label: 'Large - 1 vCPU / 4 GB / 20 GB volume' }] },
+            { key: 'lgSize', label: 'LangGraph App / Agent Server Size on Railway', type: 'select', default: 'small', options: [{ value: 'none', label: 'Not used (agents run inside n8n)' }, { value: 'small', label: 'Small - 0.5 vCPU / 1 GB' }, { value: 'medium', label: 'Medium - 1 vCPU / 2 GB' }] },
+            { key: 'plan', label: 'Railway Plan', type: 'select', default: 'hobby', options: [{ value: 'hobby', label: 'Hobby ($5/mo minimum, incl. $5 usage)' }, { value: 'pro', label: 'Pro ($20/mo minimum, incl. $20 usage)' }] },
+            { key: 'devOpsHrs', label: 'Self-Hosted DevOps Hours / Mo', type: 'range', min: 0, max: 12, step: 0.5, default: 3, format: (v) => v + ' hrs ($90/hr)' },
+            { key: 'billing', label: 'Managed Plans Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+          ],
+          compute: (s) => {
+            const SZ = {
+              n8n: { small: { vcpu: 0.5, ram: 1, disk: 1 }, medium: { vcpu: 1, ram: 2, disk: 5 }, large: { vcpu: 2, ram: 4, disk: 10 } },
+              crawl: { none: null, small: { vcpu: 0.5, ram: 1, disk: 0 }, medium: { vcpu: 1, ram: 2, disk: 0 }, large: { vcpu: 2, ram: 4, disk: 0 } },
+              qd: { none: null, small: { vcpu: 0.25, ram: 1, disk: 4 }, medium: { vcpu: 0.5, ram: 2, disk: 10 }, large: { vcpu: 1, ram: 4, disk: 20 } },
+              lg: { none: null, small: { vcpu: 0.5, ram: 1, disk: 0 }, medium: { vcpu: 1, ram: 2, disk: 0 } },
+            };
+            const parts = [
+              { name: 'n8n (Community Edition)', r: SZ.n8n[s.n8nSize] },
+              { name: 'Crawl4AI', r: SZ.crawl[s.crawlSize] },
+              { name: 'Qdrant (OSS)', r: SZ.qd[s.qdSize] },
+              { name: 'LangGraph app', r: SZ.lg[s.lgSize] },
+            ].filter((p) => p.r);
+            const rw = calcRailway(parts.map((p) => p.r), null, 5, s.plan);
+            const ops = s.devOpsHrs * 90;
+            const selfTotal = rw.billed + ops;
+            const fc = calcFirecrawl(s.pages, s.billing);
+            const nc = calcN8nCloud(s.execs, s.billing);
+            const mk = calcMake(s.execs * s.steps, 'core', s.billing);
+            const managedN8n = nc.monthlyUsd + fc.monthlyUsd;
+            const managedMake = mk.monthlyUsd + fc.monthlyUsd;
+            const rowsAll = [
+              { name: 'Self-hosted OSS stack on Railway', plan: parts.map((p) => p.name).join(' + '), infra: rw.billed, labor: ops },
+              { name: 'n8n Cloud + Firecrawl', plan: nc.planName + ' + ' + fc.planName, infra: managedN8n, labor: 0 },
+              { name: 'Make + Firecrawl', plan: mk.planName + ' + ' + fc.planName, infra: managedMake, labor: 0 },
+            ].map((o) => ({ ...o, total: o.infra + o.labor }));
+            const best = rowsAll.slice().sort((a, b) => a.total - b.total)[0];
+            return {
+              kpis: [
+                { label: 'Railway Stack Hosting', value: fmtUsd(rw.billed, 2), sub: rw.planLabel + ' · usage ' + fmtUsd(rw.usage, 2) },
+                { label: 'OSS Stack + Ops', value: fmtUsd(selfTotal, 2), sub: s.devOpsHrs + ' hrs x $90 = ' + fmtUsd(ops) },
+                { label: 'Firecrawl Cloud', value: fmtUsd(fc.monthlyUsd, 2), sub: fc.planName },
+                { label: 'Lowest Monthly TCO', value: fmtUsd(best.total, 2), sub: best.name, highlight: true },
+              ],
+              bars: rowsAll.map((o) => ({ label: o.name, value: o.total, display: fmtUsd(o.total, 2) + '/mo', winner: o === best })),
+              columns: ['Stack', 'Components / Plans', 'Hosting / Subscriptions', 'Ops Labor', 'Total Monthly', '12-Month TCO'],
+              rows: rowsAll.map((o) => [o.name, o.plan, fmtUsd(o.infra, 2), fmtUsd(o.labor, 2), fmtUsd(o.total, 2), fmtUsd(o.total * 12)])
+                .concat(parts.map((p) => {
+                  const one = calcRailway([p.r], null, 0, 'hobby');
+                  return ['  ↳ ' + p.name + ' (Railway usage)', p.r.vcpu + ' vCPU · ' + p.r.ram + ' GB RAM · ' + (p.r.disk || 0) + ' GB volume', fmtUsd(one.usage, 2), '—', '—', '—'];
+                })),
             };
           },
         },

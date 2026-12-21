@@ -450,6 +450,9 @@ Suggested citation: StackCostIndex (2026). StackCostIndex AI, Automation & Cloud
 - Cloudways vs. WP Engine Cost Calculator (2026 Pricing) | StackCostIndex: https://stackcostindex.com/cloudways-vs-wp-engine-cost-calculator/
 - Managed WordPress Hosting TCO Calculator: Kinsta vs. Cloudways vs. WP Engine | StackCostIndex: https://stackcostindex.com/managed-wordpress-tco-calculator/
 - Agency WordPress Hosting Reseller Margin Calculator (2026) | StackCostIndex: https://stackcostindex.com/agency-hosting-reseller-margin-calculator/
+- Self-Hosting n8n on Railway Cost Calculator: n8n Cloud vs Make (2026) | StackCostIndex: https://stackcostindex.com/self-hosting-n8n-on-railway-cost/
+- Zapier vs Make.com vs n8n Pricing Calculator (2026 Task-Volume Comparison) | StackCostIndex: https://stackcostindex.com/zapier-vs-make-vs-n8n-pricing/
+- Open-Source AI Agent Stack Hosting Cost Calculator: Railway, n8n, Make, Crawl4AI, Firecrawl, Qdrant (2026) | StackCostIndex: https://stackcostindex.com/ai-agent-stack-cost/
 
 ## Comparisons
 - Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways — 2026 Full-Stack Pricing Matrix | StackCostIndex: https://stackcostindex.com/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/

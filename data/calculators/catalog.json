@@ -327,6 +327,85 @@
           "a": "Cloudways delivers the highest raw margin at every tier (often >90% at 15+ sites), while Kinsta WP 20/40/60 plans minimize agency support labor with isolated containers and 24/7 Kinsta engineers."
         }
       ]
+    },
+    {
+      "slug": "self-hosting-n8n-on-railway-cost",
+      "category": "automation",
+      "title": "Self-Hosting n8n on Railway Cost Calculator: n8n Cloud vs Make (2026)",
+      "h1": "Self-Hosting n8n on Railway Cost Calculator",
+      "description": "Estimate the monthly cost of self-hosting n8n on Railway from Railway's published per-second CPU, memory and volume rates, then compare it with n8n Cloud and Make.com at your workflow volume, with optional DevOps time.",
+      "ctaVendors": [
+        "railway",
+        "make",
+        "n8n"
+      ],
+      "faqs": [
+        {
+          "q": "How does Railway bill a self-hosted n8n instance?",
+          "a": "Railway bills usage per second: $0.00000772 per vCPU-second of active CPU, $0.00000386 per GB-second of memory while the service is awake, $0.00000006 per GB-second of volume storage, and $0.05 per GB of egress (railway.com/pricing, checked Dec 21, 2026). The Hobby plan has a $5 monthly minimum that includes $5 of usage, and Pro has a $20 monthly minimum that includes $20 of usage. This calculator converts those per-second rates to a 730-hour month and charges the larger of the plan minimum or measured usage."
+        },
+        {
+          "q": "Is self-hosting n8n on Railway cheaper than n8n Cloud?",
+          "a": "It depends on execution volume, how much CPU and memory your instance actually uses, and whether you count maintenance time. n8n Cloud bills per workflow execution (Starter €20/mo billed annually for 2,500 executions; Pro €50/mo billed annually for 10,000), while Railway bills resources. Use the sliders to size the instance and add DevOps hours to see the break-even for your workload."
+        },
+        {
+          "q": "Does the Railway estimate include a database?",
+          "a": "You can add an optional always-on Postgres service on the same Railway project. Its CPU, memory and volume are sized with the same sliders and billed at the same published Railway rates. LLM API tokens, backups beyond the volume you size, and taxes are excluded."
+        }
+      ]
+    },
+    {
+      "slug": "zapier-vs-make-vs-n8n-pricing",
+      "category": "automation",
+      "title": "Zapier vs Make.com vs n8n Pricing Calculator (2026 Task-Volume Comparison)",
+      "h1": "Zapier vs. Make.com vs. n8n Pricing & Task-Volume Calculator",
+      "description": "Compare Zapier tasks, Make.com credits and n8n workflow executions side by side at your monthly run volume and steps per run, on annual or monthly billing, with cost per 1,000 runs and 12-month totals.",
+      "ctaVendors": [
+        "make",
+        "railway",
+        "zapier",
+        "n8n"
+      ],
+      "faqs": [
+        {
+          "q": "Why do Zapier, Make and n8n prices differ so much at the same workload?",
+          "a": "They bill different units. Zapier counts 1 task per successful action step, Make counts 1 credit per module action, and n8n counts 1 workflow execution regardless of how many steps run inside it. Workflows with many steps therefore consume more Zapier tasks and Make credits than n8n executions."
+        },
+        {
+          "q": "Which is cheapest: Zapier, Make or n8n?",
+          "a": "There is no single answer. At high step counts n8n Cloud is often the lowest list price because steps are unlimited per execution, and Make is usually well below Zapier on pure execution volume. Zapier can still be the right fit for niche app coverage (10,000+ apps) or Zapier MCP. Self-hosted n8n adds server and maintenance costs, which the Railway calculator on this site models."
+        },
+        {
+          "q": "Are annual discounts included?",
+          "a": "Yes, when you select annual billing. The calculator applies Make's ~25% annual discount, Zapier's 33% annual discount, and n8n's annual prices (€20 vs €24 Starter, €50 vs €60 Pro per month). n8n euro prices are converted at the site's €1 = $1.08 reference rate."
+        }
+      ]
+    },
+    {
+      "slug": "ai-agent-stack-cost",
+      "category": "automation",
+      "title": "Open-Source AI Agent Stack Hosting Cost Calculator: Railway, n8n, Make, Crawl4AI, Firecrawl, Qdrant (2026)",
+      "h1": "Open-Source AI Agent Stack Hosting & Automation Cost Calculator",
+      "description": "Price a self-hosted AI agent stack (n8n, Crawl4AI, Qdrant and LangGraph on Railway) against n8n Cloud or Make.com automation plus Firecrawl's published cloud plans, at your monthly runs and pages crawled.",
+      "ctaVendors": [
+        "railway",
+        "make",
+        "n8n"
+      ],
+      "faqs": [
+        {
+          "q": "What does an open-source AI agent stack cost to host?",
+          "a": "The open-source software (n8n Community Edition, Crawl4AI, Qdrant and LangGraph) has no license fee for self-hosting, so the hosting bill is the infrastructure. This calculator prices each always-on service on Railway at Railway's published per-second CPU, memory and volume rates, subject to the Hobby ($5) or Pro ($20) monthly minimum. LLM API tokens are excluded because they are billed separately by the model provider."
+        },
+        {
+          "q": "Crawl4AI or Firecrawl: which costs less?",
+          "a": "Crawl4AI is open source and self-hosted, so its cost is the server it runs on. Firecrawl is a managed API with published plans: Free 1,000 credits/month, Hobby $19/mo monthly or $16/mo billed annually for 15,000 credits, Standard $99 or $83 for 100,000, Growth $399 or $333 for 500,000, and Scale $749 or $599 for 1,000,000 (firecrawl.dev/pricing, checked Dec 21, 2026). The calculator picks the cheapest Firecrawl plan that covers your monthly pages."
+        },
+        {
+          "q": "Is Qdrant free?",
+          "a": "Qdrant is open source and can be self-hosted, and Qdrant Cloud offers a free-forever tier with a single node of 0.5 vCPU, 1 GB RAM and 4 GB disk for testing and prototypes (qdrant.tech/pricing, checked Dec 21, 2026). Larger production clusters on Qdrant Cloud are usage-based; this calculator models self-hosted Qdrant on Railway."
+        }
+      ]
     }
   ]
 }
