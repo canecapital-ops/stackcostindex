@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import dataset from '../../../public/data/stack-cost-dataset.json';
+const rows = (dataset.records as any[]).filter((r) => true).slice(0, 60);
+const fmt = (v: any) => (v === undefined || v === null || v === '' ? '—' : typeof v === 'number' ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: v % 1 ? 2 : 0 }).format(v) : String(v));
+const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name": "StackCostIndex AI, Automation & Cloud Pricing Dataset", "description": "Published list pricing and plan parameters for workflow automation (Make, Zapier, n8n), managed WordPress hosting (Kinsta, Cloudways, WP Engine) and voice AI / LLM APIs (ElevenLabs, OpenAI, Anthropic, xAI), flattened field by field with vendor pricing-page source URLs and last-verified dates.", "url": "https://stackcostindex.com/data/", "creator": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC", "url": "https://stackcostindex.com/"}, "license": "https://stackcostindex.com/terms/", "usageInfo": "https://stackcostindex.com/terms/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "keywords": ["SaaS pricing dataset", "automation pricing", "LLM API pricing", "managed WordPress hosting pricing"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://stackcostindex.com/data/stack-cost-dataset.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://stackcostindex.com/data/stack-cost-dataset.csv"}]};
+---
+<BaseLayout title="AI, Automation & Cloud Pricing Dataset (JSON & CSV) | StackCostIndex" description="Download the StackCostIndex open dataset: published list pricing for workflow automation, managed WordPress hosting, voice AI and LLM APIs, with official source URLs and last-verified dates. Free JSON and CSV from Cane Capital LLC." canonicalPath="/data/" schemas={[datasetLd]}>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Open Data · Primary-Source Dataset</div>
+      <h1>StackCostIndex Open Dataset</h1>
+      <p class="lead">Machine-readable published list pricing for workflow automation, managed WordPress hosting, voice AI and LLM APIs. Every record carries its official source URL and the date it was last verified. Free to download as JSON or CSV and free to cite with attribution.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+  <div class="od-meta">
+    <div><span>Records</span><b>417</b></div>
+    <div><span>Last verified</span><b>December 20, 2026</b></div>
+    <div><span>Publisher</span><b>Cane Capital LLC</b></div>
+    <div><span>Formats</span><b>JSON · CSV</b></div>
+  </div>
+
+  <h2 id="downloads">Download the dataset</h2>
+  <div class="od-dl">
+    <div class="od-card">
+      <span class="od-fmt">JSON</span>
+      <h3>stack-cost-dataset.json</h3>
+      <p>Full dataset with metadata, methodology, license note and nested source lists. Best for apps, notebooks and AI tools.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/stack-cost-dataset.json" download>Download JSON</a><a class="od-btn alt" href="/data/stack-cost-dataset.json">View in browser</a></div>
+    </div>
+    <div class="od-card">
+      <span class="od-fmt">CSV</span>
+      <h3>stack-cost-dataset.csv</h3>
+      <p>Flat table with one row per record and source URLs in a single column. Opens in Excel, Google Sheets or any data tool.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/stack-cost-dataset.csv" download>Download CSV</a><a class="od-btn alt" href="/data/stack-cost-dataset.csv">View in browser</a></div>
+    </div>
+  </div>
+
+  <h2 id="preview">Dataset preview</h2>
+  <p class="small">Showing the first 60 rows. Download the files above for every field, note and source list.</p>
+  <div class="od-table-wrap">
+    <table class="od-table">
+      <thead><tr><th scope="col">Category</th><th scope="col">Vendor</th><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Last verified</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (<tr><td>{r.category ?? ""}</td><td>{r.vendor ?? ""}</td><td>{r.field ?? ""}</td><td>{r.value ?? ""}</td><td>{r.lastVerifiedDate ?? ""}</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="methodology">Methodology &amp; verification</h2>
+  <p>Each row is one pricing field from the vendor data files used by the StackCostIndex calculators, flattened to vendor + field path + value. Prices are the vendors' published list prices in USD unless the field name states EUR. Vendor names and trademarks belong to their owners; StackCostIndex is not affiliated with any vendor.</p>
+  <ul>
+    <li><strong>Primary sources only:</strong> figures are compiled from official government, agency or vendor pricing pages, listed below.</li>
+    <li><strong>Verification date:</strong> every record shows <code>lastVerifiedDate</code>; this release was last verified December 20, 2026. Rates change, so confirm with the cited source before relying on a figure.</li>
+    <li><strong>Update cadence:</strong> the dataset is regenerated from the same verified data files that power the StackCostIndex calculators whenever those figures are re-verified.</li>
+    <li><strong>Corrections:</strong> see <a href="/about/">About &amp; Methodology</a> and our <a href="/terms/">Terms of Use</a>.</li>
+  </ul>
+
+  <h2 id="license">License &amp; citation</h2>
+  <p>Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.</p>
+  <p>Suggested citation: <em>StackCostIndex (2026). StackCostIndex AI, Automation & Cloud Pricing Dataset. Cane Capital LLC. https://stackcostindex.com/data/</em></p>
+
+  <h2 id="sources">Primary sources cited in this dataset</h2>
+  <ul class="od-src">
+        <li><a href="https://docs.anthropic.com/en/docs/about-claude/pricing" target="_blank" rel="noopener">anthropic</a></li>
+        <li><a href="https://www.cloudways.com/en/pricing.php" target="_blank" rel="noopener">cloudways</a></li>
+        <li><a href="https://elevenlabs.io/pricing/agents" target="_blank" rel="noopener">elevenlabsAgents</a></li>
+        <li><a href="https://elevenlabs.io/pricing/api" target="_blank" rel="noopener">elevenlabsApi</a></li>
+        <li><a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">elevenlabsPlans</a></li>
+        <li><a href="https://kinsta.com/pricing/" target="_blank" rel="noopener">kinsta</a></li>
+        <li><a href="https://kinsta.com/docs/billing/wordpress-hosting-plans/" target="_blank" rel="noopener">kinstaDocs</a></li>
+        <li><a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">make</a></li>
+        <li><a href="https://n8n.io/pricing/" target="_blank" rel="noopener">n8n</a></li>
+        <li><a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">openai</a></li>
+        <li><a href="https://wpengine.com/plans/" target="_blank" rel="noopener">wpengine</a></li>
+        <li><a href="https://wpengine.com/small-business-pricing-plans/" target="_blank" rel="noopener">wpengineSb</a></li>
+        <li><a href="https://x.ai/docs/developers/pricing" target="_blank" rel="noopener">xai</a></li>
+        <li><a href="https://zapier.com/pricing" target="_blank" rel="noopener">zapier</a></li>
+        <li><a href="https://zapier.com/pricing/rates" target="_blank" rel="noopener">zapierRates</a></li>
+  </ul>
+
+  <h2 id="embed">Want the calculator on your site?</h2>
+  <p>The StackCostIndex mini-calculator is free to embed. Get the copy-paste iframe code on the <a href="/embed/">embed page</a>.</p>
+    </div>
+  </section>
+<style is:global>
+.od-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.od-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
+.od-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--p-accent)}
+.od-fmt{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;background:var(--p-accent-soft);color:var(--p-accent-ink,var(--p-accent))}
+.od-card h3{margin:0;font-size:1.1rem}
+.od-card p{margin:0;color:var(--p-muted);font-size:.9rem;line-height:1.5}
+.od-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.od-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none!important;background:var(--p-cta);color:var(--p-on-cta,#fff)!important;border:1px solid transparent}
+.od-btn.alt{background:#fff;color:var(--p-ink)!important;border-color:var(--p-line2,#cbd5e1)}
+.od-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.od-meta div{padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border:1px solid rgba(255,255,255,.08)}
+.od-meta span{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
+.od-meta b{color:#fff;font-family:var(--p-display);font-size:1.05rem}
+.od-table-wrap{overflow-x:auto;border-radius:var(--p-radius,14px);border:1px solid var(--p-line,#e3e8ef);background:#fff;box-shadow:var(--p-shadow)}
+.od-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.od-table th{background:var(--p-hero1);color:#e6edf6;text-align:left;padding:11px 12px;font-weight:700;white-space:nowrap}
+.od-table td{padding:10px 12px;border-top:1px solid var(--p-line,#e3e8ef);vertical-align:top}
+.od-table tr:nth-child(even) td{background:#f8fafc}
+.od-src{columns:2;column-gap:28px;padding-left:18px;font-size:.88rem}
+.od-src li{break-inside:avoid;margin:0 0 6px}
+.od-embed{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.od-code{position:relative;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border-radius:12px;padding:16px 16px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;border:1px solid rgba(255,255,255,.08)}
+.od-copy{margin-top:10px;cursor:pointer}
+@media (max-width:860px){.od-dl,.od-embed{grid-template-columns:1fr}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
+</style>
+</BaseLayout>

@@ -1,0 +1,486 @@
+# StackCostIndex — full benchmark summary for AI retrieval
+
+> StackCostIndex publishes free, ungated total-cost-of-ownership calculators for workflow automation (Make, Zapier, n8n), voice AI and LLM APIs (ElevenLabs, OpenAI, Anthropic, xAI) and managed WordPress hosting (Kinsta, Cloudways, WP Engine), based on each vendor's published list prices, verified and dated.
+
+Publisher: Cane Capital LLC. Canonical site: https://stackcostindex.com/. Dataset: StackCostIndex AI, Automation & Cloud Pricing Dataset (417 records). Last verified: 2026-12-20.
+
+## Methodology
+Each row is one pricing field from the vendor data files used by the StackCostIndex calculators, flattened to vendor + field path + value. Prices are the vendors' published list prices in USD unless the field name states EUR. Vendor names and trademarks belong to their owners; StackCostIndex is not affiliated with any vendor.
+
+Primary sources only: figures are compiled from official government, agency or vendor pricing pages listed under Sources. Every record carries lastVerifiedDate. Rates change; confirm with the cited source.
+
+## License & citation
+Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.
+Suggested citation: StackCostIndex (2026). StackCostIndex AI, Automation & Cloud Pricing Dataset. Cane Capital LLC. https://stackcostindex.com/data/
+
+## Benchmark data
+| Category | Vendor | Field | Value | Last verified |
+|---|---|---|---|---|
+| Workflow automation | make | billingUnit | credits (1 module action = 1 credit) | 2026-12-20 |
+| Workflow automation | make | annualDiscountRate | 0.25 | 2026-12-20 |
+| Workflow automation | make | plans.free.monthlyUsd | 0 | 2026-12-20 |
+| Workflow automation | make | plans.free.includedCredits | 1000 | 2026-12-20 |
+| Workflow automation | make | plans.core.baseMonthlyUsd | 12 | 2026-12-20 |
+| Workflow automation | make | plans.core.baseCredits | 10000 | 2026-12-20 |
+| Workflow automation | make | plans.core.ratePer1kCreditsMonthly | 1.2 | 2026-12-20 |
+| Workflow automation | make | plans.core.minIntervalMin | 1 | 2026-12-20 |
+| Workflow automation | make | plans.pro.baseMonthlyUsd | 21 | 2026-12-20 |
+| Workflow automation | make | plans.pro.baseCredits | 10000 | 2026-12-20 |
+| Workflow automation | make | plans.pro.ratePer1kCreditsMonthly | 2.1 | 2026-12-20 |
+| Workflow automation | make | plans.pro.minIntervalMin | 1 | 2026-12-20 |
+| Workflow automation | make | plans.teams.baseMonthlyUsd | 38 | 2026-12-20 |
+| Workflow automation | make | plans.teams.baseCredits | 10000 | 2026-12-20 |
+| Workflow automation | make | plans.teams.ratePer1kCreditsMonthly | 3.8 | 2026-12-20 |
+| Workflow automation | make | plans.teams.minIntervalMin | 1 | 2026-12-20 |
+| Workflow automation | make | creditBlocks | 10000; 20000; 40000; 150000; 300000; 800000; 2000000 | 2026-12-20 |
+| Workflow automation | zapier | billingUnit | tasks (1 successful action = 1 task; AI steps 1–5 tasks) | 2026-12-20 |
+| Workflow automation | zapier | annualDiscountNote | 33% off monthly rate when billed annually | 2026-12-20 |
+| Workflow automation | zapier | freeTasks | 100 | 2026-12-20 |
+| Workflow automation | zapier | aiTaskMultipliers.standard | 1 | 2026-12-20 |
+| Workflow automation | zapier | aiTaskMultipliers.byoModel | 1 | 2026-12-20 |
+| Workflow automation | zapier | aiTaskMultipliers.advanced | 3 | 2026-12-20 |
+| Workflow automation | zapier | aiTaskMultipliers.premium | 5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750].tasks | 750 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750].proAnnual | 19.99 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750].proMonthly | 29.99 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750].teamAnnual | None | 2026-12-20 |
+| Workflow automation | zapier | tiers[750].teamMonthly | None | 2026-12-20 |
+| Workflow automation | zapier | tiers[1500].tasks | 1500 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1500].proAnnual | 39 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1500].proMonthly | 58.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1500].teamAnnual | None | 2026-12-20 |
+| Workflow automation | zapier | tiers[1500].teamMonthly | None | 2026-12-20 |
+| Workflow automation | zapier | tiers[2000].tasks | 2000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[2000].proAnnual | 49 | 2026-12-20 |
+| Workflow automation | zapier | tiers[2000].proMonthly | 73.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[2000].teamAnnual | 69 | 2026-12-20 |
+| Workflow automation | zapier | tiers[2000].teamMonthly | 103.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[5000].tasks | 5000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[5000].proAnnual | 89 | 2026-12-20 |
+| Workflow automation | zapier | tiers[5000].proMonthly | 133.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[5000].teamAnnual | 119 | 2026-12-20 |
+| Workflow automation | zapier | tiers[5000].teamMonthly | 178.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[10000].tasks | 10000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[10000].proAnnual | 129 | 2026-12-20 |
+| Workflow automation | zapier | tiers[10000].proMonthly | 193.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[10000].teamAnnual | 169 | 2026-12-20 |
+| Workflow automation | zapier | tiers[10000].teamMonthly | 253.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[20000].tasks | 20000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[20000].proAnnual | 189 | 2026-12-20 |
+| Workflow automation | zapier | tiers[20000].proMonthly | 283.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[20000].teamAnnual | 249 | 2026-12-20 |
+| Workflow automation | zapier | tiers[20000].teamMonthly | 373.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[50000].tasks | 50000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[50000].proAnnual | 289 | 2026-12-20 |
+| Workflow automation | zapier | tiers[50000].proMonthly | 433.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[50000].teamAnnual | 399 | 2026-12-20 |
+| Workflow automation | zapier | tiers[50000].teamMonthly | 598.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[100000].tasks | 100000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[100000].proAnnual | 489 | 2026-12-20 |
+| Workflow automation | zapier | tiers[100000].proMonthly | 733.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[100000].teamAnnual | 599 | 2026-12-20 |
+| Workflow automation | zapier | tiers[100000].teamMonthly | 898.5 | 2026-12-20 |
+| Workflow automation | zapier | tiers[200000].tasks | 200000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[200000].proAnnual | 769 | 2026-12-20 |
+| Workflow automation | zapier | tiers[200000].proMonthly | 1149 | 2026-12-20 |
+| Workflow automation | zapier | tiers[200000].teamAnnual | 999 | 2026-12-20 |
+| Workflow automation | zapier | tiers[200000].teamMonthly | 1499 | 2026-12-20 |
+| Workflow automation | zapier | tiers[300000].tasks | 300000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[300000].proAnnual | 1069 | 2026-12-20 |
+| Workflow automation | zapier | tiers[300000].proMonthly | 1599 | 2026-12-20 |
+| Workflow automation | zapier | tiers[300000].teamAnnual | 1199 | 2026-12-20 |
+| Workflow automation | zapier | tiers[300000].teamMonthly | 1799 | 2026-12-20 |
+| Workflow automation | zapier | tiers[400000].tasks | 400000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[400000].proAnnual | 1269 | 2026-12-20 |
+| Workflow automation | zapier | tiers[400000].proMonthly | 1899 | 2026-12-20 |
+| Workflow automation | zapier | tiers[400000].teamAnnual | 1399 | 2026-12-20 |
+| Workflow automation | zapier | tiers[400000].teamMonthly | 2099 | 2026-12-20 |
+| Workflow automation | zapier | tiers[500000].tasks | 500000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[500000].proAnnual | 1499 | 2026-12-20 |
+| Workflow automation | zapier | tiers[500000].proMonthly | 2199 | 2026-12-20 |
+| Workflow automation | zapier | tiers[500000].teamAnnual | 1799 | 2026-12-20 |
+| Workflow automation | zapier | tiers[500000].teamMonthly | 2699 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750000].tasks | 750000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750000].proAnnual | 1999 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750000].proMonthly | 2999 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750000].teamAnnual | 2199 | 2026-12-20 |
+| Workflow automation | zapier | tiers[750000].teamMonthly | 3299 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1000000].tasks | 1000000 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1000000].proAnnual | 2199 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1000000].proMonthly | 3299 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1000000].teamAnnual | 2499 | 2026-12-20 |
+| Workflow automation | zapier | tiers[1000000].teamMonthly | 3749 | 2026-12-20 |
+| Workflow automation | n8n | billingUnit | workflow executions (unlimited steps per execution) | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[starter].id | starter | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[starter].name | Cloud Starter | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[starter].annualEurPerMo | 20 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[starter].monthlyEurPerMo | 24 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[starter].executions | 2500 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[starter].concurrent | 5 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro].id | pro | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro].name | Cloud Pro | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro].annualEurPerMo | 50 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro].monthlyEurPerMo | 60 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro].executions | 10000 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro].concurrent | 50 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro-50k].id | pro-50k | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro-50k].name | Cloud Pro (50k scale) | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro-50k].annualEurPerMo | 120 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro-50k].monthlyEurPerMo | 144 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro-50k].executions | 50000 | 2026-12-20 |
+| Workflow automation | n8n | cloudPlans[pro-50k].concurrent | 50 | 2026-12-20 |
+| Workflow automation | n8n | businessSelfHostedAnnualEur | 667 | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.small.label | 2 vCPU / 4GB RAM VPS | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.small.monthlyUsd | 24 | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.small.recommendedMaxExecutions | 50000 | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.medium.label | 4 vCPU / 8GB RAM VPS + Queue | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.medium.monthlyUsd | 48 | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.medium.recommendedMaxExecutions | 250000 | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.large.label | 8 vCPU / 16GB RAM + Managed Postgres/Redis | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.large.monthlyUsd | 110 | 2026-12-20 |
+| Workflow automation | n8n | selfHostedVpsPresetsUsd.large.recommendedMaxExecutions | 1000000 | 2026-12-20 |
+| Workflow automation | reference | eurToUsdReference | 1.08 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | billingModel | Per WordPress install + monthly visits (or server bandwidth) | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | extraSiteAddonMonthlyUsd | 30 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | extra20GbDiskMonthlyUsd | 20 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].id | single-35k | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].name | Single 35k | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].sites | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].visits | 35000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].storageGb | 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].monthlyUsd | 35 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-35k].annualMonthlyUsd | 30 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].id | single-65k | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].name | Single 65k | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].sites | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].visits | 65000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].storageGb | 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].monthlyUsd | 50 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-65k].annualMonthlyUsd | 42 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].id | single-125k | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].name | Single 125k | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].sites | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].visits | 125000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].storageGb | 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].monthlyUsd | 90 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[single-125k].annualMonthlyUsd | 75 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].id | wp-2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].name | WP 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].sites | 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].visits | 70000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].storageGb | 20 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].monthlyUsd | 70 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-2].annualMonthlyUsd | 59 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].id | wp-5 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].name | WP 5 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].sites | 5 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].visits | 125000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].storageGb | 30 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].monthlyUsd | 115 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-5].annualMonthlyUsd | 96 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].id | wp-10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].name | WP 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].sites | 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].visits | 315000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].storageGb | 40 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].monthlyUsd | 225 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-10].annualMonthlyUsd | 188 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].id | wp-20 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].name | WP 20 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].sites | 20 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].visits | 500000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].storageGb | 50 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].monthlyUsd | 340 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-20].annualMonthlyUsd | 284 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].id | wp-40 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].name | WP 40 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].sites | 40 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].visits | 750000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].storageGb | 100 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].monthlyUsd | 450 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-40].annualMonthlyUsd | 375 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].id | wp-60 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].name | WP 60 Agency | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].sites | 60 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].visits | 1250000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].storageGb | 150 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].monthlyUsd | 675 | 2026-12-20 |
+| Managed WordPress / cloud hosting | kinsta | plans[wp-60].annualMonthlyUsd | 563 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | billingModel | Per managed cloud server (unlimited websites & unlimited visits) | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].id | do-micro | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].name | DO Premium Micro (1GB) | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].ramGb | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].vcpu | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].storageGb | 25 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].bandwidthTb | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].recommendedSites | 3 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].recommendedVisits | 45000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-micro].monthlyUsd | 14 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].id | do-small | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].name | DO Premium Small (2GB) | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].ramGb | 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].vcpu | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].storageGb | 50 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].bandwidthTb | 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].recommendedSites | 8 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].recommendedVisits | 120000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small].monthlyUsd | 28 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].id | do-small-plus | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].name | DO Premium Small+ (2GB/2vCPU) | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].ramGb | 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].vcpu | 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].storageGb | 60 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].bandwidthTb | 3 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].recommendedSites | 12 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].recommendedVisits | 180000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-small-plus].monthlyUsd | 37 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].id | do-medium | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].name | DO Premium Medium (4GB) | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].ramGb | 4 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].vcpu | 2 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].storageGb | 80 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].bandwidthTb | 4 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].recommendedSites | 22 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].recommendedVisits | 350000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-medium].monthlyUsd | 54 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].id | do-large | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].name | DO Premium Large (8GB) | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].ramGb | 8 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].vcpu | 4 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].storageGb | 160 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].bandwidthTb | 5 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].recommendedSites | 50 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].recommendedVisits | 800000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | cloudways | plans[do-large].monthlyUsd | 99 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | billingModel | Essential (1–30 sites, 25k–400k visits) & Business (400k–800k visits) | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].id | essential-1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].name | Essential (1 Site) | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].sites | 1 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].visits | 25000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].storageGb | 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].annualMonthlyUsd | 28 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-1].monthlyUsd | 34 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].id | essential-3 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].name | Essential (Up to 3 Sites) | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].sites | 3 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].visits | 75000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].storageGb | 15 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].annualMonthlyUsd | 59 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-3].monthlyUsd | 72 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].id | essential-10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].name | Essential (Up to 10 Sites) | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].sites | 10 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].visits | 100000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].storageGb | 20 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].annualMonthlyUsd | 115 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-10].monthlyUsd | 138 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].id | essential-30 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].name | Essential (Up to 30 Sites) | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].sites | 30 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].visits | 400000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].storageGb | 50 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].annualMonthlyUsd | 290 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[essential-30].monthlyUsd | 348 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].id | business | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].name | Business (Isolated) | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].sites | 30 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].visits | 800000 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].storageGb | 100 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].annualMonthlyUsd | 400 | 2026-12-20 |
+| Managed WordPress / cloud hosting | wpengine | plans[business].monthlyUsd | 480 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[free].id | free | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[free].name | Free | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[free].monthlyUsd | 0 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[free].annualMonthlyUsd | 0 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[free].credits | 10000 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[free].agentMinutes | 15 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[starter].id | starter | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[starter].name | Starter | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[starter].monthlyUsd | 6 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[starter].annualMonthlyUsd | 5 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[starter].credits | 30000 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[starter].agentMinutes | 75 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[creator].id | creator | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[creator].name | Creator | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[creator].monthlyUsd | 22 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[creator].annualMonthlyUsd | 18.33 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[creator].credits | 121000 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[creator].agentMinutes | 275 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[pro].id | pro | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[pro].name | Pro | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[pro].monthlyUsd | 99 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[pro].annualMonthlyUsd | 82.5 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[pro].credits | 600000 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[pro].agentMinutes | 1238 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[scale].id | scale | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[scale].name | Scale | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[scale].monthlyUsd | 299 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[scale].annualMonthlyUsd | 249.17 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[scale].credits | 1800000 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[scale].agentMinutes | 3738 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[business].id | business | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[business].name | Business | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[business].monthlyUsd | 990 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[business].annualMonthlyUsd | 825 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[business].credits | 6000000 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | plans[business].agentMinutes | 13750 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4-turbo].id | v4-turbo | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4-turbo].name | ElevenLabs v4 Turbo | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4-turbo].usdPer1kChars | 0.04 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4-turbo].latencyMs | 100 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4-turbo].note | Best for real-time voice agents | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[flash-turbo].id | flash-turbo | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[flash-turbo].name | ElevenLabs Flash / Turbo | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[flash-turbo].usdPer1kChars | 0.04 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[flash-turbo].latencyMs | 75 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[flash-turbo].note | Ultra-low latency synthesis | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v3-conv].id | v3-conv | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v3-conv].name | ElevenLabs v3 Conversational | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v3-conv].usdPer1kChars | 0.04 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v3-conv].latencyMs | 280 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v3-conv].note | Conversational expressiveness | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4].id | v4 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4].name | ElevenLabs v4 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4].usdPer1kChars | 0.08 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4].latencyMs | 250 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v4].note | Highest expressive fidelity | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v2-multi].id | v2-multi | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v2-multi].name | ElevenLabs v2 Multilingual | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v2-multi].usdPer1kChars | 0.08 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v2-multi].latencyMs | 300 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | ttsApiModels[v2-multi].note | Long-form narration | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3].id | scribe-v3 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3].name | Scribe v3 (Batch) | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3].usdPerHour | 0.2 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3].usdPerMinute | 0.00333 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3-live].id | scribe-v3-live | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3-live].name | Scribe v3 Live (Realtime) | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3-live].usdPerHour | 0.22 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | sttApiModels[scribe-v3-live].usdPerMinute | 0.00367 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | agentsEffectiveRatePerMin | 0.08 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | businessLowLatencyRatePerMin | 0.05 | 2026-12-20 |
+| Voice AI & LLM APIs | elevenlabs | avgCharsPerSpokenMinute | 900 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].id | gpt-6-luna | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].provider | OpenAI | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].name | gpt-6-luna | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].tier | Fast / Budget | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].inputPer1M | 0.1 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].outputPer1M | 0.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6-luna].cachedInputPer1M | 0.01 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].id | claude-haiku-5.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].provider | Anthropic | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].name | Claude Haiku 5.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].tier | Fast / Budget | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].inputPer1M | 0.1 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].outputPer1M | 0.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-haiku-5.5].cachedInputPer1M | 0.01 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].id | gpt-6.1-terra | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].provider | OpenAI | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].name | gpt-6.1-terra | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].tier | Mid-Tier | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].inputPer1M | 1 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].outputPer1M | 5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.1-terra].cachedInputPer1M | 0.05 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].id | grok-4.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].provider | xAI | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].name | grok-4.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].tier | Frontier | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].inputPer1M | 2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].outputPer1M | 6 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.5].cachedInputPer1M | 0.3 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].id | grok-4.7 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].provider | xAI | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].name | grok-4.7 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].tier | Frontier | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].inputPer1M | 2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].outputPer1M | 6 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [grok-4.7].cachedInputPer1M | 0.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].id | gpt-6.2-sol | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].provider | OpenAI | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].name | gpt-6.2-sol | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].tier | Frontier | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].inputPer1M | 2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].outputPer1M | 10 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.2-sol].cachedInputPer1M | 0.1 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].id | claude-sonnet-5.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].provider | Anthropic | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].name | Claude Sonnet 5.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].tier | Frontier | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].inputPer1M | 2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].outputPer1M | 10 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-sonnet-5.5].cachedInputPer1M | 0.1 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].id | claude-opus-5.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].provider | Anthropic | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].name | Claude Opus 5.5 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].tier | Heavy Agentic | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].inputPer1M | 4 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].outputPer1M | 20 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-opus-5.5].cachedInputPer1M | 0.2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].id | gpt-6.3-astra | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].provider | OpenAI | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].name | gpt-6.3-astra | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].tier | Max Reasoning | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].inputPer1M | 8 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].outputPer1M | 40 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [gpt-6.3-astra].cachedInputPer1M | 0.4 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].id | claude-fable-5.2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].provider | Anthropic | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].name | Claude Fable 5.2 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].tier | Max Reasoning | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].inputPer1M | 8 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].outputPer1M | 40 | 2026-12-20 |
+| Voice AI & LLM APIs | llmModels | [claude-fable-5.2].cachedInputPer1M | 0.2 | 2026-12-20 |
+| Voice AI & LLM APIs | telephonyBenchmarks | sipTrunkPerMinUsd | 0.013 | 2026-12-20 |
+| Voice AI & LLM APIs | telephonyBenchmarks | webrtcPerMinUsd | 0.002 | 2026-12-20 |
+| Voice AI & LLM APIs | telephonyBenchmarks | avgHumanAgentHourlyUsd | 26 | 2026-12-20 |
+
+## Calculators
+- Make vs. Zapier Cost Calculator (2026 Verified Pricing) | StackCostIndex: https://stackcostindex.com/make-vs-zapier-cost-calculator/
+- Make vs. n8n Cost Calculator (Cloud & Self-Hosted TCO) | StackCostIndex: https://stackcostindex.com/make-vs-n8n-cost-calculator/
+- Zapier vs. n8n Cost Calculator (2026 TCO Comparison) | StackCostIndex: https://stackcostindex.com/zapier-vs-n8n-cost-calculator/
+- Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n | StackCostIndex: https://stackcostindex.com/workflow-automation-tco-calculator/
+- AI Automation Agency Margin & Pricing Calculator (2026) | StackCostIndex: https://stackcostindex.com/agency-automation-margin-calculator/
+- ElevenLabs Cost Calculator (2026 Plans, Credits & API Pricing) | StackCostIndex: https://stackcostindex.com/elevenlabs-cost-calculator/
+- AI Voice Agent Cost Per Minute Calculator (STT + LLM + TTS + Telephony) | StackCostIndex: https://stackcostindex.com/ai-voice-agent-per-minute-calculator/
+- AI Customer Support Voice Agent ROI Calculator (2026) | StackCostIndex: https://stackcostindex.com/ai-customer-support-voice-roi-calculator/
+- TTS & Speech-to-Text API Pricing Calculator (2026) | StackCostIndex: https://stackcostindex.com/tts-api-pricing-calculator/
+- LLM Workflow Token Cost Calculator: OpenAI vs. Anthropic vs. xAI (2026) | StackCostIndex: https://stackcostindex.com/llm-workflow-token-cost-calculator/
+- Kinsta vs. Cloudways Cost Calculator (2026 Verified Pricing) | StackCostIndex: https://stackcostindex.com/kinsta-vs-cloudways-cost-calculator/
+- Kinsta vs. WP Engine Cost Calculator (2026 TCO Comparison) | StackCostIndex: https://stackcostindex.com/kinsta-vs-wp-engine-cost-calculator/
+- Cloudways vs. WP Engine Cost Calculator (2026 Pricing) | StackCostIndex: https://stackcostindex.com/cloudways-vs-wp-engine-cost-calculator/
+- Managed WordPress Hosting TCO Calculator: Kinsta vs. Cloudways vs. WP Engine | StackCostIndex: https://stackcostindex.com/managed-wordpress-tco-calculator/
+- Agency WordPress Hosting Reseller Margin Calculator (2026) | StackCostIndex: https://stackcostindex.com/agency-hosting-reseller-margin-calculator/
+
+## Comparisons
+- Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways — 2026 Full-Stack Pricing Matrix | StackCostIndex: https://stackcostindex.com/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/
+
+## Downloads & tools
+- Dataset page: https://stackcostindex.com/data/
+- JSON: https://stackcostindex.com/data/stack-cost-dataset.json
+- CSV: https://stackcostindex.com/data/stack-cost-dataset.csv
+- Embeddable calculator: https://stackcostindex.com/embed/
+- Short index: https://stackcostindex.com/llms.txt
+
+## Sources
+- anthropic: https://docs.anthropic.com/en/docs/about-claude/pricing
+- cloudways: https://www.cloudways.com/en/pricing.php
+- elevenlabsAgents: https://elevenlabs.io/pricing/agents
+- elevenlabsApi: https://elevenlabs.io/pricing/api
+- elevenlabsPlans: https://elevenlabs.io/pricing
+- kinsta: https://kinsta.com/pricing/
+- kinstaDocs: https://kinsta.com/docs/billing/wordpress-hosting-plans/
+- make: https://www.make.com/en/pricing
+- n8n: https://n8n.io/pricing/
+- openai: https://platform.openai.com/docs/pricing
+- wpengine: https://wpengine.com/plans/
+- wpengineSb: https://wpengine.com/small-business-pricing-plans/
+- xai: https://x.ai/docs/developers/pricing
+- zapier: https://zapier.com/pricing
+- zapierRates: https://zapier.com/pricing/rates
+
+© 2026 Cane Capital LLC. All rights reserved. Informational estimates only; not legal, tax, financial, insurance or regulatory advice.
+
+## Updates & comparisons
+- Updates index and latest primary-source brief (LLM API Token Pricing Benchmarks (December 2026), 2026-12-20): https://stackcostindex.com/updates/
+- OpenAI vs. Anthropic API Pricing (2026) comparison: https://stackcostindex.com/compare/openai-vs-anthropic-api/
+- RSS feed: https://stackcostindex.com/feed.xml

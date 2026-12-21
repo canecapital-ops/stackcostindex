@@ -1,0 +1,124 @@
+---
+import '../../styles/global.css';
+import '../../styles/design-v2.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StackCostIndex Embeddable Make vs Zapier Cost Calculator</title>
+  <meta name="description" content="Free embeddable StackCostIndex mini-calculator comparing Make and Zapier monthly cost at your workflow volume, plus copy-paste iframe embed code." />
+  <meta name="robots" content="noindex,follow" />
+  <link rel="canonical" href="https://stackcostindex.com/make-vs-zapier-cost-calculator/" />
+  <style is:global>
+    html,body{margin:0}
+    .cc-embed{font-family:var(--p-font);color:var(--p-ink);max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--p-line);background:#fff;box-shadow:var(--p-shadow-lg)}
+    .cc-embed-head{padding:18px 20px 16px;color:#fff;background:radial-gradient(500px 220px at 90% -30%,var(--p-glow),transparent 60%),linear-gradient(160deg,var(--p-hero1),var(--p-hero2))}
+    .cc-embed-brand{font-family:var(--p-display);font-weight:800;font-size:.95rem;letter-spacing:.01em}
+    .cc-embed-brand span{color:var(--p-accent-bright)}
+    .cc-embed-head h1{color:#fff;font-size:1.2rem;margin:6px 0 0;line-height:1.3}
+    .cc-embed-body{padding:18px 20px}
+    .cc-embed-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cc-embed label{display:block;font-size:.78rem;font-weight:700;color:var(--p-muted);margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em}
+    .cc-embed select,.cc-embed input[type=number]{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--p-line2);font:inherit;background:#fff;color:var(--p-ink)}
+    .cc-embed input[type=range]{width:100%;accent-color:var(--p-accent);margin-top:10px}
+    .cc-embed-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+    .cc-embed-kpi{padding:12px;border-radius:12px;background:var(--p-bg);border:1px solid var(--p-line)}
+    .cc-embed-kpi.hl{background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));border-color:transparent;color:#fff}
+    .cc-embed-kpi span{display:block;font-size:.72rem;color:var(--p-muted);margin-bottom:3px}
+    .cc-embed-kpi.hl span{color:#cbd5e1}
+    .cc-embed-kpi b{font-family:var(--p-display);font-size:1.15rem}
+    .cc-embed-kpi.hl b{color:var(--p-accent-bright)}
+    .cc-embed-lines{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:14px}
+    .cc-embed-lines td{padding:6px 4px;border-top:1px solid var(--p-line)}
+    .cc-embed-lines td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    .cc-embed-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 20px;border-top:1px solid var(--p-line);background:var(--p-bg);font-size:.8rem;color:var(--p-muted)}
+    .cc-embed-foot a{color:var(--p-accent-ink);font-weight:700;text-decoration:none}
+    .cc-embed-note{font-size:.74rem;color:var(--p-muted);margin:10px 0 0}
+    .cc-embed-code{max-width:760px;margin:22px auto 0;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--p-line);box-shadow:var(--p-shadow);font-family:var(--p-font);color:var(--p-ink)}
+    .cc-embed-code h2{margin:0 0 6px;font-size:1.1rem}
+    .cc-embed-code p{margin:0 0 10px;font-size:.88rem;color:var(--p-muted)}
+    .cc-embed-code pre{margin:0;padding:14px;border-radius:12px;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;font-size:.78rem;white-space:pre-wrap;word-break:break-all}
+    .cc-embed-copy{margin-top:10px;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--p-cta);color:var(--p-on-cta)}
+    .cc-embed-code .legal{font-size:.74rem;color:var(--p-muted);margin:12px 0 0}
+    @media (max-width:560px){.cc-embed-grid,.cc-embed-kpis{grid-template-columns:1fr}}
+    .in-frame .cc-embed-code{display:none}
+    body:not(.in-frame){background:var(--p-bg);padding:18px 12px 28px}
+    .cc-embed-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:560px){.cc-embed-grid.three{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="embed-body">
+  <div class="cc-embed" data-embed>
+    <div class="cc-embed-head">
+      <div class="cc-embed-brand">StackCost<span>Index</span></div>
+      <h1>Make vs. Zapier cost mini-calculator</h1>
+    </div>
+    <div class="cc-embed-body">
+      <div class="cc-embed-grid three">
+        <div>
+          <label for="e-runs">Workflow runs / month</label>
+          <input id="e-runs" type="number" min="0" step="500" value="5000" />
+        </div>
+        <div>
+          <label for="e-steps">Actions per run</label>
+          <input id="e-steps" type="number" min="1" step="1" value="5" />
+        </div>
+        <div>
+          <label for="e-bill">Billing</label>
+          <select id="e-bill"><option value="annual" selected>Annual</option><option value="monthly">Monthly</option></select>
+        </div>
+      </div>
+      <div class="cc-embed-kpis">
+        <div class="cc-embed-kpi hl"><span data-o="make-plan">Make Core</span><b data-o="make">—</b></div>
+        <div class="cc-embed-kpi"><span data-o="zap-plan">Zapier Pro</span><b data-o="zap">—</b></div>
+        <div class="cc-embed-kpi"><span>Monthly difference</span><b data-o="diff">—</b></div>
+      </div>
+      <p class="cc-embed-note" data-o="vol"></p>
+      <p class="cc-embed-note"></p>
+    </div>
+    <div class="cc-embed-foot">
+      <span>Primary-source vendor pricing</span>
+      <a id="e-powered" href="https://stackcostindex.com/make-vs-zapier-cost-calculator/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=powered_by&amp;subid=embed_stackcostindex" target="_blank" rel="noopener">Powered by StackCostIndex</a>
+    </div>
+  </div>
+
+  <section class="cc-embed-code" aria-labelledby="embed-code-h">
+    <h2 id="embed-code-h">Copy embed code</h2>
+    <p>Free for informational use on blogs, SBDC, library, association and business sites. Keep the "Powered by" attribution visible. Data is provided as is; see our <a href="/terms/">Terms of Use</a>. Raw data: <a href="/data/">/data/</a>.</p>
+    <pre id="embed-snippet">&lt;iframe src="https://stackcostindex.com/embed/?utm_source=embed&amp;utm_medium=widget&amp;subid=embed_host" title="StackCostIndex calculator" width="100%" height="560" style="border:0;border-radius:16px;max-width:760px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p style="font-size:13px"&gt;Powered by &lt;a href="https://stackcostindex.com/"&gt;StackCostIndex&lt;/a&gt;&lt;/p&gt;</pre>
+    <button class="cc-embed-copy" type="button" data-copy="embed-snippet">Copy embed code</button>
+    <p class="legal">© 2026 Cane Capital LLC. All rights reserved. · <a href="/">StackCostIndex.com</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Disclosure</a></p>
+  </section>
+
+<script>
+    import { calcMakeMonthly, calcZapierMonthly } from '../../lib/pricing-engine';
+    if (window.self !== window.top) document.body.classList.add('in-frame');
+    const g = (id) => document.getElementById(id);
+    const out = (k) => document.querySelector('[data-o="' + k + '"]');
+    const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+    function render() {
+      const runs = Math.max(0, Number(g('e-runs').value) || 0);
+      const steps = Math.max(1, Number(g('e-steps').value) || 1);
+      const billing = g('e-bill').value;
+      const actions = runs * steps;
+      const m = calcMakeMonthly(actions, 'core', billing);
+      const z = calcZapierMonthly(actions, 'pro', billing);
+      out('make').textContent = fmt(m.monthlyUsd) + '/mo'; out('zap').textContent = fmt(z.monthlyUsd) + '/mo';
+      out('make-plan').textContent = m.planName; out('zap-plan').textContent = z.planName;
+      out('diff').textContent = fmt(Math.abs(z.monthlyUsd - m.monthlyUsd)) + '/mo';
+      out('vol').textContent = actions.toLocaleString('en-US') + ' actions/month (1 Make credit or 1 Zapier task per action). List prices verified 20 Dec 2026. Estimates only.';
+    }
+    ['e-runs', 'e-steps', 'e-bill'].forEach((id) => { g(id).addEventListener('input', render); g(id).addEventListener('change', render); });
+    render();
+
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      const t = document.getElementById(b.getAttribute('data-copy')).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Select the code and copy'; }
+      setTimeout(() => { b.textContent = 'Copy embed code'; }, 2000);
+    }));
+  </script>
+</body>
+</html>

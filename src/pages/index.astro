@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import VendorCtaCard from '../components/VendorCtaCard.astro';
 import catalog from '../../data/calculators/catalog.json';
 import { buildWebsiteSchema } from '../lib/schema';
+import NextSteps from '../components/NextSteps.astro';
+import LatestUpdates from '../components/LatestUpdates.astro';
 
 const autoCalcs = catalog.calculators.filter((c) => c.category === 'automation');
 const voiceCalcs = catalog.calculators.filter((c) => c.category === 'voice');
@@ -28,6 +30,8 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
       </div>
     </div>
   </section>
+
+  <LatestUpdates />
 
   <section class="section">
     <div class="container">
@@ -193,12 +197,13 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
 
       <!-- Featured Partners -->
       <div>
-        <h2 style="font-size:1.35rem; margin-bottom:14px;">Top-Ranked Production Stack Platforms</h2>
+        <h2 style="font-size:1.35rem; margin-bottom:14px;">Production Stack Platforms Compared</h2>
         <div class="grid-4">
           <VendorCtaCard vendorId="make" pageSlug="home" placement="home-grid" />
           <VendorCtaCard vendorId="elevenlabs" pageSlug="home" placement="home-grid" />
           <VendorCtaCard vendorId="kinsta" pageSlug="home" placement="home-grid" />
           <VendorCtaCard vendorId="cloudways" pageSlug="home" placement="home-grid" />
+          <VendorCtaCard vendorId="railway" pageSlug="home" placement="home-grid" />
         </div>
       </div>
     </div>
@@ -266,4 +271,5 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
       updateCloud();
     })();
   </script>
+  <NextSteps />
 </BaseLayout>

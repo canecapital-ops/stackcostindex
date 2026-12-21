@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextSteps from '../../components/NextSteps.astro';
+const path = "/updates/";
+const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "StackCostIndex Regulatory & Pricing Updates", "url": "https://stackcostindex.com/updates/", "description": "Dated, primary-source regulatory and pricing briefs and head-to-head comparisons published by StackCostIndex.", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}, "hasPart": [{"@type": "NewsArticle", "headline": "LLM API Token Pricing Benchmarks: OpenAI, Anthropic and xAI (December 2026)", "url": "https://stackcostindex.com/updates/#llm-api-token-pricing-benchmarks-december-2026", "datePublished": "2026-12-20"}, {"@type": "WebPage", "name": "OpenAI vs. Anthropic API Pricing (2026)", "url": "https://stackcostindex.com/compare/openai-vs-anthropic-api/"}]}, {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LLM API Token Pricing Benchmarks: OpenAI, Anthropic and xAI (December 2026)", "description": "Verified per-million-token input, output and cached-input prices for current OpenAI, Anthropic and xAI API models, checked against official vendor pricing pages on December 20, 2026.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://stackcostindex.com/updates/#llm-api-token-pricing-benchmarks-december-2026", "mainEntityOfPage": "https://stackcostindex.com/updates/", "author": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}, "citation": ["https://platform.openai.com/docs/pricing", "https://docs.anthropic.com/en/docs/about-claude/pricing", "https://x.ai/docs/developers/pricing"], "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stackcostindex.com/"}, {"@type": "ListItem", "position": 2, "name": "Updates", "item": "https://stackcostindex.com/updates/"}]}];
+---
+<BaseLayout title={"StackCostIndex Updates: Regulatory & Pricing Briefs (December 2026)"} description={"Dated primary-source regulatory and pricing updates from StackCostIndex, with official source citations, verification dates and links to calculators and comparisons."} canonicalPath={"/updates/"} schemas={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>Updates</span></div>
+      <div class="hero-badge verified-pill">Primary-source briefs &middot; updated December 20, 2026</div>
+      <h1>StackCostIndex Updates: Regulatory &amp; Pricing Briefs</h1>
+      <p class="lead">Short, dated briefs built only from official government and vendor sources, each with citations and verification dates. Subscribe via the <a href='/feed.xml'>RSS feed</a>.</p>
+    </div>
+  </section>
+
+  <div class="container">
+  <div class="cc-upd-list">
+    <article class="cc-upd-card" id="llm-api-token-pricing-benchmarks-december-2026">
+      <div class="cc-upd-meta"><span class="cc-tag">Primary-source brief</span><time datetime="2026-12-20">December 20, 2026</time><span>Verified against official sources</span></div>
+      <h2 id="sci-brief">LLM API Token Pricing Benchmarks: OpenAI, Anthropic and xAI (December 2026)</h2>
+
+<p class="lede">Token prices drive most production LLM costs. This brief records the standard (short-context) per-million-token prices for the current OpenAI, Anthropic and xAI API models tracked by StackCostIndex, re-checked against the official OpenAI and Anthropic pricing pages on December 20, 2026.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Fast/budget tier:</strong> OpenAI gpt-6-luna and Anthropic Claude Haiku 5.5 both list <strong>$0.10 input / $0.50 output</strong> per million tokens.</li>
+<li><strong>Frontier tier:</strong> OpenAI gpt-6.2-sol and Anthropic Claude Sonnet 5.5 both list <strong>$2.00 input / $10.00 output</strong> per million tokens; xAI grok-4.7 lists $2.00 input / $6.00 output.</li>
+<li><strong>Max reasoning tier:</strong> OpenAI gpt-6.3-astra and Anthropic Claude Fable 5.2 both list <strong>$8.00 input / $40.00 output</strong> per million tokens.</li>
+<li><strong>Long context costs more:</strong> OpenAI's pricing page lists separate "Long" context rates (for example gpt-6.2-sol long context at $4.00 input / $15.00 output per million tokens).</li>
+<li><strong>Batch discount:</strong> Anthropic documents a 50% Batch API discount on both input and output tokens.</li>
+</ul>
+<h2>Standard per-million-token prices (USD)</h2>
+<div class="table-scroll table-wrap card" style="padding:0;overflow-x:auto"><table class="data-table "><thead><tr><th>Provider</th><th>Model</th><th>Tier</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached input / 1M</th></tr></thead><tbody>
+<tr><td><strong>OpenAI</strong></td><td>gpt-6-luna</td><td>Fast / Budget</td><td>$0.10</td><td>$0.50</td><td>$0.01</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>Claude Haiku 5.5</td><td>Fast / Budget</td><td>$0.10</td><td>$0.50</td><td>$0.01</td></tr>
+<tr><td><strong>OpenAI</strong></td><td>gpt-6.1-terra</td><td>Mid-Tier</td><td>$1.00</td><td>$5.00</td><td>$0.05</td></tr>
+<tr><td><strong>xAI</strong></td><td>grok-4.5</td><td>Frontier</td><td>$2.00</td><td>$6.00</td><td>$0.30</td></tr>
+<tr><td><strong>xAI</strong></td><td>grok-4.7</td><td>Frontier</td><td>$2.00</td><td>$6.00</td><td>$0.50</td></tr>
+<tr><td><strong>OpenAI</strong></td><td>gpt-6.2-sol</td><td>Frontier</td><td>$2.00</td><td>$10.00</td><td>$0.10</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>Claude Sonnet 5.5</td><td>Frontier</td><td>$2.00</td><td>$10.00</td><td>$0.10</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>Claude Opus 5.5</td><td>Heavy Agentic</td><td>$4.00</td><td>$20.00</td><td>$0.20</td></tr>
+<tr><td><strong>OpenAI</strong></td><td>gpt-6.3-astra</td><td>Max Reasoning</td><td>$8.00</td><td>$40.00</td><td>$0.40</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>Claude Fable 5.2</td><td>Max Reasoning</td><td>$8.00</td><td>$40.00</td><td>$0.20</td></tr>
+</tbody></table></div>
+<p class="small">Standard short-context rates. Priority/fast modes, long-context, batch and regional processing are priced differently by each vendor. Model your own workload in the <a href="/llm-workflow-token-cost-calculator/">LLM workflow token cost calculator</a>. Machine-readable values: <a href="/data/">open dataset</a>.</p>
+<div class="cta cc-upd-cta"><h2 style="margin-top:0">Model your token spend</h2><p>Estimate monthly LLM cost from your input/output volume, or compare providers head to head.</p>
+<div class="cc-cta-row"><a class="btn btn-primary" href="/llm-workflow-token-cost-calculator/">LLM token cost calculator &rarr;</a> <a class="btn btn-secondary" href="/compare/openai-vs-anthropic-api/">OpenAI vs. Anthropic API pricing &rarr;</a></div></div>
+
+<h2 id="sources">Primary sources</h2>
+<ul class="cc-src-list">
+<li><a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">OpenAI — API Pricing</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://docs.anthropic.com/en/docs/about-claude/pricing" target="_blank" rel="noopener">Anthropic — Claude API Pricing</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://x.ai/docs/developers/pricing" target="_blank" rel="noopener">xAI — Developer Pricing</a> &mdash; verified December 20, 2026</li>
+</ul>
+      <p class="small">Published by Cane Capital LLC. Informational estimates only; confirm current figures with the cited primary sources. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </article>
+
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">Head-to-head comparison</span><time datetime="2026-12-20">December 20, 2026</time></div>
+      <h3><a href="/compare/openai-vs-anthropic-api/">OpenAI vs. Anthropic API Pricing (2026)</a></h3>
+      <p>Verified pricing, positioning and best-fit matrix for buyers comparing providers. <a href="/compare/openai-vs-anthropic-api/">Read the comparison &rarr;</a></p>
+    </article>
+
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">Comparison matrix</span><time datetime="2026-12-20">December 20, 2026</time></div>
+      <h3><a href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/">Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways Full-Stack Pricing Matrix</a></h3>
+      <p>Our flagship multi-provider matrix with verified public pricing. <a href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/">Open the matrix &rarr;</a></p>
+    </article>
+  </div>
+
+  <section class="card" style="margin:22px 0">
+    <h2 style="margin-top:0">Follow updates</h2>
+    <p>New primary-source briefs and comparisons are added regularly. Subscribe with any RSS reader: <a href="/feed.xml">stackcostindex.com/feed.xml</a>. Machine-readable data: <a href="/data/">open dataset</a> &middot; <a href="/llms.txt">llms.txt</a>.</p>
+  </section>
+  <NextSteps />
+</BaseLayout>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-fresh-inner{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;padding:16px 20px;border:1px solid var(--f-line);border-left:4px solid var(--f-accent);border-radius:var(--p-radius,14px);background:var(--f-surface);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-fresh-label{font-family:var(--p-display,inherit);font-weight:800;color:var(--f-ink);font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-width:210px}
+.cc-fresh-label .cc-fresh-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--f-accent)}
+.cc-fresh-label .cc-fresh-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-soft)}
+.cc-fresh-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-fresh-item{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--f-line);text-decoration:none!important;color:var(--f-ink)!important;transition:border-color .15s,background .15s}
+.cc-fresh-item:hover,.cc-fresh-item:focus-visible{border-color:var(--f-accent);background:var(--f-soft);outline:none}
+.cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
+.cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
+.cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
+.cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
+.cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VendorCtaCard from '../../components/VendorCtaCard.astro';
 import { buildBreadcrumbSchema, buildFaqSchema, SITE_URL } from '../../lib/schema';
+import NextSteps from '../../components/NextSteps.astro';
 
 const canonicalPath = '/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/';
 const faqs = [
@@ -121,6 +122,15 @@ const schemas = [
                 <td>Marketing teams &amp; enterprise WordPress SLA</td>
                 <td><a href="/kinsta-vs-wp-engine-cost-calculator/">Kinsta vs. WP Engine</a></td>
               </tr>
+              <tr>
+                <td><strong>Railway</strong></td>
+                <td>Cloud Deployment (apps, AI backends, databases)</td>
+                <td>Plan subscription + per-second resource usage</td>
+                <td class="num">$5/mo Hobby ($20/mo Pro)</td>
+                <td class="num">Usage-based</td>
+                <td>Deploying apps, AI backends &amp; databases from a repo</td>
+                <td><a href="https://railway.com?referralCode=nZdzAq" target="_blank" rel="sponsored noopener noreferrer" data-vendor="railway">$20 free credit for new users &rarr;</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -132,6 +142,7 @@ const schemas = [
         <VendorCtaCard vendorId="elevenlabs" pageSlug="compare-matrix" placement="matrix-cta" />
         <VendorCtaCard vendorId="kinsta" pageSlug="compare-matrix" placement="matrix-cta" />
         <VendorCtaCard vendorId="cloudways" pageSlug="compare-matrix" placement="matrix-cta" />
+        <VendorCtaCard vendorId="railway" pageSlug="compare-matrix" placement="matrix-cta" />
       </div>
 
       <div class="card">
@@ -145,4 +156,5 @@ const schemas = [
       </div>
     </div>
   </section>
+  <NextSteps />
 </BaseLayout>

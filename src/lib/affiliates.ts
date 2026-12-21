@@ -9,6 +9,10 @@ export function getVendor(id: VendorId) {
 export function buildVendorUrl(id: VendorId, pageSlug: string, placement = 'cta-card'): string {
   const vendor = affiliatesData.vendors[id];
   const base = vendor.trackingUrl || vendor.officialUrl;
+  // Partner links that must stay byte-exact (e.g. Railway referralCode) are emitted unchanged.
+  if (vendor.trackingUrl && (vendor as { exactTrackingUrl?: boolean }).exactTrackingUrl) {
+    return vendor.trackingUrl;
+  }
   try {
     const url = new URL(base);
     if (vendor.trackingUrl) {

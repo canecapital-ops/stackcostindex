@@ -26,6 +26,9 @@ const href = buildVendorUrl(vendorId, pageSlug, placement);
     target="_blank"
     rel="sponsored noopener noreferrer"
     data-vendor={vendor.id}
+    data-partner={vendor.id}
+    data-cta-slot={placement}
+    data-page={pageSlug}
     data-subid={`${pageSlug}_${placement}`}
   >
     {vendor.ctaLabel} &rarr;

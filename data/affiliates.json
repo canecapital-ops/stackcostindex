@@ -15,7 +15,7 @@
       "subIdParam": "sub_id",
       "ctaLabel": "Start Free on Make",
       "tagline": "Visual workflow automation from $12/mo (10,000 credits)",
-      "badge": "Best Value / Volume",
+      "badge": "Workflow Automation",
       "highlights": [
         "1,000 free credits/mo forever",
         "Core plan from $12/mo monthly (~25% off annually)",
@@ -31,7 +31,7 @@
       "subIdParam": "subid",
       "ctaLabel": "View Zapier Plans",
       "tagline": "10,000+ apps & Next Gen Zaps from $19.99/mo (annual)",
-      "badge": "Broadest Ecosystem",
+      "badge": "Workflow Automation",
       "highlights": [
         "14-day Professional trial, no card required",
         "10,000+ app connectors & Zapier MCP",
@@ -47,7 +47,7 @@
       "subIdParam": "subid",
       "ctaLabel": "Explore n8n Pricing",
       "tagline": "Execution-based billing with unlimited workflow steps",
-      "badge": "Best for Complex Multi-Step",
+      "badge": "Workflow Automation",
       "highlights": [
         "Cloud Starter from €20/mo billed annually (2,500 executions)",
         "Unlimited steps per workflow execution",
@@ -63,7 +63,7 @@
       "subIdParam": "subid",
       "ctaLabel": "Try ElevenLabs Free",
       "tagline": "Ultra-low latency TTS ($0.04/1k chars) & ElevenAgents (~$0.08/min)",
-      "badge": "Top Voice Quality",
+      "badge": "Voice AI & TTS",
       "highlights": [
         "10,000 free monthly credits & 15 free agent minutes",
         "v4 Turbo & Flash TTS at $0.04 per 1,000 characters",
@@ -79,7 +79,7 @@
       "subIdParam": "subid",
       "ctaLabel": "Start Kinsta (1st Month Free)",
       "tagline": "Managed WordPress from $35/mo ($30/mo annual) with 1st month free",
-      "badge": "Managed Speed & Support",
+      "badge": "Managed WordPress",
       "highlights": [
         "First month free on Single 35k & WP 2 plans",
         "24/7 human engineering support + unlimited free migrations",
@@ -95,7 +95,7 @@
       "subIdParam": "subid",
       "ctaLabel": "Start Cloudways 3-Day Free Trial",
       "tagline": "Managed cloud from $14/mo with unlimited websites & visits",
-      "badge": "Best Agency Margin",
+      "badge": "Managed Cloud",
       "highlights": [
         "No per-site or per-visit billing caps",
         "DigitalOcean Premium NVMe from $14/mo to $99/mo",
@@ -111,11 +111,28 @@
       "subIdParam": "subid",
       "ctaLabel": "Compare WP Engine Plans",
       "tagline": "Managed WordPress starting at $28/mo (billed annually)",
-      "badge": "Enterprise WordPress",
+      "badge": "Managed WordPress",
       "highlights": [
         "Essential plans scale from 1 to 30 sites (25k–400k visits)",
         "Daily automated backups, free SSL & Genesis Blocks",
         "Business tier adds isolated resources & 99.99% uptime SLA"
+      ]
+    },
+    "railway": {
+      "id": "railway",
+      "name": "Railway",
+      "category": "deployment",
+      "officialUrl": "https://railway.com/pricing",
+      "trackingUrl": "https://railway.com?referralCode=nZdzAq",
+      "exactTrackingUrl": true,
+      "subIdParam": "sub_id",
+      "ctaLabel": "Claim $20 Free Credit on Railway",
+      "tagline": "Cloud deployment platform for apps, AI backends, services, and databases",
+      "badge": "Cloud Deployment",
+      "highlights": [
+        "$20 in credits for new users who sign up through our partner link",
+        "Hobby plan $5/mo and Pro plan $20/mo, with usage billed on top of included usage",
+        "Deploy services, databases, workers, and cron jobs from a repo on one canvas"
       ]
     }
   }

@@ -10,6 +10,8 @@ export const GET: APIRoute = () => {
     '/disclosure/',
     '/privacy/',
     '/terms/',
+    '/data/', '/compare/openai-vs-anthropic-api/', '/updates/',
+    '/embed/',
   ];
   const calcPaths = catalog.calculators.map((c) => `/${c.slug}/`);
   const all = [...staticPaths, ...calcPaths];

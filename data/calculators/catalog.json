@@ -203,7 +203,8 @@
       "description": "Compare verified Dec 2026 API token pricing across OpenAI (gpt-6 series), Anthropic (Claude 5.5 series), and xAI (Grok 4.5–4.7) with prompt caching savings.",
       "ctaVendors": [
         "make",
-        "elevenlabs"
+        "elevenlabs",
+        "railway"
       ],
       "faqs": [
         {
@@ -224,7 +225,8 @@
       "description": "Compare Kinsta's per-site/visit managed WordPress plans against Cloudways' per-server DigitalOcean Premium plans (unlimited sites & visits) to see exact monthly & annual TCO.",
       "ctaVendors": [
         "kinsta",
-        "cloudways"
+        "cloudways",
+        "railway"
       ],
       "faqs": [
         {
@@ -245,7 +247,8 @@
       "description": "Compare Kinsta Single/WP plans against WP Engine Essential & Business tiers across site count, monthly visits, storage, and annual billing discounts.",
       "ctaVendors": [
         "kinsta",
-        "wpengine"
+        "wpengine",
+        "railway"
       ],
       "faqs": [
         {
@@ -266,7 +269,8 @@
       "description": "Compare Cloudways DigitalOcean Premium servers against WP Engine Essential & Business tiers across multi-site portfolios, visit spikes, and DevOps effort.",
       "ctaVendors": [
         "cloudways",
-        "wpengine"
+        "wpengine",
+        "railway"
       ],
       "faqs": [
         {
@@ -288,7 +292,8 @@
       "ctaVendors": [
         "kinsta",
         "cloudways",
-        "wpengine"
+        "wpengine",
+        "railway"
       ],
       "faqs": [
         {
@@ -309,7 +314,8 @@
       "description": "Calculate monthly recurring profit and gross margin when reselling managed WordPress care plans hosted on Cloudways, Kinsta, or WP Engine.",
       "ctaVendors": [
         "cloudways",
-        "kinsta"
+        "kinsta",
+        "railway"
       ],
       "faqs": [
         {
