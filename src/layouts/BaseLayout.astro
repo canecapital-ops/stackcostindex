@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/design-v2.css';
 import { SITE_NAME, SITE_URL } from '../lib/schema';
+import SisterNetwork from '../components/SisterNetwork.astro';
 
 interface Props {
   title: string;
@@ -121,6 +122,7 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
             </ul>
           </div>
         </div>
+        <SisterNetwork />
         <div class="footer-bottom">
           <span>&copy; 2026 Cane Capital LLC. All rights reserved. Pricing datasets verified Dec 20, 2026.</span>
           <span>Independent benchmark tool &middot; <a href="/disclosure/">Affiliate Disclosure</a></span>
