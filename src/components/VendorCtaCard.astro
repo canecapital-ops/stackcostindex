@@ -1,0 +1,33 @@
+---
+import { buildVendorUrl, getVendor, type VendorId } from '../lib/affiliates';
+
+interface Props {
+  vendorId: VendorId;
+  pageSlug: string;
+  placement?: string;
+}
+
+const { vendorId, pageSlug, placement = 'cta-card' } = Astro.props;
+const vendor = getVendor(vendorId);
+const href = buildVendorUrl(vendorId, pageSlug, placement);
+---
+<div class="cta-card">
+  <div>
+    <span class="cta-badge">{vendor.badge}</span>
+    <h3 style="margin: 10px 0 4px; font-size: 1.15rem;">{vendor.name}</h3>
+    <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-muted);">{vendor.tagline}</p>
+    <ul class="cta-list">
+      {vendor.highlights.map((h) => <li>{h}</li>)}
+    </ul>
+  </div>
+  <a
+    class="cta-btn"
+    href={href}
+    target="_blank"
+    rel="sponsored noopener noreferrer"
+    data-vendor={vendor.id}
+    data-subid={`${pageSlug}_${placement}`}
+  >
+    {vendor.ctaLabel} &rarr;
+  </a>
+</div>

@@ -1,0 +1,122 @@
+{
+  "lastVerifiedDate": "2026-12-20",
+  "entity": "Cane Capital LLC",
+  "subIdDefaults": {
+    "utmSource": "stackcostindex",
+    "utmMedium": "calculator"
+  },
+  "vendors": {
+    "make": {
+      "id": "make",
+      "name": "Make",
+      "category": "automation",
+      "officialUrl": "https://www.make.com/en/pricing",
+      "trackingUrl": null,
+      "subIdParam": "sub_id",
+      "ctaLabel": "Start Free on Make",
+      "tagline": "Visual workflow automation from $12/mo (10,000 credits)",
+      "badge": "Best Value / Volume",
+      "highlights": [
+        "1,000 free credits/mo forever",
+        "Core plan from $12/mo monthly (~25% off annually)",
+        "3,500+ app integrations with routers & filters"
+      ]
+    },
+    "zapier": {
+      "id": "zapier",
+      "name": "Zapier",
+      "category": "automation",
+      "officialUrl": "https://zapier.com/pricing",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "ctaLabel": "View Zapier Plans",
+      "tagline": "10,000+ apps & Next Gen Zaps from $19.99/mo (annual)",
+      "badge": "Broadest Ecosystem",
+      "highlights": [
+        "14-day Professional trial, no card required",
+        "10,000+ app connectors & Zapier MCP",
+        "33% discount on annual billing"
+      ]
+    },
+    "n8n": {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "automation",
+      "officialUrl": "https://n8n.io/pricing/",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "ctaLabel": "Explore n8n Pricing",
+      "tagline": "Execution-based billing with unlimited workflow steps",
+      "badge": "Best for Complex Multi-Step",
+      "highlights": [
+        "Cloud Starter from €20/mo billed annually (2,500 executions)",
+        "Unlimited steps per workflow execution",
+        "Self-hostable fair-code Community Edition"
+      ]
+    },
+    "elevenlabs": {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "voice",
+      "officialUrl": "https://elevenlabs.io/pricing",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "ctaLabel": "Try ElevenLabs Free",
+      "tagline": "Ultra-low latency TTS ($0.04/1k chars) & ElevenAgents (~$0.08/min)",
+      "badge": "Top Voice Quality",
+      "highlights": [
+        "10,000 free monthly credits & 15 free agent minutes",
+        "v4 Turbo & Flash TTS at $0.04 per 1,000 characters",
+        "ElevenAgents from $22/mo (275 min) or $99/mo (1,238 min)"
+      ]
+    },
+    "kinsta": {
+      "id": "kinsta",
+      "name": "Kinsta",
+      "category": "hosting",
+      "officialUrl": "https://kinsta.com/pricing/",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "ctaLabel": "Start Kinsta (1st Month Free)",
+      "tagline": "Managed WordPress from $35/mo ($30/mo annual) with 1st month free",
+      "badge": "Managed Speed & Support",
+      "highlights": [
+        "First month free on Single 35k & WP 2 plans",
+        "24/7 human engineering support + unlimited free migrations",
+        "Agency plans scale cleanly to 20–60+ WordPress installs"
+      ]
+    },
+    "cloudways": {
+      "id": "cloudways",
+      "name": "Cloudways",
+      "category": "hosting",
+      "officialUrl": "https://www.cloudways.com/en/pricing.php",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "ctaLabel": "Start Cloudways 3-Day Free Trial",
+      "tagline": "Managed cloud from $14/mo with unlimited websites & visits",
+      "badge": "Best Agency Margin",
+      "highlights": [
+        "No per-site or per-visit billing caps",
+        "DigitalOcean Premium NVMe from $14/mo to $99/mo",
+        "Includes Object Cache Pro, Redis, and free migration"
+      ]
+    },
+    "wpengine": {
+      "id": "wpengine",
+      "name": "WP Engine",
+      "category": "hosting",
+      "officialUrl": "https://wpengine.com/plans/",
+      "trackingUrl": null,
+      "subIdParam": "subid",
+      "ctaLabel": "Compare WP Engine Plans",
+      "tagline": "Managed WordPress starting at $28/mo (billed annually)",
+      "badge": "Enterprise WordPress",
+      "highlights": [
+        "Essential plans scale from 1 to 30 sites (25k–400k visits)",
+        "Daily automated backups, free SSL & Genesis Blocks",
+        "Business tier adds isolated resources & 99.99% uptime SLA"
+      ]
+    }
+  }
+}

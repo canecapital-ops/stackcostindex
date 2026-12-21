@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VendorCtaCard from '../components/VendorCtaCard.astro';
+import catalog from '../../data/calculators/catalog.json';
+import { buildWebsiteSchema } from '../lib/schema';
+
+const autoCalcs = catalog.calculators.filter((c) => c.category === 'automation');
+const voiceCalcs = catalog.calculators.filter((c) => c.category === 'voice');
+const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
+---
+<BaseLayout
+  title="StackCostIndex — AI Workflow, Voice Agent & Managed Cloud TCO Calculators (2026)"
+  description="Ungated, primary-source TCO calculators comparing Make, Zapier, n8n, ElevenLabs, OpenAI, Anthropic, xAI, Kinsta, Cloudways, and WP Engine using verified Dec 20, 2026 pricing."
+  canonicalPath="/"
+  schemas={[buildWebsiteSchema()]}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Verified Dec 20, 2026 &middot; 15 Ungated TCO Calculators</div>
+      <h1>AI Workflow, Voice Agent &amp; Managed Cloud Cost Benchmarks</h1>
+      <p class="lead">
+        Stop guessing SaaS and API bills from marketing pricing sliders. Model real 12-month Total Cost of Ownership across Make, Zapier, n8n, ElevenLabs, OpenAI, Anthropic, xAI, Kinsta, Cloudways, and WP Engine—backed by official public rate cards.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
+        <a class="cta-btn" href="/make-vs-zapier-cost-calculator/">Compare Make vs. Zapier &rarr;</a>
+        <a class="cta-btn" style="background:#059669;" href="/ai-voice-agent-per-minute-calculator/">Voice Agent $/Min Calculator &rarr;</a>
+        <a class="cta-btn" style="background:#334155;" href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/">Full-Stack Matrix</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="margin-bottom: 28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.25rem;">Instant Stack TCO Switcher</h2>
+          <span style="font-size:0.8rem; color:var(--ink-muted);">Live verified Dec 20, 2026 rate cards</span>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="auto">1. Automation TCO</button>
+          <button type="button" class="tab-btn" data-tab="voice">2. Voice Agent $/Min</button>
+          <button type="button" class="tab-btn" data-tab="cloud">3. Managed Cloud TCO</button>
+        </div>
+
+        <!-- Tab 1: Automation -->
+        <div class="tab-panel active" id="panel-auto">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="hm-auto-actions">Monthly Workflow Actions</label>
+                  <span class="control-val" id="hm-auto-actions-val">50,000</span>
+                </div>
+                <input type="range" id="hm-auto-actions" min="5000" max="250000" step="5000" value="50000" />
+              </div>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin:0;">
+                Comparing annual billing: Make Core (~$0.90/1k credits), Zapier Professional task tiers, and n8n Cloud Pro (assuming 6 steps/execution).
+              </p>
+            </div>
+            <div class="kpi-strip" style="margin:0;">
+              <div class="kpi-box highlight">
+                <div class="kpi-label">Make Core</div>
+                <div class="kpi-value" id="hm-make-usd">$43/mo</div>
+                <div class="kpi-sub">Annual billing</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Zapier Pro</div>
+                <div class="kpi-value" id="hm-zap-usd">$289/mo</div>
+                <div class="kpi-sub">Annual billing</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Annual Savings</div>
+                <div class="kpi-value" id="hm-auto-save">$2,952/yr</div>
+                <div class="kpi-sub"><a href="/make-vs-zapier-cost-calculator/">Full calculator &rarr;</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Voice -->
+        <div class="tab-panel" id="panel-voice">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="hm-voice-min">Monthly Voice Agent Minutes</label>
+                  <span class="control-val" id="hm-voice-min-val">2,500 min</span>
+                </div>
+                <input type="range" id="hm-voice-min" min="250" max="20000" step="250" value="2500" />
+              </div>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin:0;">
+                Models ElevenLabs v4 Turbo TTS ($0.04/1k chars) + Scribe v3 Live STT ($0.22/hr) + fast LLM routing + SIP trunk ($0.013/min) vs. bundled ElevenAgents ($0.08/min).
+              </p>
+            </div>
+            <div class="kpi-strip" style="margin:0;">
+              <div class="kpi-box highlight">
+                <div class="kpi-label">Modular DIY</div>
+                <div class="kpi-value" id="hm-voice-diy">$93/mo</div>
+                <div class="kpi-sub">~$0.037/min</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">ElevenAgents</div>
+                <div class="kpi-value" id="hm-voice-el">$235/mo</div>
+                <div class="kpi-sub">Managed orchestration</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">vs. Human Agent</div>
+                <div class="kpi-value" id="hm-voice-human">$1,083/mo</div>
+                <div class="kpi-sub"><a href="/ai-voice-agent-per-minute-calculator/">Full breakdown &rarr;</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Managed Cloud -->
+        <div class="tab-panel" id="panel-cloud">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="hm-cloud-sites">WordPress Sites Hosted</label>
+                  <span class="control-val" id="hm-cloud-sites-val">10 sites</span>
+                </div>
+                <input type="range" id="hm-cloud-sites" min="1" max="50" step="1" value="10" />
+              </div>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin:0;">
+                Comparing Cloudways DigitalOcean Premium servers (unlimited sites) vs. Kinsta &amp; WP Engine multi-site annual tiers (assuming 15k visits/site).
+              </p>
+            </div>
+            <div class="kpi-strip" style="margin:0;">
+              <div class="kpi-box highlight">
+                <div class="kpi-label">Cloudways DO</div>
+                <div class="kpi-value" id="hm-cw-usd">$37/mo</div>
+                <div class="kpi-sub">Unlimited visits</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Kinsta Annual</div>
+                <div class="kpi-value" id="hm-ki-usd">$188/mo</div>
+                <div class="kpi-sub">Managed containers</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Annual Spread</div>
+                <div class="kpi-value" id="hm-cloud-save">$1,812/yr</div>
+                <div class="kpi-sub"><a href="/kinsta-vs-cloudways-cost-calculator/">Full comparison &rarr;</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 1 -->
+      <div id="automation" style="margin-bottom: 32px;">
+        <h2 style="font-size:1.35rem; margin-bottom:14px;">Workflow Automation TCO Calculators (5)</h2>
+        <div class="grid-3">
+          {autoCalcs.map((c) => (
+            <div class="card">
+              <h3 style="font-size:1.05rem; margin-bottom:8px;"><a href={`/${c.slug}/`}>{c.h1}</a></h3>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 12px;">{c.description}</p>
+              <a href={`/${c.slug}/`} style="font-weight:700; font-size:0.88rem;">Open Calculator &rarr;</a>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Category 2 -->
+      <div id="voice" style="margin-bottom: 32px;">
+        <h2 style="font-size:1.35rem; margin-bottom:14px;">AI Voice Agent &amp; LLM API Calculators (5)</h2>
+        <div class="grid-3">
+          {voiceCalcs.map((c) => (
+            <div class="card">
+              <h3 style="font-size:1.05rem; margin-bottom:8px;"><a href={`/${c.slug}/`}>{c.h1}</a></h3>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 12px;">{c.description}</p>
+              <a href={`/${c.slug}/`} style="font-weight:700; font-size:0.88rem;">Open Calculator &rarr;</a>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Category 3 -->
+      <div id="hosting" style="margin-bottom: 36px;">
+        <h2 style="font-size:1.35rem; margin-bottom:14px;">Managed Cloud &amp; WordPress Hosting TCO Calculators (5)</h2>
+        <div class="grid-3">
+          {hostCalcs.map((c) => (
+            <div class="card">
+              <h3 style="font-size:1.05rem; margin-bottom:8px;"><a href={`/${c.slug}/`}>{c.h1}</a></h3>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 12px;">{c.description}</p>
+              <a href={`/${c.slug}/`} style="font-weight:700; font-size:0.88rem;">Open Calculator &rarr;</a>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Featured Partners -->
+      <div>
+        <h2 style="font-size:1.35rem; margin-bottom:14px;">Top-Ranked Production Stack Platforms</h2>
+        <div class="grid-4">
+          <VendorCtaCard vendorId="make" pageSlug="home" placement="home-grid" />
+          <VendorCtaCard vendorId="elevenlabs" pageSlug="home" placement="home-grid" />
+          <VendorCtaCard vendorId="kinsta" pageSlug="home" placement="home-grid" />
+          <VendorCtaCard vendorId="cloudways" pageSlug="home" placement="home-grid" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((b) => b.classList.remove('active'));
+          panels.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      // Tab 1 live
+      const autoIn = document.getElementById('hm-auto-actions');
+      function updateAuto() {
+        const a = Number(autoIn.value);
+        document.getElementById('hm-auto-actions-val').textContent = a.toLocaleString('en-US');
+        const blocks = Math.max(1, Math.ceil(a / 10000));
+        const disc = blocks >= 15 ? 0.90 : blocks >= 4 ? 0.95 : 1.0;
+        const mk = blocks * 12 * disc * 0.75;
+        const zapTiers = [[5000,89],[10000,129],[20000,189],[50000,289],[100000,489],[200000,769],[300000,1069]];
+        const zp = (zapTiers.find((t) => t[0] >= a) || zapTiers[zapTiers.length - 1])[1];
+        document.getElementById('hm-make-usd').textContent = fmt(mk) + '/mo';
+        document.getElementById('hm-zap-usd').textContent = fmt(zp) + '/mo';
+        document.getElementById('hm-auto-save').textContent = fmt(Math.max(0, zp - mk) * 12) + '/yr';
+      }
+      autoIn.addEventListener('input', updateAuto);
+      updateAuto();
+
+      // Tab 2 live
+      const voiceIn = document.getElementById('hm-voice-min');
+      function updateVoice() {
+        const m = Number(voiceIn.value);
+        document.getElementById('hm-voice-min-val').textContent = m.toLocaleString('en-US') + ' min';
+        const diy = m * 0.037;
+        const el = m * 0.094;
+        const human = (m / 60) * 26;
+        document.getElementById('hm-voice-diy').textContent = fmt(diy) + '/mo';
+        document.getElementById('hm-voice-el').textContent = fmt(el) + '/mo';
+        document.getElementById('hm-voice-human').textContent = fmt(human) + '/mo';
+      }
+      voiceIn.addEventListener('input', updateVoice);
+      updateVoice();
+
+      // Tab 3 live
+      const cloudIn = document.getElementById('hm-cloud-sites');
+      function updateCloud() {
+        const s = Number(cloudIn.value);
+        document.getElementById('hm-cloud-sites-val').textContent = s + (s === 1 ? ' site' : ' sites');
+        const cw = s <= 3 ? 14 : s <= 8 ? 28 : s <= 12 ? 37 : s <= 22 ? 54 : 99;
+        const ki = s === 1 ? 30 : s <= 2 ? 59 : s <= 5 ? 96 : s <= 10 ? 188 : s <= 20 ? 284 : s <= 40 ? 375 : 563;
+        document.getElementById('hm-cw-usd').textContent = fmt(cw) + '/mo';
+        document.getElementById('hm-ki-usd').textContent = fmt(ki) + '/mo';
+        document.getElementById('hm-cloud-save').textContent = fmt(Math.max(0, ki - cw) * 12) + '/yr';
+      }
+      cloudIn.addEventListener('input', updateCloud);
+      updateCloud();
+    })();
+  </script>
+</BaseLayout>

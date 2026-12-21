@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VendorCtaCard from '../../components/VendorCtaCard.astro';
+import { buildBreadcrumbSchema, buildFaqSchema, SITE_URL } from '../../lib/schema';
+
+const canonicalPath = '/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/';
+const faqs = [
+  {
+    q: 'How were the 2026 prices in this matrix verified?',
+    a: 'Every entry price, billing unit, and annual discount was verified directly from each vendor’s official public pricing page on December 20, 2026. We do not use estimated or third-party scraped numbers.',
+  },
+  {
+    q: 'What is the highest-leverage full-stack combo for an AI agency or SaaS team?',
+    a: 'Pairing Make (or n8n) for workflow orchestration, ElevenLabs v4 Turbo / ElevenAgents for voice synthesis, and Cloudways or Kinsta for managed cloud hosting delivers predictable unit economics with 75%–90% agency gross margins.',
+  },
+];
+
+const schemas = [
+  buildFaqSchema(faqs),
+  buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Full-Stack Comparison Matrix', path: canonicalPath },
+  ]),
+];
+---
+<BaseLayout
+  title="Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways — 2026 Full-Stack Pricing Matrix"
+  description="Verified Dec 20, 2026 side-by-side comparison matrix covering Make, Zapier, n8n, ElevenLabs, Kinsta, Cloudways, and WP Engine: entry pricing, billing meters, annual discounts, and ideal fit."
+  canonicalPath={canonicalPath}
+  schemas={schemas}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>Full-Stack Comparison Matrix</span></div>
+      <div class="hero-badge">Flagship Benchmark &middot; Verified Dec 20, 2026</div>
+      <h1>Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways</h1>
+      <p class="lead">
+        Side-by-side verified 2026 pricing, billing meters, scaling economics, and best-fit workloads across the core AI automation, voice agent, and managed cloud stack.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="margin-bottom: 28px;">
+        <h2 style="font-size:1.25rem;">Verified 2026 Full-Stack Pricing Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vendor</th>
+                <th>Category</th>
+                <th>Billing Meter</th>
+                <th class="num">Entry Paid Price</th>
+                <th class="num">Annual Discount</th>
+                <th>Best Fit</th>
+                <th>Calculator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Make</strong></td>
+                <td>Workflow Automation</td>
+                <td>1 credit / module action</td>
+                <td class="num">$12/mo (10k credits)</td>
+                <td class="num">~25% off</td>
+                <td>High-volume visual workflows &amp; agencies</td>
+                <td><a href="/make-vs-zapier-cost-calculator/">Make vs. Zapier</a></td>
+              </tr>
+              <tr>
+                <td><strong>Zapier</strong></td>
+                <td>Workflow Automation</td>
+                <td>1 task / action (1–5x AI)</td>
+                <td class="num">$19.99/mo (annual, 750)</td>
+                <td class="num">33% off</td>
+                <td>Long-tail SaaS apps (10,000+) &amp; MCP</td>
+                <td><a href="/zapier-vs-n8n-cost-calculator/">Zapier vs. n8n</a></td>
+              </tr>
+              <tr>
+                <td><strong>n8n</strong></td>
+                <td>Workflow Automation</td>
+                <td>1 execution (unlimited steps)</td>
+                <td class="num">&euro;20/mo (annual, 2.5k)</td>
+                <td class="num">~17% off</td>
+                <td>Complex 10+ step AI agent workflows</td>
+                <td><a href="/make-vs-n8n-cost-calculator/">Make vs. n8n</a></td>
+              </tr>
+              <tr>
+                <td><strong>ElevenLabs</strong></td>
+                <td>AI Voice &amp; Agents</td>
+                <td>Credits / $0.04–$0.08 per 1k chars</td>
+                <td class="num">$5/mo annual ($22 Creator)</td>
+                <td class="num">2 mo free</td>
+                <td>Real-time voice agents &amp; ultra-low latency TTS</td>
+                <td><a href="/elevenlabs-cost-calculator/">ElevenLabs Cost</a></td>
+              </tr>
+              <tr>
+                <td><strong>Kinsta</strong></td>
+                <td>Managed WordPress</td>
+                <td>Per install + monthly visits</td>
+                <td class="num">$30/mo annual ($35 mo)</td>
+                <td class="num">2 mo free</td>
+                <td>Hands-off speed, 24/7 engineering support</td>
+                <td><a href="/kinsta-vs-cloudways-cost-calculator/">Kinsta vs. Cloudways</a></td>
+              </tr>
+              <tr>
+                <td><strong>Cloudways</strong></td>
+                <td>Managed Cloud</td>
+                <td>Per server (unlimited sites)</td>
+                <td class="num">$14/mo (DO 1GB NVMe)</td>
+                <td class="num">Pay-as-you-go</td>
+                <td>Multi-site agencies maximizing gross margin</td>
+                <td><a href="/agency-hosting-reseller-margin-calculator/">Agency Margin</a></td>
+              </tr>
+              <tr>
+                <td><strong>WP Engine</strong></td>
+                <td>Managed WordPress</td>
+                <td>Essential (1–30 sites / visits)</td>
+                <td class="num">$28/mo annual</td>
+                <td class="num">Annual discount</td>
+                <td>Marketing teams &amp; enterprise WordPress SLA</td>
+                <td><a href="/kinsta-vs-wp-engine-cost-calculator/">Kinsta vs. WP Engine</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.3rem; margin-bottom:14px;">Launch Your Production Stack</h2>
+      <div class="grid-4" style="margin-bottom:28px;">
+        <VendorCtaCard vendorId="make" pageSlug="compare-matrix" placement="matrix-cta" />
+        <VendorCtaCard vendorId="elevenlabs" pageSlug="compare-matrix" placement="matrix-cta" />
+        <VendorCtaCard vendorId="kinsta" pageSlug="compare-matrix" placement="matrix-cta" />
+        <VendorCtaCard vendorId="cloudways" pageSlug="compare-matrix" placement="matrix-cta" />
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.2rem;">Methodology &amp; FAQ</h2>
+        {faqs.map((f) => (
+          <div class="faq-item">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

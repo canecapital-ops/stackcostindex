@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { SITE_NAME, SITE_URL } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  schemas?: object[];
+}
+
+const { title, description, canonicalPath, schemas = [] } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {schemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>StackCostIndex</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/workflow-automation-tco-calculator/">Automation TCO</a>
+          <a href="/ai-voice-agent-per-minute-calculator/">Voice &amp; LLM</a>
+          <a href="/managed-wordpress-tco-calculator/">Managed Cloud</a>
+          <a href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/" class="nav-cta">Full Stack Matrix</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">StackCostIndex</div>
+            <p style="margin:0; line-height:1.5;">
+              Ungated, primary-source TCO calculators and 2026 pricing benchmarks for AI workflow automation, voice agents, LLM APIs, and managed cloud hosting.
+            </p>
+          </div>
+          <div>
+            <div class="footer-title">Automation Calculators</div>
+            <ul class="footer-links">
+              <li><a href="/make-vs-zapier-cost-calculator/">Make vs. Zapier</a></li>
+              <li><a href="/make-vs-n8n-cost-calculator/">Make vs. n8n</a></li>
+              <li><a href="/zapier-vs-n8n-cost-calculator/">Zapier vs. n8n</a></li>
+              <li><a href="/workflow-automation-tco-calculator/">Workflow TCO</a></li>
+              <li><a href="/agency-automation-margin-calculator/">Agency Margin</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-title">Voice &amp; LLM APIs</div>
+            <ul class="footer-links">
+              <li><a href="/elevenlabs-cost-calculator/">ElevenLabs Cost</a></li>
+              <li><a href="/ai-voice-agent-per-minute-calculator/">Voice Agent $/Min</a></li>
+              <li><a href="/ai-customer-support-voice-roi-calculator/">Support Voice ROI</a></li>
+              <li><a href="/tts-api-pricing-calculator/">TTS &amp; STT API</a></li>
+              <li><a href="/llm-workflow-token-cost-calculator/">LLM Token Cost</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-title">Managed Cloud &amp; Legal</div>
+            <ul class="footer-links">
+              <li><a href="/kinsta-vs-cloudways-cost-calculator/">Kinsta vs. Cloudways</a></li>
+              <li><a href="/kinsta-vs-wp-engine-cost-calculator/">Kinsta vs. WP Engine</a></li>
+              <li><a href="/cloudways-vs-wp-engine-cost-calculator/">Cloudways vs. WP Engine</a></li>
+              <li><a href="/agency-hosting-reseller-margin-calculator/">Agency Hosting Margin</a></li>
+              <li><a href="/about/">About</a> &middot; <a href="/disclosure/">FTC Disclosure</a></li>
+              <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Cane Capital LLC. All rights reserved. Pricing datasets verified Dec 20, 2026.</span>
+          <span>Independent benchmark tool &middot; <a href="/disclosure/">Affiliate Disclosure</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
