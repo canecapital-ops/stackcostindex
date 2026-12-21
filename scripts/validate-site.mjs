@@ -38,6 +38,8 @@ check('Affiliates JSON has valid official URLs & no fake tracking IDs', () => {
     assert.ok(v.officialUrl.startsWith('https://'), v.id);
     if (v.id === 'railway') {
       assert.equal(v.trackingUrl, 'https://railway.com?referralCode=nZdzAq', 'Railway live referral link');
+    } else if (v.id === 'make') {
+      assert.equal(v.trackingUrl, 'https://www.make.com/en/register?pc=stackcostindex', 'Make.com live affiliate link');
     } else {
       assert.equal(v.trackingUrl, null, `Expected trackingUrl=null for ${v.id}`);
     }
