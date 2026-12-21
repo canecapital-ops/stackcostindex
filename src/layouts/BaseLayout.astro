@@ -52,6 +52,10 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
   <meta name="twitter:image" content="https://stackcostindex.com/og-image.png" />
   <link rel="alternate" type="application/json" href="/data/index.json" title="StackCostIndex data catalog" />
   <link rel="alternate" type="application/rss+xml" title="StackCostIndex Updates" href="/feed.xml" />
+  <!-- Microsoft Advertising UET tag 343294510 (paid search measurement) -->
+  <script is:inline>
+  (function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"343294510",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");
+  </script>
 </head>
   <body>
     <header class="site-header">
@@ -218,6 +222,43 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
       } catch (e) {}
+    })();
+  </script>
+
+  {/* Microsoft Advertising UET: outbound partner CTA clicks -> custom event "affiliate_click" (label = partner). Matches data-partner, data-vendor on sponsored links, and Make/Railway partner URLs so every affiliate CTA is counted. */}
+  <script is:inline>
+    (function () {
+      var SEL = 'a[data-partner], a[data-vendor][rel~="sponsored"], a[href*="make.com/en/register"], a[href*="railway.com?referralCode"], a[href*="railway.app?referralCode"]';
+      var lastA = null, lastT = 0;
+      function partnerOf(a) {
+        var p = a.getAttribute('data-partner') || a.getAttribute('data-vendor');
+        if (p) return p;
+        var h = (a.getAttribute('href') || '').toLowerCase();
+        if (h.indexOf('make.com/en/register') !== -1) return 'make';
+        if (h.indexOf('railway.com?referralcode') !== -1 || h.indexOf('railway.app?referralcode') !== -1) return 'railway';
+        try { return new URL(a.href, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+      }
+      function fire(e) {
+        try {
+          var t = e.target;
+          if (t && t.nodeType === 3) t = t.parentNode;
+          var a = t && t.closest ? t.closest(SEL) : null;
+          if (!a) return;
+          var now = Date.now();
+          if (a === lastA && now - lastT < 800) return; // de-dupe pointerup + click on the same tap
+          lastA = a; lastT = now;
+          var partner = partnerOf(a);
+          window.uetq = window.uetq || [];
+          window.uetq.push('event', 'affiliate_click', {
+            event_category: 'outbound',
+            event_label: partner,
+            event_value: partner === 'make' ? 1 : 0
+          });
+        } catch (err) {}
+      }
+      document.addEventListener('click', fire, true);
+      document.addEventListener('auxclick', function (e) { if (e.button === 1) fire(e); }, true);
+      document.addEventListener('contextmenu', fire, true);
     })();
   </script>
 </body>
