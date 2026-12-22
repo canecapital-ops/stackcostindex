@@ -46,15 +46,15 @@ check('Affiliates JSON has valid official URLs & no fake tracking IDs', () => {
   }
 });
 
-check('Catalog contains 18 calculators across 3 verticals', () => {
-  assert.equal(catalog.calculators.length, 18);
+check('Catalog contains 21 calculators across 3 verticals', () => {
+  assert.equal(catalog.calculators.length, 21);
   const cats = catalog.calculators.reduce((acc, c) => {
     acc[c.category] = (acc[c.category] || 0) + 1;
     return acc;
   }, {});
-  assert.equal(cats.automation, 8);
+  assert.equal(cats.automation, 10);
   assert.equal(cats.voice, 5);
-  assert.equal(cats.hosting, 5);
+  assert.equal(cats.hosting, 6);
 });
 
 // 2. Pricing math unit assertions

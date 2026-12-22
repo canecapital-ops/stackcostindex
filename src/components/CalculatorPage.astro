@@ -68,6 +68,15 @@ const sourceMap: Record<string, { label: string; url: string }[]> = {
 };
 
 const extraSources: Record<string, { label: string; url: string }[]> = {
+  'railway-pricing-calculator': [
+    { label: 'Railway Pricing (per-second CPU, memory, volume & egress)', url: 'https://railway.com/pricing' },
+  ],
+  'make-com-pricing-calculator': [
+    { label: 'Make.com Official Pricing', url: 'https://www.make.com/en/pricing' },
+  ],
+  'zapier-pricing-calculator': [
+    { label: 'Zapier Official Pricing', url: 'https://zapier.com/pricing' },
+  ],
   'self-hosting-n8n-on-railway-cost': [
     { label: 'Railway Pricing (per-second CPU, memory, volume & egress)', url: 'https://railway.com/pricing' },
   ],
@@ -1139,6 +1148,131 @@ const clientPayload = {
                   const one = calcRailway([p.r], null, 0, 'hobby');
                   return ['  ↳ ' + p.name + ' (Railway usage)', p.r.vcpu + ' vCPU · ' + p.r.ram + ' GB RAM · ' + (p.r.disk || 0) + ' GB volume', fmtUsd(one.usage, 2), '—', '—', '—'];
                 })),
+            };
+          },
+        },
+        'make-com-pricing-calculator': {
+          presets: [
+            { label: 'Starter (5k credits)', values: { runs: 1000, steps: 5, tier: 'core', billing: 'annual' } },
+            { label: 'Growth (50k credits)', values: { runs: 10000, steps: 5, tier: 'core', billing: 'annual' } },
+            { label: 'Scale (200k credits)', values: { runs: 25000, steps: 8, tier: 'pro', billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'runs', label: 'Monthly Scenario Runs', type: 'range', min: 100, max: 100000, step: 100, default: 10000 },
+            { key: 'steps', label: 'Average Module Actions / Run (1 credit each)', type: 'range', min: 1, max: 30, step: 1, default: 5 },
+            { key: 'tier', label: 'Make Plan Tier', type: 'select', default: 'core', options: [{ value: 'core', label: 'Make Core (from $12/mo per 10k credits)' }, { value: 'pro', label: 'Make Pro (from $21/mo per 10k credits)' }, { value: 'teams', label: 'Make Teams (from $38/mo per 10k credits)' }] },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (~25% off)' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const credits = s.runs * s.steps;
+            const mk = calcMake(credits, s.tier, s.billing);
+            const mkMonthly = calcMake(credits, s.tier, 'monthly');
+            const mkAnnualBill = calcMake(credits, s.tier, 'annual');
+            const zp = calcZapier(credits, 'pro', s.billing);
+            const nc = calcN8nCloud(s.runs, s.billing);
+            const opts = [
+              { name: 'Make', plan: mk.planName, monthly: mk.monthlyUsd },
+              { name: 'Zapier Pro (same step volume as tasks)', plan: zp.planName, monthly: zp.monthlyUsd },
+              { name: 'n8n Cloud (per execution)', plan: nc.planName, monthly: nc.monthlyUsd },
+            ];
+            const best = opts.slice().sort((a, b) => a.monthly - b.monthly)[0];
+            return {
+              kpis: [
+                { label: 'Monthly Make Credits', value: fmtNum(credits), sub: fmtNum(s.runs) + ' runs x ' + s.steps + ' actions' },
+                { label: 'Make Monthly Cost', value: fmtUsd(mk.monthlyUsd, 2), sub: mk.planName + ' · ' + (s.billing === 'annual' ? 'annual billing' : 'monthly billing') },
+                { label: 'Make 12-Month Cost', value: fmtUsd(mk.monthlyUsd * 12, 2), sub: 'Annual billing saves ' + fmtUsd(Math.max(0, (mkMonthly.monthlyUsd - mkAnnualBill.monthlyUsd) * 12), 2) + '/yr vs monthly' },
+                { label: 'Cost / 1k Credits', value: fmtUsd(credits > 0 ? (mk.monthlyUsd / credits) * 1000 : 0, 2), sub: 'Lowest of the 3 options: ' + best.name, highlight: true },
+              ],
+              bars: opts.map((o) => ({ label: o.name + ' — ' + o.plan, value: o.monthly, display: fmtUsd(o.monthly, 2) + '/mo', winner: o === best })),
+              columns: ['Platform', 'Plan / Tier', 'Monthly Cost', '12-Month Cost', 'Cost / 1k Units'],
+              rows: opts.map((o) => [o.name, o.plan, fmtUsd(o.monthly, 2), fmtUsd(o.monthly * 12, 2), fmtUsd(credits > 0 ? (o.monthly / credits) * 1000 : 0, 2)])
+                .concat([['Make, monthly billing', mkMonthly.planName, fmtUsd(mkMonthly.monthlyUsd, 2), fmtUsd(mkMonthly.monthlyUsd * 12, 2), fmtUsd(credits > 0 ? (mkMonthly.monthlyUsd / credits) * 1000 : 0, 2)]]),
+            };
+          },
+        },
+
+        'railway-pricing-calculator': {
+          presets: [
+            { label: 'Hobby bot (0.25 vCPU)', values: { services: 1, vcpu: 0.25, ram: 0.5, disk: 1, egress: 5, plan: 'hobby' } },
+            { label: 'App + Postgres', values: { services: 2, vcpu: 0.5, ram: 1, disk: 5, egress: 20, plan: 'hobby' } },
+            { label: 'Production (3 services)', values: { services: 3, vcpu: 1, ram: 2, disk: 20, egress: 100, plan: 'pro' } },
+          ],
+          fields: [
+            { key: 'services', label: 'Number of Services (same average size)', type: 'range', min: 1, max: 10, step: 1, default: 2 },
+            { key: 'vcpu', label: 'Average Active vCPU per Service', type: 'range', min: 0.05, max: 8, step: 0.05, default: 0.5, format: (v) => v.toFixed(2) + ' vCPU' },
+            { key: 'ram', label: 'Average Memory per Service', type: 'range', min: 0.25, max: 16, step: 0.25, default: 1, format: (v) => v.toFixed(2) + ' GB' },
+            { key: 'disk', label: 'Volume Storage per Service', type: 'range', min: 0, max: 100, step: 1, default: 5, format: (v) => v + ' GB' },
+            { key: 'egress', label: 'Total Monthly Egress', type: 'range', min: 0, max: 1000, step: 5, default: 20, format: (v) => v + ' GB' },
+            { key: 'plan', label: 'Railway Plan', type: 'select', default: 'hobby', options: [{ value: 'hobby', label: 'Hobby ($5/mo minimum, incl. $5 usage)' }, { value: 'pro', label: 'Pro ($20/mo minimum, incl. $20 usage)' }] },
+          ],
+          compute: (s) => {
+            const list = [];
+            for (let i = 0; i < s.services; i++) list.push({ vcpu: s.vcpu, ram: s.ram, disk: s.disk });
+            const rw = calcRailway(list, null, s.egress, s.plan);
+            const other = calcRailway(list, null, s.egress, s.plan === 'pro' ? 'hobby' : 'pro');
+            const cheaper = rw.billed <= other.billed ? rw : other;
+            return {
+              kpis: [
+                { label: 'Measured Usage', value: fmtUsd(rw.usage, 2), sub: 'CPU ' + fmtUsd(rw.cpu, 2) + ' · RAM ' + fmtUsd(rw.mem, 2) + ' · Vol ' + fmtUsd(rw.vol, 2) + ' · Egress ' + fmtUsd(rw.egr, 2) },
+                { label: 'Railway Monthly Bill', value: fmtUsd(rw.billed, 2), sub: rw.planName },
+                { label: '12-Month Cost', value: fmtUsd(rw.billed * 12, 2), sub: s.services + ' service(s), 730-hour month' },
+                { label: 'Lower-Cost Plan', value: cheaper.planLabel, sub: fmtUsd(cheaper.billed, 2) + '/mo for this workload', highlight: true },
+              ],
+              bars: [
+                { label: 'CPU', value: rw.cpu, display: fmtUsd(rw.cpu, 2) },
+                { label: 'Memory', value: rw.mem, display: fmtUsd(rw.mem, 2) },
+                { label: 'Volumes', value: rw.vol, display: fmtUsd(rw.vol, 2) },
+                { label: 'Egress', value: rw.egr, display: fmtUsd(rw.egr, 2) },
+              ],
+              columns: ['Line Item', 'Basis', 'Monthly Cost'],
+              rows: [
+                ['CPU', s.services + ' x ' + s.vcpu.toFixed(2) + ' vCPU x $0.00000772/vCPU-s', fmtUsd(rw.cpu, 2)],
+                ['Memory', s.services + ' x ' + s.ram.toFixed(2) + ' GB x $0.00000386/GB-s', fmtUsd(rw.mem, 2)],
+                ['Volumes', s.services + ' x ' + s.disk + ' GB x $0.00000006/GB-s', fmtUsd(rw.vol, 2)],
+                ['Egress', s.egress + ' GB x $0.05/GB', fmtUsd(rw.egr, 2)],
+                ['Measured usage', 'Sum of usage line items', fmtUsd(rw.usage, 2)],
+                [rw.planLabel + ' billed', 'Greater of usage or plan minimum', fmtUsd(rw.billed, 2)],
+                [other.planLabel + ' billed', 'Greater of usage or plan minimum', fmtUsd(other.billed, 2)],
+              ],
+            };
+          },
+        },
+
+        'zapier-pricing-calculator': {
+          presets: [
+            { label: 'Starter (2k tasks)', values: { tasks: 2000, tier: 'pro', billing: 'annual' } },
+            { label: 'Growth (20k tasks)', values: { tasks: 20000, tier: 'pro', billing: 'annual' } },
+            { label: 'Scale (100k tasks)', values: { tasks: 100000, tier: 'team', billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'tasks', label: 'Monthly Zapier Tasks', type: 'range', min: 100, max: 1000000, step: 100, default: 10000 },
+            { key: 'tier', label: 'Zapier Plan', type: 'select', default: 'pro', options: [{ value: 'pro', label: 'Zapier Professional' }, { value: 'team', label: 'Zapier Team' }] },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (~33% off)' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const zp = calcZapier(s.tasks, s.tier, s.billing);
+            const zpM = calcZapier(s.tasks, s.tier, 'monthly');
+            const zpA = calcZapier(s.tasks, s.tier, 'annual');
+            const mk = calcMake(s.tasks, 'core', s.billing);
+            const runs = Math.max(1, Math.round(s.tasks / 5));
+            const nc = calcN8nCloud(runs, s.billing);
+            const opts = [
+              { name: 'Zapier', plan: zp.planName, monthly: zp.monthlyUsd },
+              { name: 'Make Core (1 credit per task-equivalent)', plan: mk.planName, monthly: mk.monthlyUsd },
+              { name: 'n8n Cloud (assumes 5 steps per execution)', plan: nc.planName, monthly: nc.monthlyUsd },
+            ];
+            const best = opts.slice().sort((a, b) => a.monthly - b.monthly)[0];
+            return {
+              kpis: [
+                { label: 'Monthly Tasks', value: fmtNum(s.tasks), sub: (s.tier === 'team' ? 'Team' : 'Professional') + ' · ' + (s.billing === 'annual' ? 'annual billing' : 'monthly billing') },
+                { label: 'Zapier Monthly Cost', value: fmtUsd(zp.monthlyUsd, 2), sub: zp.planName },
+                { label: 'Annual Billing Saves', value: fmtUsd(Math.max(0, (zpM.monthlyUsd - zpA.monthlyUsd) * 12), 2), sub: 'per year vs monthly billing' },
+                { label: 'Cost / 1k Tasks', value: fmtUsd(s.tasks > 0 ? (zp.monthlyUsd / s.tasks) * 1000 : 0, 2), sub: 'Lowest of the 3 options: ' + best.name, highlight: true },
+              ],
+              bars: opts.map((o) => ({ label: o.name + ' — ' + o.plan, value: o.monthly, display: fmtUsd(o.monthly, 2) + '/mo', winner: o === best })),
+              columns: ['Platform', 'Plan / Tier', 'Monthly Cost', '12-Month Cost', 'Cost / 1k Tasks'],
+              rows: opts.map((o) => [o.name, o.plan, fmtUsd(o.monthly, 2), fmtUsd(o.monthly * 12, 2), fmtUsd(s.tasks > 0 ? (o.monthly / s.tasks) * 1000 : 0, 2)])
+                .concat([['Zapier, monthly billing', zpM.planName, fmtUsd(zpM.monthlyUsd, 2), fmtUsd(zpM.monthlyUsd * 12, 2), fmtUsd(s.tasks > 0 ? (zpM.monthlyUsd / s.tasks) * 1000 : 0, 2)]]),
             };
           },
         },

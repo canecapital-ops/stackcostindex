@@ -4,6 +4,7 @@ import '../styles/design-v2.css';
 import { SITE_NAME, SITE_URL } from '../lib/schema';
 import SisterNetwork from '../components/SisterNetwork.astro';
 
+import CroPartnerStrip from '../components/CroPartnerStrip.astro';
 interface Props {
   title: string;
   description: string;
@@ -75,7 +76,9 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       </div>
     </header>
 
-    <main>
+    
+  <CroPartnerStrip />
+<main>
       <slot />
     </main>
 
@@ -257,6 +260,14 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
             event_label: partner,
             event_value: partner === 'make' ? 1 : 0
           });
+          // Partner-specific events (Dec 21, 2026) so Make and Railway click-outs can be tracked as separate goals.
+          if (partner === 'make' || partner === 'railway') {
+            window.uetq.push('event', partner + '_affiliate_click', {
+              event_category: 'affiliate',
+              event_action: partner + '_affiliate_click',
+              event_label: a.href || location.pathname
+            });
+          }
         } catch (err) {}
       }
       document.addEventListener('click', fire, true);

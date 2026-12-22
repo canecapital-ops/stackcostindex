@@ -440,6 +440,8 @@ Suggested citation: StackCostIndex (2026). StackCostIndex AI, Automation & Cloud
 - Zapier vs. n8n Cost Calculator (2026 TCO Comparison) | StackCostIndex: https://stackcostindex.com/zapier-vs-n8n-cost-calculator/
 - Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n | StackCostIndex: https://stackcostindex.com/workflow-automation-tco-calculator/
 - AI Automation Agency Margin & Pricing Calculator (2026) | StackCostIndex: https://stackcostindex.com/agency-automation-margin-calculator/
+- Make.com Pricing Calculator (2026): Credits, Core, Pro & Teams Cost | StackCostIndex: https://stackcostindex.com/make-com-pricing-calculator/
+- Zapier Pricing Calculator (2026): Task Tiers, Pro vs Team Cost | StackCostIndex: https://stackcostindex.com/zapier-pricing-calculator/
 - ElevenLabs Cost Calculator (2026 Plans, Credits & API Pricing) | StackCostIndex: https://stackcostindex.com/elevenlabs-cost-calculator/
 - AI Voice Agent Cost Per Minute Calculator (STT + LLM + TTS + Telephony) | StackCostIndex: https://stackcostindex.com/ai-voice-agent-per-minute-calculator/
 - AI Customer Support Voice Agent ROI Calculator (2026) | StackCostIndex: https://stackcostindex.com/ai-customer-support-voice-roi-calculator/
@@ -453,6 +455,7 @@ Suggested citation: StackCostIndex (2026). StackCostIndex AI, Automation & Cloud
 - Self-Hosting n8n on Railway Cost Calculator: n8n Cloud vs Make (2026) | StackCostIndex: https://stackcostindex.com/self-hosting-n8n-on-railway-cost/
 - Zapier vs Make.com vs n8n Pricing Calculator (2026 Task-Volume Comparison) | StackCostIndex: https://stackcostindex.com/zapier-vs-make-vs-n8n-pricing/
 - Open-Source AI Agent Stack Hosting Cost Calculator: Railway, n8n, Make, Crawl4AI, Firecrawl, Qdrant (2026) | StackCostIndex: https://stackcostindex.com/ai-agent-stack-cost/
+- Railway Pricing Calculator (2026): vCPU, Memory, Volume & Egress Cost | StackCostIndex: https://stackcostindex.com/railway-pricing-calculator/
 
 ## Comparisons
 - Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways — 2026 Full-Stack Pricing Matrix | StackCostIndex: https://stackcostindex.com/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/
