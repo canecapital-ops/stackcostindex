@@ -5,6 +5,7 @@ import catalog from '../../data/calculators/catalog.json';
 import { buildWebsiteSchema } from '../lib/schema';
 import NextSteps from '../components/NextSteps.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
+import TalkingShort from '../components/TalkingShort.astro';
 
 const autoCalcs = catalog.calculators.filter((c) => c.category === 'automation');
 const voiceCalcs = catalog.calculators.filter((c) => c.category === 'voice');
@@ -32,6 +33,8 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
   </section>
 
   <LatestUpdates />
+
+  <TalkingShort brand="StackCostIndex" src="/video/stackcostindex-talking-short.mp4" poster="/video/stackcostindex-talking-short-poster.jpg" youtube="https://youtube.com/shorts/nwiGpBPchZw" heading="See StackCostIndex in 22 seconds" blurb="A quick look at how StackCostIndex models real 12-month AI workflow, voice agent and cloud costs from official public rate cards. Then run the free calculators below." />
 
   <section class="section">
     <div class="container">
