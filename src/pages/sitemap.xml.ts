@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
     '/disclosure/',
     '/privacy/',
     '/terms/',
-    '/data/', '/compare/openai-vs-anthropic-api/', '/updates/',
+    '/data/', '/compare/make-vs-zapier/', '/compare/openai-vs-anthropic-api/', '/updates/',
     '/embed/',
   ];
   const calcPaths = catalog.calculators.map((c) => `/${c.slug}/`);
@@ -23,7 +23,7 @@ ${all
   .map(
     (p) => `  <url>
     <loc>${SITE_URL}${p}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${p === '/' || p === '/updates/' || p === '/compare/make-vs-zapier/' ? '2026-12-24' : lastmod}</lastmod>
     <changefreq>${p === '/' ? 'weekly' : 'monthly'}</changefreq>
     <priority>${p === '/' ? '1.0' : p.startsWith('/compare/') ? '0.9' : p.includes('calculator') ? '0.8' : '0.4'}</priority>
   </url>`

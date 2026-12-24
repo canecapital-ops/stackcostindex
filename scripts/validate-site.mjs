@@ -88,6 +88,7 @@ check('Hosting math: Cloudways vs Kinsta at 10 sites / 150k visits', () => {
 const expectedRoutes = [
   '/',
   '/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/',
+  '/compare/make-vs-zapier/',
   '/about/',
   '/disclosure/',
   '/privacy/',
@@ -114,7 +115,7 @@ check('Sitemap lists all 21 canonical URLs', () => {
 check('Every built HTML page has valid canonical, title, meta description & JSON-LD', () => {
   const validRouteSet = new Set(expectedRoutes);
 for (const extra of ['/data/', '/embed/', '/data/llc-fee-dataset.json', '/data/llc-fee-dataset.csv', '/data/stack-cost-dataset.json', '/data/stack-cost-dataset.csv', '/data/fleet-cost-dataset.json', '/data/fleet-cost-dataset.csv', '/llms.txt', '/llms-full.txt']) validRouteSet.add(extra); // growth-stack routes
-for (const fresh of ['/feed.xml', '/updates/', '/compare/openai-vs-anthropic-api/']) validRouteSet.add(fresh); // freshness layer routes
+for (const fresh of ['/feed.xml', '/updates/', '/compare/openai-vs-anthropic-api/', '/compare/make-vs-zapier/']) validRouteSet.add(fresh); // freshness layer routes
   for (const r of expectedRoutes) {
     const htmlPath = r === '/' ? path.join(DIST, 'index.html') : path.join(DIST, r.slice(1), 'index.html');
     const html = fs.readFileSync(htmlPath, 'utf8');

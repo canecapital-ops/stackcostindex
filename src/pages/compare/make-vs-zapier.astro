@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextSteps from '../../components/NextSteps.astro';
+import { buildVendorUrl } from '../../lib/affiliates';
+
+const canonicalPath = '/compare/make-vs-zapier/';
+const makeUrl = buildVendorUrl('make', 'compare-make-vs-zapier', 'cta-card');
+const zapierUrl = buildVendorUrl('zapier', 'compare-make-vs-zapier', 'cta-card');
+
+const faqs = [
+  {
+    q: "Is Make or Zapier cheaper per unit of work in 2026?",
+    a: "Make has a lower starting price per unit: Core starts at $12/mo monthly ($1.20 per 1,000 credits, with ~25% off on annual billing) for 10,000 credits/month, while Zapier Professional starts at $19.99/mo billed annually (33% off monthly) for 750 tasks/month. However, the billing units differ: Make charges 1 credit per module action including data transforms and polling triggers, while Zapier charges 0 tasks for triggers and built-in tools (Formatter, Filter, Paths, Delay, Looping) and 1 task per successful app action."
+  },
+  {
+    q: "How do Make credits differ from Zapier tasks?",
+    a: "In Make, every module action in a scenario—reading, searching, creating, updating, deleting, transforming, aggregating, or iterating data—uses 1 credit (Router and error-handler modules use 0 credits). In Zapier, triggers, polling, and built-in data tools use 0 tasks, while successful app actions and Code steps use 1 task, and AI by Zapier steps use 1 to 5 tasks depending on model tier and tool calls."
+  },
+  {
+    q: "How do Make and Zapier price MCP and AI agent tool calls?",
+    a: "Make includes its MCP Server, Make AI Agents (Beta), and Make AI Toolkit on all plans including Free, consuming credits from your plan allowance. Zapier includes Zapier MCP across all plans including Free; per Zapier's December 24, 2026 pricing reference, Zapier MCP tool calls are free (0 tasks) until 12 p.m. ET on January 5, 2027, after which each MCP tool call uses 1 task from your shared account pool."
+  },
+  {
+    q: "How does annual billing work on Make vs. Zapier?",
+    a: "Make discounts annual plans by 25% versus monthly billing; on Pro and Teams annual subscriptions, Make grants your full yearly credit pool up front (for example, 120,000 credits/year on Pro), whereas Core annual still allocates credits monthly. Zapier discounts annual subscriptions by 33% versus monthly billing, while keeping monthly recurring task allowances on self-serve plans (annual task limits are an Enterprise feature)."
+  }
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://stackcostindex.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://stackcostindex.com/updates/" },
+      { "@type": "ListItem", "position": 3, "name": "Make vs. Zapier Pricing (2026)", "item": "https://stackcostindex.com/compare/make-vs-zapier/" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Make vs. Zapier Pricing (December 2026): Credits vs. Tasks & MCP Billing",
+    "url": "https://stackcostindex.com/compare/make-vs-zapier/",
+    "dateModified": "2026-12-24",
+    "publisher": { "@type": "Organization", "name": "Cane Capital LLC" }
+  }
+];
+---
+<BaseLayout
+  title={"Make vs. Zapier Pricing (December 2026): Credits vs. Tasks & MCP Billing | StackCostIndex"}
+  description={"Verified head-to-head pricing comparison of Make and Zapier as of December 24, 2026: Free, Core/Pro/Teams vs. Professional/Team tiers, credit vs. task billing mechanics, AI step rates, and Zapier's January 5, 2027 MCP task billing change."}
+  canonicalPath={canonicalPath}
+  schemas={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>Make vs. Zapier Pricing</span></div>
+      <div class="hero-badge">Verified Dec 24, 2026 &middot; Official Vendor Pricing Pages</div>
+      <h1>Make vs. Zapier Pricing (2026)</h1>
+      <p class="lead">Head-to-head comparison of Make's credit-based plans against Zapier's task-based tiers, including unit mechanics, annual billing discounts, AI step rates, and Zapier's January 5, 2027 MCP billing transition. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Plan tiers and starting list prices</h2>
+      <div class="table-scroll table-wrap card" style="padding:0;overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Make (official list price)</th>
+              <th>Make included volume &amp; highlights</th>
+              <th>Zapier (official list price)</th>
+              <th>Zapier included volume &amp; highlights</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Free</strong></td>
+              <td><strong>$0/mo</strong></td>
+              <td>1,000 credits/mo; 3,500+ apps; routers &amp; filters; 15-min min interval; Make MCP Server</td>
+              <td><strong>$0/mo</strong></td>
+              <td>100 tasks/mo; two-step Zaps; 15-min polling; 1 seat; Zapier MCP (10,000+ apps)</td>
+            </tr>
+            <tr>
+              <td><strong>Entry Paid</strong></td>
+              <td><strong>Core: $12/mo</strong> monthly<br /><span class="small">$1.20 / 1,000 credits; save 25% annually</span></td>
+              <td>10,000 credits/mo; unlimited active scenarios; 1-min scheduling; Make API; Make Code App</td>
+              <td><strong>Professional: $19.99/mo</strong> billed annually<br /><span class="small">Save 33% vs. monthly billing</span></td>
+              <td>750 tasks/mo; 1 seat; multi-step Zaps; unlimited Premium apps; webhooks; 2-min polling</td>
+            </tr>
+            <tr>
+              <td><strong>Mid / Power</strong></td>
+              <td><strong>Pro: $21/mo</strong> monthly<br /><span class="small">$2.10 / 1,000 credits; save 25% annually</span></td>
+              <td>10,000 credits/mo (annual pool on yearly billing); priority execution; custom variables; full-text log search</td>
+              <td><strong>Professional (higher task tiers)</strong></td>
+              <td>Scales by monthly task block; live chat support unlocks at 2,000+ tasks/mo</td>
+            </tr>
+            <tr>
+              <td><strong>Team</strong></td>
+              <td><strong>Teams: $38/mo</strong> monthly<br /><span class="small">$3.80 / 1,000 credits; save 25% annually</span></td>
+              <td>10,000 credits/mo (annual pool on yearly billing); teams &amp; team roles; scenario templates</td>
+              <td><strong>Team: $69/mo</strong> billed annually<br /><span class="small">Save 33% vs. monthly billing</span></td>
+              <td>2,000 tasks/mo; up to 25 users; 1-min polling; shared Zaps, folders &amp; connections; SAML SSO</td>
+            </tr>
+            <tr>
+              <td><strong>Enterprise</strong></td>
+              <td><strong>Custom</strong></td>
+              <td>Custom functions, enterprise apps, on-prem agent, overage protection, 24/7 support</td>
+              <td><strong>Custom</strong></td>
+              <td>Unlimited users, annual task limits, observability &amp; analytics, Technical Account Manager</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.86rem;">Sources: <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make Pricing</a>, <a href="https://help.make.com/monthly-and-annual-subscriptions" target="_blank" rel="noopener">Make Monthly &amp; Annual Subscriptions</a>, <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier Pricing</a>, and <a href="https://zapier.com/pricing/rates" target="_blank" rel="noopener">Zapier Task Usage Rates</a>, verified December 24, 2026. All prices in USD.</p>
+
+      <h2>Pricing mechanics that change the real bill</h2>
+      <div class="table-scroll table-wrap card" style="padding:0;overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mechanic</th>
+              <th>Make (Credits)</th>
+              <th>Zapier (Tasks)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>What consumes 1 unit</strong></td>
+              <td>Each module action in a scenario: reading, searching, creating, updating, deleting, transforming, aggregating, or iterating data = 1 credit.</td>
+              <td>Each successful app action or Code by Zapier step = 1 task. Failed actions are not counted.</td>
+            </tr>
+            <tr>
+              <td><strong>Zero-cost steps</strong></td>
+              <td>Router modules and error-handler modules (Rollback, Break, Resume, Commit, Ignore) = 0 credits.</td>
+              <td>Triggers, polling checks, and built-in tools (Formatter, Paths, Filter, Delay, Looping, Sub-Zaps, Digest, Storage, Tables) = 0 tasks.</td>
+            </tr>
+            <tr>
+              <td><strong>Code execution</strong></td>
+              <td>Make Code App (JS/Python) on Core+: 2 credits per 1 second of code execution time.</td>
+              <td>Code by Zapier: 1 task per step (included runtime: 1s Free, 30s Pro/Team, 2 min Enterprise); optional extended runtime adds 1 task per 30s.</td>
+            </tr>
+            <tr>
+              <td><strong>AI steps &amp; MCP tool calls</strong></td>
+              <td>Make MCP Server, AI Agents (Beta), and AI Toolkit included on all plans; usage draws from plan credits.</td>
+              <td>AI by Zapier: 1 task (Standard or BYOM; +1/tool call on BYOM), 3 tasks (Advanced, +3/tool call), 5 tasks (Premium, +5/tool call). <strong>Zapier MCP tool calls are free (0 tasks) until 12 p.m. ET on Jan 5, 2027, then 1 task each.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Annual credit / task pooling</strong></td>
+              <td>Pro and Teams annual plans allocate the full year's credits up front (e.g., 120,000/yr); Core annual stays monthly.</td>
+              <td>Self-serve Pro and Team plans use monthly recurring task blocks even when paid annually; annual task limits require Enterprise.</td>
+            </tr>
+            <tr>
+              <td><strong>Overages &amp; limits</strong></td>
+              <td>Scenarios pause unless you buy 1,000- or 10,000-credit bundles or enable auto-purchasing (Core/Pro/Teams). Per 10k credits: 5 GB data transfer, 10 MB storage.</td>
+              <td>Exceeding monthly allowance either pauses Zaps or bills pay-per-task depending on plan settings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Model your exact monthly workload</h2>
+      <p>Because Make counts transforms and polling while Zapier waives built-in tools, the cheaper platform depends on your step count and monthly volume. Plug your runs and actions into our calculators, or start free on either platform.</p>
+      <div class="cc-cta-row">
+        <a class="btn btn-primary" href={makeUrl} target="_blank" rel="noopener sponsored">Start Free on Make (1,000 credits/mo) &rarr;</a>
+        <a class="btn btn-secondary" href="/make-vs-zapier-cost-calculator/">Open Make vs. Zapier Cost Calculator &rarr;</a>
+        <a class="btn btn-secondary" href={zapierUrl} target="_blank" rel="noopener">View Zapier Plans &rarr;</a>
+      </div>
+      <p class="small" style="margin-top:10px;">Related calculators: <a href="/make-com-pricing-calculator/">Make.com Pricing Calculator</a> &middot; <a href="/zapier-pricing-calculator/">Zapier Pricing Calculator</a> &middot; <a href="/zapier-vs-make-vs-n8n-pricing/">Zapier vs. Make vs. n8n Comparison</a>.</p>
+
+      <h2>Best-fit guidance</h2>
+      <div class="cc-bestfit grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">Choose Make when&hellip;</h3>
+          <ul>
+            <li>You run high-volume workflows (10,000+ actions/mo) where $1.20–$3.80 per 1,000 credits undercuts Zapier's task tiers by a wide margin.</li>
+            <li>You want visual branching (routers), iterators/aggregators, and 1-minute scheduling starting on the $12/mo Core tier.</li>
+            <li>Your workload is seasonal and benefits from Pro/Teams annual bulk credit pooling rather than strict monthly caps.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Choose Zapier when&hellip;</h3>
+          <ul>
+            <li>You need an app outside Make's 3,500+ catalog (Zapier connects 10,000+ apps across Zaps and Zapier MCP).</li>
+            <li>Your workflows rely heavily on built-in Formatter, Filter, Paths, Delay, or Tables steps that cost 0 tasks on Zapier.</li>
+            <li>You want up to 25 team seats with SAML SSO and shared connections bundled into a single $69/mo (billed annually) Team tier.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Make vs. Zapier FAQs</h2>
+      {faqs.map((f) => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+    </div>
+  </section>
+  <NextSteps />
+
+  <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 24, 2026 from official Make and Zapier pricing documentation. Informational only; confirm current terms with each vendor.</p></div>
+</BaseLayout>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>

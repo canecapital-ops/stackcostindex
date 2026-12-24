@@ -39,6 +39,7 @@ StackCostIndex is operated by Cane Capital LLC. All figures are informational es
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://stackcostindex.com/updates/): LLM API Token Pricing Benchmarks (December 2026) (2026-12-20)
+- [Make vs. Zapier Pricing (2026) head-to-head comparison](https://stackcostindex.com/compare/make-vs-zapier/)
 - [OpenAI vs. Anthropic API Pricing (2026) head-to-head comparison](https://stackcostindex.com/compare/openai-vs-anthropic-api/)
 - [RSS 2.0 feed](https://stackcostindex.com/feed.xml)
 
