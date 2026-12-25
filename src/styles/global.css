@@ -139,6 +139,7 @@ a:hover { text-decoration: underline; }
 .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 
 .card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -154,8 +155,9 @@ a:hover { text-decoration: underline; }
   gap: 24px;
   align-items: start;
 }
+.calc-layout > * { min-width: 0; }
 @media (max-width: 860px) {
-  .calc-layout { grid-template-columns: 1fr; }
+  .calc-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .control-group { margin-bottom: 18px; }

@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
     '/terms/',
     '/data/', '/compare/make-vs-zapier/', '/compare/openai-vs-anthropic-api/',
     '/compare/n8n-cloud-vs-self-hosted-railway/',
-    '/compare/openai-vs-anthropic-vs-grok-api-pricing/', '/updates/',
+    '/compare/openai-vs-anthropic-vs-grok-api-pricing/', '/updates/', '/advertise/',
     '/embed/',
   ];
   const calcPaths = catalog.calculators.map((c) => `/${c.slug}/`);

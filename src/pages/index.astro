@@ -4,8 +4,10 @@ import VendorCtaCard from '../components/VendorCtaCard.astro';
 import catalog from '../../data/calculators/catalog.json';
 import { buildWebsiteSchema } from '../lib/schema';
 import NextSteps from '../components/NextSteps.astro';
+import KitNewsletter from '../components/KitNewsletter.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 import TalkingShort from '../components/TalkingShort.astro';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const autoCalcs = catalog.calculators.filter((c) => c.category === 'automation');
 const voiceCalcs = catalog.calculators.filter((c) => c.category === 'voice');
@@ -31,6 +33,8 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
       </div>
     </div>
   </section>
+
+  <KitNewsletter contained featured />
 
   <LatestUpdates />
 
@@ -154,6 +158,7 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
             </div>
           </div>
         </div>
+        <KitResultCapture uid="home" />
       </div>
 
       <!-- Category 1 -->
