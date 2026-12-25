@@ -1,4 +1,5 @@
 ---
+import KitNewsletter from '../../components/KitNewsletter.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NextSteps from '../../components/NextSteps.astro';
 const canonicalPath = '/compare/openai-vs-anthropic-api/';
@@ -53,6 +54,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEnti
       {faqs.map((f) => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
     </div>
   </section>
+  <KitNewsletter contained />
   <NextSteps />
 
   <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 20, 2026 from official vendor pages. Informational only; confirm current terms with each vendor.</p></div>

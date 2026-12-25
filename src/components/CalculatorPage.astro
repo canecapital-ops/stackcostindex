@@ -1,4 +1,5 @@
 ---
+import KitNewsletter from './KitNewsletter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VendorCtaCard from './VendorCtaCard.astro';
 import catalog from '../../data/calculators/catalog.json';
@@ -1284,5 +1285,6 @@ const clientPayload = {
       }
     })();
   </script>
+  <KitNewsletter contained />
   <NextSteps />
 </BaseLayout>
