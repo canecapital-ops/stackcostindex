@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import automationData from '../../../data/vendors/automation.json';
+import VendorCtaCard from '../../components/VendorCtaCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const canonicalPath = '/compare/n8n-cloud-vs-self-hosted-railway/';
+const n8n = automationData.n8n;
+const eurUsd = automationData.eurToUsdReference || 1.08;
+const vps = n8n.selfHostedVpsPresetsUsd;
+const faqs = [
+  { q: 'How much does n8n Cloud cost at 50,000 workflow executions per month?', a: 'Per n8n’s official pricing schedule (verified Dec 2026), n8n Cloud Pro (50k scale) is €120/month billed annually (€144/month billed monthly)—roughly $130–$156/month depending on EUR/USD exchange rates.' },
+  { q: 'How much does self-hosting n8n on Railway or a 4GB VPS cost at 50,000 executions?', a: 'In our verified self-hosted benchmark presets, a 2 vCPU / 4GB RAM VPS or Railway container runs roughly $24/month for up to ~50,000 executions/month, and $48/month (4 vCPU / 8GB RAM + queue mode) up to ~250,000 executions/month—excluding engineering maintenance time.' },
+  { q: 'When should a team choose Make instead of self-hosting n8n?', a: 'If you have no DevOps owner to manage backups, SSL, upgrades, or queue workers, Make provides fully managed visual automation starting at $12/month (10,000 credits, ~25% off annually) with 3,500+ native integrations.' }
+];
+const schemas = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://stackcostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://stackcostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "n8n Cloud vs. Self-Hosted on Railway", "item": "https://stackcostindex.com/compare/n8n-cloud-vs-self-hosted-railway/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "n8n Cloud vs. Self-Hosted on Railway Pricing (2027 Comparison)", "url": "https://stackcostindex.com/compare/n8n-cloud-vs-self-hosted-railway/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="n8n Cloud vs. Self-Hosted on Railway Pricing (50k Executions, 2027) | StackCostIndex"
+  description="Verified 2027 cost comparison of n8n Cloud (€20/€50/€120 annual) versus self-hosted n8n on Railway or VPS ($24–$110/mo), plus Make as a managed alternative."
+  canonicalPath={canonicalPath}
+  schemas={schemas}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>n8n Cloud vs. Self-Hosted on Railway</span></div>
+      <div class="hero-badge">Verified Dec 2026 &middot; Official n8n Pricing &amp; VPS Presets</div>
+      <h1>n8n Cloud vs. Self-Hosted on Railway (2027 Pricing)</h1>
+      <p class="lead">At 50,000 workflow executions/month, <strong>n8n Cloud Pro</strong> costs <strong>&euro;120/mo annual (&euro;144/mo monthly)</strong> versus roughly <strong>$24/mo</strong> for a 2 vCPU / 4GB self-hosted deployment on Railway—a 5&times; infrastructure spread before factoring in DevOps maintenance. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom:24px;">
+      <h2>n8n Cloud Tiers (Official Published Pricing)</h2>
+      <div class="table-wrap" style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead><tr><th>n8n Cloud Plan</th><th>Annual Billing</th><th>Monthly Billing</th><th>Est. USD (Annual)</th><th>Included Executions/Mo</th><th>Concurrency</th></tr></thead>
+          <tbody>
+            {n8n.cloudPlans.map((p: any) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td>&euro;{p.annualEurPerMo}/mo</td>
+                <td>&euro;{p.monthlyEurPerMo}/mo</td>
+                <td>~${Math.round(p.annualEurPerMo * eurUsd)}/mo</td>
+                <td>{p.executions.toLocaleString('en-US')}</td>
+                <td>{p.concurrent}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" style="margin-bottom:24px;">
+      <h2>Self-Hosted n8n Infrastructure Presets (Railway / VPS)</h2>
+      <div class="table-wrap" style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead><tr><th>Preset Tier</th><th>Hardware Profile</th><th>Est. Monthly Infra</th><th>Recommended Executions/Mo</th></tr></thead>
+          <tbody>
+            {Object.entries(vps).map(([k, p]: [string, any]) => (
+              <tr>
+                <td><strong>{k.toUpperCase()}</strong></td>
+                <td>{p.label}</td>
+                <td><strong>${p.monthlyUsd}/mo</strong></td>
+                <td>Up to {p.recommendedMaxExecutions.toLocaleString('en-US')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;margin-top:12px;">Need full interactive break-even math including engineer maintenance hours? <a href="/self-hosting-n8n-on-railway-cost/">Open our Self-Hosting n8n on Railway TCO Calculator &rarr;</a></p>
+    </section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px;">
+      <VendorCtaCard vendorId="railway" pageSlug="compare-n8n-cloud-vs-railway" placement="compare-primary" />
+      <VendorCtaCard vendorId="make" pageSlug="compare-n8n-cloud-vs-railway" placement="compare-managed-alt" />
+    </div>
+    <section class="card" style="margin:24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import voiceLlm from '../../../data/vendors/voice-llm.json';
+import VendorCtaCard from '../../components/VendorCtaCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const canonicalPath = '/compare/openai-vs-anthropic-vs-grok-api-pricing/';
+const models = voiceLlm.llmModels;
+const faqs = [
+  { q: 'How does xAI Grok API pricing compare to OpenAI and Anthropic on output tokens?', a: 'In our verified December 2026 dataset, grok-4.5 and grok-4.7 list $2.00 input / $6.00 output per 1M tokens—40% lower on output tokens than gpt-6.2-sol and Claude Sonnet 5.5 ($2.00 input / $10.00 output per 1M tokens).' },
+  { q: 'How much does prompt caching save across OpenAI, Anthropic, and xAI Grok?', a: 'Cached input discounts cut input token rates by 75% to 95%: gpt-6-luna and Claude Haiku 5.5 drop from $0.10 to $0.01/1M; gpt-6.2-sol and Claude Sonnet 5.5 drop from $2.00 to $0.10/1M (95% savings); and grok-4.5 drops from $2.00 to $0.30/1M (85% savings).' },
+  { q: 'What is the lowest-cost model for high-volume classification and extraction?', a: 'Both gpt-6-luna (OpenAI) and Claude Haiku 5.5 (Anthropic) sit at $0.10/1M input, $0.50/1M output, and $0.01/1M cached input.' }
+];
+const schemas = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://stackcostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://stackcostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "OpenAI vs. Anthropic vs. xAI Grok API Pricing", "item": "https://stackcostindex.com/compare/openai-vs-anthropic-vs-grok-api-pricing/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "OpenAI vs. Anthropic vs. xAI Grok API Pricing (2027 Cached Token Comparison)", "url": "https://stackcostindex.com/compare/openai-vs-anthropic-vs-grok-api-pricing/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="OpenAI vs. Anthropic vs. xAI Grok API Pricing (2027 Per-Million Tokens) | StackCostIndex"
+  description="Verified 2027 per-million-token input, output, and cached-input API pricing across all 10 OpenAI, Anthropic Claude, and xAI Grok models."
+  canonicalPath={canonicalPath}
+  schemas={schemas}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>OpenAI vs. Anthropic vs. xAI Grok API Pricing</span></div>
+      <div class="hero-badge">Verified Dec 2026 &middot; 10 Official LLM Models</div>
+      <h1>OpenAI vs. Anthropic vs. xAI Grok API Pricing (2027)</h1>
+      <p class="lead">Complete side-by-side matrix of all 10 verified <strong>OpenAI</strong>, <strong>Anthropic Claude</strong>, and <strong>xAI Grok</strong> API models—including standard input, output, and prompt-cached input rates per 1M tokens. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom:24px;">
+      <h2>All 10 Verified LLM API Models (USD per 1M Tokens)</h2>
+      <div class="table-wrap" style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead><tr><th>Provider</th><th>Model</th><th>Input / 1M</th><th>Cached Input / 1M</th><th>Cache Discount</th><th>Output / 1M</th></tr></thead>
+          <tbody>
+            {models.map((m: any) => {
+              const disc = Math.round((1 - m.cachedInputPer1M / m.inputPer1M) * 100);
+              return (
+                <tr>
+                  <td><strong>{m.provider}</strong></td>
+                  <td>{m.name}</td>
+                  <td>${m.inputPer1M.toFixed(2)}</td>
+                  <td><strong>${m.cachedInputPer1M.toFixed(2)}</strong></td>
+                  <td>{disc}% off</td>
+                  <td>${m.outputPer1M.toFixed(2)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;margin-top:12px;">Sources: official OpenAI, Anthropic, and xAI developer pricing schedules verified December 2026. Raw dataset: <a href="/data/">/data/</a>.</p>
+    </section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px;">
+      <VendorCtaCard vendorId="make" pageSlug="compare-openai-anthropic-grok" placement="compare-llm-orchestration" />
+      <VendorCtaCard vendorId="railway" pageSlug="compare-openai-anthropic-grok" placement="compare-agent-backend" />
+    </div>
+    <section class="card" style="margin:24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>
