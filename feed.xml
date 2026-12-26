@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>StackCostIndex Updates</title>
+    <link>https://stackcostindex.com/updates/</link>
+    <atom:link href="https://stackcostindex.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Primary-source regulatory and pricing updates, comparisons and open data from StackCostIndex, published by Cane Capital LLC.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 02:00:00 -0600</lastBuildDate>
+    <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>Make vs. Zapier Pricing (December 2026): Credits vs. Tasks &amp; MCP Billing</title>
+      <link>https://stackcostindex.com/compare/make-vs-zapier/</link>
+      <guid isPermaLink="true">https://stackcostindex.com/compare/make-vs-zapier/</guid>
+      <pubDate>Thu, 24 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Verified head-to-head comparison of Make and Zapier list prices, credit vs. task billing mechanics, annual discounts, AI step rates, and Zapier's January 5, 2027 MCP billing change.</description>
+    </item>
+    <item>
+      <title>LLM API Token Pricing Benchmarks: OpenAI, Anthropic and xAI (December 2026)</title>
+      <link>https://stackcostindex.com/updates/#llm-api-token-pricing-benchmarks-december-2026</link>
+      <guid isPermaLink="true">https://stackcostindex.com/updates/#llm-api-token-pricing-benchmarks-december-2026</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Verified per-million-token input, output and cached-input prices for current OpenAI, Anthropic and xAI API models, checked against official vendor pricing pages on December 20, 2026.</description>
+    </item>
+    <item>
+      <title>OpenAI vs. Anthropic API Pricing (2026) comparison</title>
+      <link>https://stackcostindex.com/compare/openai-vs-anthropic-api/</link>
+      <guid isPermaLink="true">https://stackcostindex.com/compare/openai-vs-anthropic-api/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Head-to-head comparison with verified pricing and best-fit guidance from StackCostIndex.</description>
+    </item>
+    <item>
+      <title>StackCostIndex AI, Automation &amp; Hosting Cost Dataset</title>
+      <link>https://stackcostindex.com/data/</link>
+      <guid isPermaLink="true">https://stackcostindex.com/data/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Open, machine-readable primary-source dataset from StackCostIndex (JSON and CSV).</description>
+    </item>
+  </channel>
+</rss>

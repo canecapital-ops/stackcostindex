@@ -1,0 +1,1398 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="google-site-verification" content="39n0nhJaK9S2L5HDn-M5hw3G8Ql8xoQaah6KaB6RHkU"><meta name="impact-site-verification" value="f4d34975-4ce1-4cd1-af5a-b5f31ca28f95"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n | StackCostIndex</title><meta name="description" content="Side-by-side 12-month Total Cost of Ownership calculator comparing Make, Zapier, n8n Cloud, and n8n Self-Hosted across software, AI step multipliers, and maintenance labor."><link rel="canonical" href="https://stackcostindex.com/workflow-automation-tco-calculator/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="StackCostIndex"><meta property="og:title" content="Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n | StackCostIndex"><meta property="og:description" content="Side-by-side 12-month Total Cost of Ownership calculator comparing Make, Zapier, n8n Cloud, and n8n Self-Hosted across software, AI step multipliers, and maintenance labor."><meta property="og:url" content="https://stackcostindex.com/workflow-automation-tco-calculator/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n | StackCostIndex"><meta name="twitter:description" content="Side-by-side 12-month Total Cost of Ownership calculator comparing Make, Zapier, n8n Cloud, and n8n Self-Hosted across software, AI step multipliers, and maintenance labor."><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Workflow Automation TCO Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://stackcostindex.com/workflow-automation-tco-calculator/","description":"Side-by-side 12-month Total Cost of Ownership calculator comparing Make, Zapier, n8n Cloud, and n8n Self-Hosted across software, AI step multipliers, and maintenance labor.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Cane Capital LLC"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is included in a true workflow automation TCO?","acceptedAnswer":{"@type":"Answer","text":"True TCO combines base subscription fees, overage or tier jumps, AI step multipliers, VPS infrastructure (if self-hosted), and monthly engineering hours spent maintaining broken webhooks and upgrades."}},{"@type":"Question","name":"Should we choose annual or monthly billing?","acceptedAnswer":{"@type":"Answer","text":"Make offers ~25% off annual billing, Zapier offers 33% off annual billing, and n8n Cloud saves ~17% annually. Start monthly for 30 days to baseline real volume, then lock annual once usage stabilizes."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackcostindex.com/"},{"@type":"ListItem","position":2,"name":"Workflow Automation","item":"https://stackcostindex.com/#automation"},{"@type":"ListItem","position":3,"name":"Workflow Automation TCO Calculator","item":"https://stackcostindex.com/workflow-automation-tco-calculator/"}]}</script><!-- PWA / app-ready + social cards --><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0f14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="StackCostIndex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta property="og:image" content="https://stackcostindex.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="StackCostIndex primary-source benchmark"><meta property="og:locale" content="en_US"><meta name="twitter:image" content="https://stackcostindex.com/og-image.png"><link rel="alternate" type="application/json" href="/data/index.json" title="StackCostIndex data catalog"><link rel="alternate" type="application/rss+xml" title="StackCostIndex Updates" href="/feed.xml"><!-- Microsoft Advertising UET tag 343294510 (paid search measurement) --><script>
+  (function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"343294510",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");
+  </script><!-- Google Ads tag AW-18650905300 (paid search measurement + outbound partner-click tracking). Microsoft UET 343294510 above is unchanged. --><script async src="https://www.googletagmanager.com/gtag/js?id=AW-18650905300"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    // Consent defaults: no ad personalization/remarketing; ad storage denied when the browser sends Global Privacy Control.
+    (function(){
+      var gpc = false;
+      try { gpc = navigator.globalPrivacyControl === true; } catch (e) {}
+      window.gtag('consent', 'default', {
+        ad_storage: gpc ? 'denied' : 'granted',
+        ad_user_data: gpc ? 'denied' : 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+    })();
+    window.gtag('js', new Date());
+    window.gtag('config', 'AW-18650905300');
+    // ---- Google Ads config (single patch point for this site) ----
+    // GOOGLE_ADS_ID: the Google tag ID shared by all 5 Cane Capital sites.
+    window.GOOGLE_ADS_ID = 'AW-18650905300';
+    // GOOGLE_ADS_PARTNER_CLICK_SEND_TO: PATCH POINT. Replace with Google's exact
+    // 'AW-18650905300/<LABEL>' once the partner_affiliate_click conversion action exists.
+    // While the value has no "/<LABEL>" part, partner clicks send only the
+    // 'partner_affiliate_click' event and no 'conversion' event.
+    window.GOOGLE_ADS_PARTNER_CLICK_SEND_TO = 'AW-18650905300/B2FLCKHridQdENT1uL1F';
+  </script><link rel="stylesheet" href="/_astro/agency-automation-margin-calculator.DIPSXhJR.css">
+<link rel="stylesheet" href="/_astro/agency-automation-margin-calculator.NQKl93Dn.css">
+<link rel="stylesheet" href="/_astro/agency-automation-margin-calculator.Blt4oBIg.css">
+<style>.kit-cap[data-astro-cid-zmp4birt]{margin:16px 0 0;padding:14px 16px;border-radius:10px;max-width:100%;box-sizing:border-box;text-align:left}.kit-cap-light[data-astro-cid-zmp4birt]{background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;color:#0b1f3a}.kit-cap-dark[data-astro-cid-zmp4birt]{background:#f59e0b1a;border:1px solid rgba(251,191,36,.55);border-left:4px solid #f59e0b;color:#f8fafc}.kit-cap-title[data-astro-cid-zmp4birt]{margin:0 0 8px;font-size:.95rem;font-weight:700;line-height:1.35}.kit-cap-label[data-astro-cid-zmp4birt]{display:block;margin:0 0 4px;font-size:.78rem;font-weight:600}.kit-cap-row[data-astro-cid-zmp4birt]{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.kit-cap-input[data-astro-cid-zmp4birt]{flex:1 1 170px;min-width:0;width:100%;box-sizing:border-box;padding:9px 11px;font-size:1rem;line-height:1.4;color:#0b1f3a;background:#fff;border:1px solid #cbd5e1;border-radius:8px}.kit-cap-input[data-astro-cid-zmp4birt]:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}.kit-cap-btn[data-astro-cid-zmp4birt]{flex:0 0 auto;padding:9px 14px;font-size:.9rem;font-weight:700;line-height:1.4;color:#0b1f3a;background:#f59e0b;border:0;border-radius:8px;cursor:pointer;white-space:nowrap}.kit-cap-btn[data-astro-cid-zmp4birt]:hover{background:#fbbf24}.kit-cap-copy[data-astro-cid-zmp4birt]{flex:0 0 auto;padding:9px 12px;font-size:.88rem;font-weight:600;line-height:1.4;border-radius:8px;cursor:pointer;white-space:nowrap;background:transparent}.kit-cap-light[data-astro-cid-zmp4birt] .kit-cap-copy[data-astro-cid-zmp4birt]{color:#0b1f3a;border:1px solid #94a3b8}.kit-cap-dark[data-astro-cid-zmp4birt] .kit-cap-copy[data-astro-cid-zmp4birt]{color:#f8fafc;border:1px solid #94a3b8}.kit-cap-status[data-astro-cid-zmp4birt]{margin:6px 0 0;font-size:.78rem;min-height:0}.kit-cap-status[data-astro-cid-zmp4birt]:empty{display:none}.kit-cap-note[data-astro-cid-zmp4birt]{margin:6px 0 0;font-size:.76rem;line-height:1.45}.kit-cap-light[data-astro-cid-zmp4birt] .kit-cap-note[data-astro-cid-zmp4birt]{color:#475569}.kit-cap-dark[data-astro-cid-zmp4birt] .kit-cap-note[data-astro-cid-zmp4birt]{color:#cbd5e1}.kit-cap-dark[data-astro-cid-zmp4birt] .kit-cap-note[data-astro-cid-zmp4birt] a[data-astro-cid-zmp4birt]{color:#fcd34d}@media(max-width:480px){.kit-cap[data-astro-cid-zmp4birt]{padding:12px}.kit-cap-row[data-astro-cid-zmp4birt]{flex-direction:column}.kit-cap-input[data-astro-cid-zmp4birt]{flex:0 0 auto}.kit-cap-btn[data-astro-cid-zmp4birt],.kit-cap-copy[data-astro-cid-zmp4birt]{width:100%;white-space:normal}}
+</style></head> <body> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/"> <span class="brand-dot" aria-hidden="true"></span> <span>StackCostIndex</span> </a> <nav class="nav-links" aria-label="Primary"> <a href="/workflow-automation-tco-calculator/">Automation TCO</a> <a href="/ai-voice-agent-per-minute-calculator/">Voice &amp; LLM</a> <a href="/managed-wordpress-tco-calculator/">Managed Cloud</a> <a href="/#newsletter" class="nav-newsletter">Newsletter</a> <a href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/" class="nav-cta">Full Stack Matrix</a> </nav> </div> </header> <aside class="cro-strip" aria-label="Partner offers and trust badges" data-cro-strip="stack"><div class="cro-strip-inner"><ul class="cro-badges"><li>2026 Primary-Source Verified</li><li>Updated Dec 2026</li><li>Free Instant Calculator</li></ul><div class="cro-offer"><span class="cro-offer-text">Start building for less<small>Partner links &middot; <a href="/disclosure/">disclosure</a></small></span><a class="cro-btn" href="https://www.make.com/en/register?pc=stackcostindex" target="_blank" rel="sponsored noopener noreferrer" data-partner="make" data-cta-slot="cro-strip">Start free on Make &rarr;</a><a class="cro-btn alt" href="https://railway.com?referralCode=nZdzAq" target="_blank" rel="sponsored noopener noreferrer" data-partner="railway" data-cta-slot="cro-strip">Railway $20 credit &rarr;</a></div></div></aside> <main>  <section class="hero"> <div class="container"> <div class="breadcrumbs"> <a href="/">Home</a> &rsaquo; <a href="/#automation">Workflow Automation</a> &rsaquo; <span>Workflow Automation TCO Calculator</span> </div> <div class="hero-badge">Verified Dec 20, 2026 &middot; Primary-Source Rate Cards</div> <h1>Workflow Automation TCO Calculator</h1> <p class="lead">Side-by-side 12-month Total Cost of Ownership calculator comparing Make, Zapier, n8n Cloud, and n8n Self-Hosted across software, AI step multipliers, and maintenance labor.</p> </div> </section> <section class="section"> <div class="container"> <div class="calc-layout"> <div class="card" id="calc-controls-card"> <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Configure Workload</h2> <div class="preset-row" id="calc-presets"></div> <div id="calc-inputs"></div> <div class="disclosure-note">
+Calculations use official public rate cards verified <strong>Dec 20, 2026</strong>. No email gate required.
+</div> </div> <div class="card" id="calc-results-card"> <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;"> <h2 style="font-size: 1.15rem; margin:0;">Live TCO Benchmark</h2> <span style="font-size:0.78rem; color:var(--ink-muted);" id="calc-subtitle">Adjust sliders for instant recalculation</span> </div> <div class="kpi-strip" id="calc-kpis"></div> <div class="bar-list" id="calc-bars"></div> <div class="table-wrap"> <table id="calc-table"> <thead id="calc-thead"></thead> <tbody id="calc-tbody"></tbody> </table> </div> <div class="kit-cap kit-cap-light" data-kit-result-capture="10382458" data-astro-cid-zmp4birt> <p class="kit-cap-title" data-astro-cid-zmp4birt>Email me this breakdown + the free 2027 PDF cheat sheet</p> <form class="kit-cap-form" action="https://app.kit.com/forms/10382458/subscriptions" method="post" data-astro-cid-zmp4birt> <label class="kit-cap-label" for="kit-cap-email-calc" data-astro-cid-zmp4birt>Email address</label> <div class="kit-cap-row" data-astro-cid-zmp4birt> <input class="kit-cap-input" id="kit-cap-email-calc" type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="you@example.com" required data-astro-cid-zmp4birt> <button class="kit-cap-btn" type="submit" data-astro-cid-zmp4birt>Email Me the Breakdown</button> <button class="kit-cap-copy" type="button" data-kit-copy data-astro-cid-zmp4birt>Copy breakdown</button> </div> </form> <p class="kit-cap-status" data-kit-copy-status role="status" aria-live="polite" data-astro-cid-zmp4birt></p> <p class="kit-cap-note" data-astro-cid-zmp4birt>Optional &mdash; results stay free and ungated. We&rsquo;ll email a confirmation link first. <a href="/privacy/" data-astro-cid-zmp4birt>Privacy Policy</a></p> </div> <script type="module">function r(t){const e=(t.closest(".result-panel, .card-elevated, .card, [data-calc]")||t.parentElement).cloneNode(!0);e.querySelectorAll('[data-kit-result-capture], script, style, button, input, select, textarea, form, [hidden], [aria-hidden="true"]').forEach(o=>o.remove());const c=(e.innerText||e.textContent||"").split(`
+`).map(o=>o.replace(/\s+/g," ").trim()).filter(Boolean);return[document.querySelector("h1")?.textContent?.trim()||document.title,"StackCostIndex — stackcostindex.com","",...c,"","Source: "+location.href.split("?")[0]].join(`
+`)}document.querySelectorAll("[data-kit-result-capture]").forEach(t=>{if(t.dataset.kitBound==="1")return;t.dataset.kitBound="1";const n=t.querySelector("[data-kit-copy]"),e=t.querySelector("[data-kit-copy-status]");n?.addEventListener("click",async()=>{const c=r(t);try{await navigator.clipboard.writeText(c),e&&(e.textContent="Breakdown copied to clipboard.")}catch{const a=document.createElement("textarea");a.value=c,a.setAttribute("readonly",""),a.style.position="fixed",a.style.opacity="0",document.body.appendChild(a),a.select();let o=!1;try{o=document.execCommand("copy")}catch{}a.remove(),e&&(e.textContent=o?"Breakdown copied to clipboard.":"Copy not available in this browser.")}})});</script>  </div> </div> <div style="margin-top: 28px;"> <h2 style="font-size: 1.25rem; margin-bottom: 14px;">Recommended Platforms for This Workload</h2> <div class="grid-3"> <div class="cta-card"> <div> <span class="cta-badge">Workflow Automation</span> <h3 style="margin: 10px 0 4px; font-size: 1.15rem;">Make</h3> <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-muted);">Visual workflow automation from $12/mo (10,000 credits)</p> <ul class="cta-list"> <li>1,000 free credits/mo forever</li><li>Core plan from $12/mo monthly (~25% off annually)</li><li>3,500+ app integrations with routers &amp; filters</li> </ul> </div> <a class="cta-btn" href="https://www.make.com/en/register?pc=stackcostindex" target="_blank" rel="sponsored noopener noreferrer" data-vendor="make" data-partner="make" data-cta-slot="below-calc" data-page="workflow-automation-tco-calculator" data-subid="workflow-automation-tco-calculator_below-calc"> Start Free on Make &rarr;
+</a> </div><div class="cta-card"> <div> <span class="cta-badge">Workflow Automation</span> <h3 style="margin: 10px 0 4px; font-size: 1.15rem;">n8n</h3> <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-muted);">Execution-based billing with unlimited workflow steps</p> <ul class="cta-list"> <li>Cloud Starter from €20/mo billed annually (2,500 executions)</li><li>Unlimited steps per workflow execution</li><li>Self-hostable fair-code Community Edition</li> </ul> </div> <a class="cta-btn" href="https://n8n.io/pricing/?utm_source=stackcostindex&utm_medium=calculator&utm_campaign=workflow-automation-tco-calculator&utm_content=below-calc" target="_blank" rel="sponsored noopener noreferrer" data-vendor="n8n" data-partner="n8n" data-cta-slot="below-calc" data-page="workflow-automation-tco-calculator" data-subid="workflow-automation-tco-calculator_below-calc"> Explore n8n Pricing &rarr;
+</a> </div><div class="cta-card"> <div> <span class="cta-badge">Workflow Automation</span> <h3 style="margin: 10px 0 4px; font-size: 1.15rem;">Zapier</h3> <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-muted);">10,000+ apps &amp; Next Gen Zaps from $19.99/mo (annual)</p> <ul class="cta-list"> <li>14-day Professional trial, no card required</li><li>10,000+ app connectors &amp; Zapier MCP</li><li>33% discount on annual billing</li> </ul> </div> <a class="cta-btn" href="https://zapier.com/pricing?utm_source=stackcostindex&utm_medium=calculator&utm_campaign=workflow-automation-tco-calculator&utm_content=below-calc" target="_blank" rel="sponsored noopener noreferrer" data-vendor="zapier" data-partner="zapier" data-cta-slot="below-calc" data-page="workflow-automation-tco-calculator" data-subid="workflow-automation-tco-calculator_below-calc"> View Zapier Plans &rarr;
+</a> </div> </div> <p style="font-size:0.8rem; color:var(--ink-muted); margin-top:10px;">
+Disclosure: StackCostIndex (operated by Cane Capital LLC) may earn a referral commission when you start a paid plan via outbound links, at no extra cost to you. <a href="/disclosure/">Read our FTC disclosure</a>.
+</p> </div> <div class="grid-2" style="margin-top: 28px;"> <div class="card"> <h2 style="font-size: 1.2rem;">Frequently Asked Questions</h2> <div class="faq-item"> <h3>What is included in a true workflow automation TCO?</h3> <p>True TCO combines base subscription fees, overage or tier jumps, AI step multipliers, VPS infrastructure (if self-hosted), and monthly engineering hours spent maintaining broken webhooks and upgrades.</p> </div><div class="faq-item"> <h3>Should we choose annual or monthly billing?</h3> <p>Make offers ~25% off annual billing, Zapier offers 33% off annual billing, and n8n Cloud saves ~17% annually. Start monthly for 30 days to baseline real volume, then lock annual once usage stabilizes.</p> </div> </div> <div style="display:flex; flex-direction:column; gap:20px;"> <div class="card"> <h2 style="font-size: 1.2rem;">Verified Primary Sources (Dec 20, 2026)</h2> <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:0.9rem;"> <li><a href="https://www.make.com/en/pricing" target="_blank" rel="noopener noreferrer">Make.com Official Pricing</a></li><li><a href="https://zapier.com/pricing" target="_blank" rel="noopener noreferrer">Zapier Official Pricing</a></li><li><a href="https://zapier.com/pricing/rates" target="_blank" rel="noopener noreferrer">Zapier Task Usage Rates</a></li><li><a href="https://n8n.io/pricing/" target="_blank" rel="noopener noreferrer">n8n Official Pricing</a></li> </ul> </div> <div class="card"> <h2 style="font-size: 1.2rem;">Related Calculators</h2> <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:0.92rem;"> <li><a href="/make-vs-zapier-cost-calculator/">Make vs. Zapier Cost Calculator</a></li><li><a href="/make-vs-n8n-cost-calculator/">Make vs. n8n Cost Calculator</a></li><li><a href="/zapier-vs-n8n-cost-calculator/">Zapier vs. n8n Cost Calculator</a></li><li><a href="/agency-automation-margin-calculator/">Agency Automation Margin Calculator</a></li> <li><a href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/"><strong>Full-Stack Vendor Comparison Matrix &rarr;</strong></a></li> </ul> </div> </div> </div> </div> </section> <script type="application/json" id="sci-data">{"slug":"workflow-automation-tco-calculator","category":"automation","automation":{"lastVerifiedDate":"2026-12-20","currency":"USD","eurToUsdReference":1.08,"sources":{"make":"https://www.make.com/en/pricing","zapier":"https://zapier.com/pricing","zapierRates":"https://zapier.com/pricing/rates","n8n":"https://n8n.io/pricing/"},"make":{"name":"Make","billingUnit":"credits (1 module action = 1 credit)","annualDiscountRate":0.25,"plans":{"free":{"monthlyUsd":0,"includedCredits":1000},"core":{"baseMonthlyUsd":12,"baseCredits":10000,"ratePer1kCreditsMonthly":1.2,"minIntervalMin":1},"pro":{"baseMonthlyUsd":21,"baseCredits":10000,"ratePer1kCreditsMonthly":2.1,"minIntervalMin":1},"teams":{"baseMonthlyUsd":38,"baseCredits":10000,"ratePer1kCreditsMonthly":3.8,"minIntervalMin":1}},"creditBlocks":[10000,20000,40000,150000,300000,800000,2000000]},"zapier":{"name":"Zapier","billingUnit":"tasks (1 successful action = 1 task; AI steps 1–5 tasks)","annualDiscountNote":"33% off monthly rate when billed annually","freeTasks":100,"aiTaskMultipliers":{"standard":1,"byoModel":1,"advanced":3,"premium":5},"tiers":[{"tasks":750,"proAnnual":19.99,"proMonthly":29.99,"teamAnnual":null,"teamMonthly":null},{"tasks":1500,"proAnnual":39,"proMonthly":58.5,"teamAnnual":null,"teamMonthly":null},{"tasks":2000,"proAnnual":49,"proMonthly":73.5,"teamAnnual":69,"teamMonthly":103.5},{"tasks":5000,"proAnnual":89,"proMonthly":133.5,"teamAnnual":119,"teamMonthly":178.5},{"tasks":10000,"proAnnual":129,"proMonthly":193.5,"teamAnnual":169,"teamMonthly":253.5},{"tasks":20000,"proAnnual":189,"proMonthly":283.5,"teamAnnual":249,"teamMonthly":373.5},{"tasks":50000,"proAnnual":289,"proMonthly":433.5,"teamAnnual":399,"teamMonthly":598.5},{"tasks":100000,"proAnnual":489,"proMonthly":733.5,"teamAnnual":599,"teamMonthly":898.5},{"tasks":200000,"proAnnual":769,"proMonthly":1149,"teamAnnual":999,"teamMonthly":1499},{"tasks":300000,"proAnnual":1069,"proMonthly":1599,"teamAnnual":1199,"teamMonthly":1799},{"tasks":400000,"proAnnual":1269,"proMonthly":1899,"teamAnnual":1399,"teamMonthly":2099},{"tasks":500000,"proAnnual":1499,"proMonthly":2199,"teamAnnual":1799,"teamMonthly":2699},{"tasks":750000,"proAnnual":1999,"proMonthly":2999,"teamAnnual":2199,"teamMonthly":3299},{"tasks":1000000,"proAnnual":2199,"proMonthly":3299,"teamAnnual":2499,"teamMonthly":3749}]},"n8n":{"name":"n8n","billingUnit":"workflow executions (unlimited steps per execution)","cloudPlans":[{"id":"starter","name":"Cloud Starter","annualEurPerMo":20,"monthlyEurPerMo":24,"executions":2500,"concurrent":5},{"id":"pro","name":"Cloud Pro","annualEurPerMo":50,"monthlyEurPerMo":60,"executions":10000,"concurrent":50},{"id":"pro-50k","name":"Cloud Pro (50k scale)","annualEurPerMo":120,"monthlyEurPerMo":144,"executions":50000,"concurrent":50}],"businessSelfHostedAnnualEur":667,"selfHostedVpsPresetsUsd":{"small":{"label":"2 vCPU / 4GB RAM VPS","monthlyUsd":24,"recommendedMaxExecutions":50000},"medium":{"label":"4 vCPU / 8GB RAM VPS + Queue","monthlyUsd":48,"recommendedMaxExecutions":250000},"large":{"label":"8 vCPU / 16GB RAM + Managed Postgres/Redis","monthlyUsd":110,"recommendedMaxExecutions":1000000}}}},"voiceLlm":{"lastVerifiedDate":"2026-12-20","currency":"USD","sources":{"elevenlabsPlans":"https://elevenlabs.io/pricing","elevenlabsApi":"https://elevenlabs.io/pricing/api","elevenlabsAgents":"https://elevenlabs.io/pricing/agents","openai":"https://platform.openai.com/docs/pricing","anthropic":"https://docs.anthropic.com/en/docs/about-claude/pricing","xai":"https://x.ai/docs/developers/pricing"},"elevenlabs":{"plans":[{"id":"free","name":"Free","monthlyUsd":0,"annualMonthlyUsd":0,"credits":10000,"agentMinutes":15},{"id":"starter","name":"Starter","monthlyUsd":6,"annualMonthlyUsd":5,"credits":30000,"agentMinutes":75},{"id":"creator","name":"Creator","monthlyUsd":22,"annualMonthlyUsd":18.33,"credits":121000,"agentMinutes":275},{"id":"pro","name":"Pro","monthlyUsd":99,"annualMonthlyUsd":82.5,"credits":600000,"agentMinutes":1238},{"id":"scale","name":"Scale","monthlyUsd":299,"annualMonthlyUsd":249.17,"credits":1800000,"agentMinutes":3738},{"id":"business","name":"Business","monthlyUsd":990,"annualMonthlyUsd":825,"credits":6000000,"agentMinutes":13750}],"ttsApiModels":[{"id":"v4-turbo","name":"ElevenLabs v4 Turbo","usdPer1kChars":0.04,"latencyMs":100,"note":"Best for real-time voice agents"},{"id":"flash-turbo","name":"ElevenLabs Flash / Turbo","usdPer1kChars":0.04,"latencyMs":75,"note":"Ultra-low latency synthesis"},{"id":"v3-conv","name":"ElevenLabs v3 Conversational","usdPer1kChars":0.04,"latencyMs":280,"note":"Conversational expressiveness"},{"id":"v4","name":"ElevenLabs v4","usdPer1kChars":0.08,"latencyMs":250,"note":"Highest expressive fidelity"},{"id":"v2-multi","name":"ElevenLabs v2 Multilingual","usdPer1kChars":0.08,"latencyMs":300,"note":"Long-form narration"}],"sttApiModels":[{"id":"scribe-v3","name":"Scribe v3 (Batch)","usdPerHour":0.2,"usdPerMinute":0.00333},{"id":"scribe-v3-live","name":"Scribe v3 Live (Realtime)","usdPerHour":0.22,"usdPerMinute":0.00367}],"agentsEffectiveRatePerMin":0.08,"businessLowLatencyRatePerMin":0.05,"avgCharsPerSpokenMinute":900},"llmModels":[{"id":"gpt-6-luna","provider":"OpenAI","name":"gpt-6-luna","tier":"Fast / Budget","inputPer1M":0.1,"outputPer1M":0.5,"cachedInputPer1M":0.01},{"id":"claude-haiku-5.5","provider":"Anthropic","name":"Claude Haiku 5.5","tier":"Fast / Budget","inputPer1M":0.1,"outputPer1M":0.5,"cachedInputPer1M":0.01},{"id":"gpt-6.1-terra","provider":"OpenAI","name":"gpt-6.1-terra","tier":"Mid-Tier","inputPer1M":1,"outputPer1M":5,"cachedInputPer1M":0.05},{"id":"grok-4.5","provider":"xAI","name":"grok-4.5","tier":"Frontier","inputPer1M":2,"outputPer1M":6,"cachedInputPer1M":0.3},{"id":"grok-4.7","provider":"xAI","name":"grok-4.7","tier":"Frontier","inputPer1M":2,"outputPer1M":6,"cachedInputPer1M":0.5},{"id":"gpt-6.2-sol","provider":"OpenAI","name":"gpt-6.2-sol","tier":"Frontier","inputPer1M":2,"outputPer1M":10,"cachedInputPer1M":0.1},{"id":"claude-sonnet-5.5","provider":"Anthropic","name":"Claude Sonnet 5.5","tier":"Frontier","inputPer1M":2,"outputPer1M":10,"cachedInputPer1M":0.1},{"id":"claude-opus-5.5","provider":"Anthropic","name":"Claude Opus 5.5","tier":"Heavy Agentic","inputPer1M":4,"outputPer1M":20,"cachedInputPer1M":0.2},{"id":"gpt-6.3-astra","provider":"OpenAI","name":"gpt-6.3-astra","tier":"Max Reasoning","inputPer1M":8,"outputPer1M":40,"cachedInputPer1M":0.4},{"id":"claude-fable-5.2","provider":"Anthropic","name":"Claude Fable 5.2","tier":"Max Reasoning","inputPer1M":8,"outputPer1M":40,"cachedInputPer1M":0.2}],"telephonyBenchmarks":{"sipTrunkPerMinUsd":0.013,"webrtcPerMinUsd":0.002,"avgHumanAgentHourlyUsd":26}},"hosting":{"lastVerifiedDate":"2026-12-20","currency":"USD","sources":{"kinsta":"https://kinsta.com/pricing/","kinstaDocs":"https://kinsta.com/docs/billing/wordpress-hosting-plans/","cloudways":"https://www.cloudways.com/en/pricing.php","wpengine":"https://wpengine.com/plans/","wpengineSb":"https://wpengine.com/small-business-pricing-plans/"},"kinsta":{"name":"Kinsta","billingModel":"Per WordPress install + monthly visits (or server bandwidth)","extraSiteAddonMonthlyUsd":30,"extra20GbDiskMonthlyUsd":20,"plans":[{"id":"single-35k","name":"Single 35k","sites":1,"visits":35000,"storageGb":10,"monthlyUsd":35,"annualMonthlyUsd":30},{"id":"single-65k","name":"Single 65k","sites":1,"visits":65000,"storageGb":10,"monthlyUsd":50,"annualMonthlyUsd":42},{"id":"single-125k","name":"Single 125k","sites":1,"visits":125000,"storageGb":10,"monthlyUsd":90,"annualMonthlyUsd":75},{"id":"wp-2","name":"WP 2","sites":2,"visits":70000,"storageGb":20,"monthlyUsd":70,"annualMonthlyUsd":59},{"id":"wp-5","name":"WP 5","sites":5,"visits":125000,"storageGb":30,"monthlyUsd":115,"annualMonthlyUsd":96},{"id":"wp-10","name":"WP 10","sites":10,"visits":315000,"storageGb":40,"monthlyUsd":225,"annualMonthlyUsd":188},{"id":"wp-20","name":"WP 20","sites":20,"visits":500000,"storageGb":50,"monthlyUsd":340,"annualMonthlyUsd":284},{"id":"wp-40","name":"WP 40","sites":40,"visits":750000,"storageGb":100,"monthlyUsd":450,"annualMonthlyUsd":375},{"id":"wp-60","name":"WP 60 Agency","sites":60,"visits":1250000,"storageGb":150,"monthlyUsd":675,"annualMonthlyUsd":563}]},"cloudways":{"name":"Cloudways","billingModel":"Per managed cloud server (unlimited websites & unlimited visits)","plans":[{"id":"do-micro","name":"DO Premium Micro (1GB)","ramGb":1,"vcpu":1,"storageGb":25,"bandwidthTb":1,"recommendedSites":3,"recommendedVisits":45000,"monthlyUsd":14},{"id":"do-small","name":"DO Premium Small (2GB)","ramGb":2,"vcpu":1,"storageGb":50,"bandwidthTb":2,"recommendedSites":8,"recommendedVisits":120000,"monthlyUsd":28},{"id":"do-small-plus","name":"DO Premium Small+ (2GB/2vCPU)","ramGb":2,"vcpu":2,"storageGb":60,"bandwidthTb":3,"recommendedSites":12,"recommendedVisits":180000,"monthlyUsd":37},{"id":"do-medium","name":"DO Premium Medium (4GB)","ramGb":4,"vcpu":2,"storageGb":80,"bandwidthTb":4,"recommendedSites":22,"recommendedVisits":350000,"monthlyUsd":54},{"id":"do-large","name":"DO Premium Large (8GB)","ramGb":8,"vcpu":4,"storageGb":160,"bandwidthTb":5,"recommendedSites":50,"recommendedVisits":800000,"monthlyUsd":99}]},"wpengine":{"name":"WP Engine","billingModel":"Essential (1–30 sites, 25k–400k visits) & Business (400k–800k visits)","plans":[{"id":"essential-1","name":"Essential (1 Site)","sites":1,"visits":25000,"storageGb":10,"annualMonthlyUsd":28,"monthlyUsd":34},{"id":"essential-3","name":"Essential (Up to 3 Sites)","sites":3,"visits":75000,"storageGb":15,"annualMonthlyUsd":59,"monthlyUsd":72},{"id":"essential-10","name":"Essential (Up to 10 Sites)","sites":10,"visits":100000,"storageGb":20,"annualMonthlyUsd":115,"monthlyUsd":138},{"id":"essential-30","name":"Essential (Up to 30 Sites)","sites":30,"visits":400000,"storageGb":50,"annualMonthlyUsd":290,"monthlyUsd":348},{"id":"business","name":"Business (Isolated)","sites":30,"visits":800000,"storageGb":100,"annualMonthlyUsd":400,"monthlyUsd":480}]}}}</script> <script>
+    (function () {
+      const payload = JSON.parse(document.getElementById('sci-data').textContent);
+      const { slug, automation, voiceLlm, hosting } = payload;
+
+      const fmtUsd = (n, decimals = 0) =>
+        '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
+
+      // Core verified math helpers mirroring src/lib/pricing-engine.ts
+      function calcMake(credits, tier = 'core', billing = 'annual') {
+        if (credits <= 1000 && tier === 'core') return { monthlyUsd: 0, planName: 'Make Free (1k)' };
+        const p = automation.make.plans[tier];
+        const blocks = Math.max(1, Math.ceil(credits / 10000));
+        const disc = blocks >= 80 ? 0.85 : blocks >= 15 ? 0.90 : blocks >= 4 ? 0.95 : 1.0;
+        const raw = blocks * p.baseMonthlyUsd * disc;
+        const monthlyUsd = billing === 'annual' ? raw * (1 - automation.make.annualDiscountRate) : raw;
+        return { monthlyUsd: +monthlyUsd.toFixed(2), planName: 'Make ' + tier[0].toUpperCase() + tier.slice(1) + ' (' + fmtNum(blocks * 10) + 'k)' };
+      }
+
+      function calcZapier(tasks, tier = 'pro', billing = 'annual') {
+        if (tasks <= 100 && tier === 'pro') return { monthlyUsd: 0, planName: 'Zapier Free (100)' };
+        const eligible = automation.zapier.tiers.filter((t) => (tier === 'team' ? t.teamAnnual !== null : true));
+        const match = eligible.find((t) => t.tasks >= tasks) || eligible[eligible.length - 1];
+        const base = tier === 'team' ? (billing === 'annual' ? match.teamAnnual : match.teamMonthly) : (billing === 'annual' ? match.proAnnual : match.proMonthly);
+        const mult = tasks > match.tasks ? tasks / match.tasks : 1;
+        return { monthlyUsd: +(base * mult).toFixed(2), planName: 'Zapier ' + (tier === 'team' ? 'Team' : 'Pro') + ' (' + fmtNum(match.tasks) + ')' };
+      }
+
+      function calcN8nCloud(execs, billing = 'annual') {
+        const eur = automation.eurToUsdReference;
+        const match = automation.n8n.cloudPlans.find((p) => p.executions >= execs) || automation.n8n.cloudPlans[automation.n8n.cloudPlans.length - 1];
+        const pEur = billing === 'annual' ? match.annualEurPerMo : match.monthlyEurPerMo;
+        const mult = execs > match.executions ? Math.ceil(execs / match.executions) : 1;
+        return { monthlyUsd: +(pEur * eur * mult).toFixed(2), planName: 'n8n ' + match.name + (mult > 1 ? ' x' + mult : '') };
+      }
+
+      function calcN8nSelf(execs, devOpsHrs = 2, engRate = 90) {
+        const preset = execs <= 50000 ? automation.n8n.selfHostedVpsPresetsUsd.small : execs <= 250000 ? automation.n8n.selfHostedVpsPresetsUsd.medium : automation.n8n.selfHostedVpsPresetsUsd.large;
+        return { monthlyUsd: +(preset.monthlyUsd + devOpsHrs * engRate).toFixed(2), infraUsd: preset.monthlyUsd, laborUsd: devOpsHrs * engRate, planName: 'n8n Self-Hosted (' + preset.label + ')' };
+      }
+
+      function calcElevenPlan(mins, billing = 'annual') {
+        const match = voiceLlm.elevenlabs.plans.find((p) => p.agentMinutes >= mins) || voiceLlm.elevenlabs.plans[voiceLlm.elevenlabs.plans.length - 1];
+        const base = billing === 'annual' ? match.annualMonthlyUsd : match.monthlyUsd;
+        const extra = Math.max(0, mins - match.agentMinutes);
+        const rate = match.id === 'business' ? voiceLlm.elevenlabs.businessLowLatencyRatePerMin : voiceLlm.elevenlabs.agentsEffectiveRatePerMin;
+        const total = +(base + extra * rate).toFixed(2);
+        return { monthlyUsd: total, planName: 'ElevenLabs ' + match.name, effPerMin: mins > 0 ? total / mins : 0 };
+      }
+
+      function calcLlm(modelId, reqs, inTok, outTok, cacheRatio = 0) {
+        const m = voiceLlm.llmModels.find((x) => x.id === modelId) || voiceLlm.llmModels[0];
+        const inM = (reqs * inTok) / 1e6;
+        const outM = (reqs * outTok) / 1e6;
+        const cM = inM * cacheRatio;
+        const uM = inM - cM;
+        const cost = uM * m.inputPer1M + cM * m.cachedInputPer1M + outM * m.outputPer1M;
+        return { model: m, monthlyUsd: +cost.toFixed(2) };
+      }
+
+      function calcKinsta(sites, visits, billing = 'annual') {
+        const match = hosting.kinsta.plans.find((p) => p.sites >= sites && p.visits >= visits) || hosting.kinsta.plans[hosting.kinsta.plans.length - 1];
+        const base = billing === 'annual' ? match.annualMonthlyUsd : match.monthlyUsd;
+        const extraSites = Math.max(0, sites - match.sites);
+        return { monthlyUsd: +(base + extraSites * hosting.kinsta.extraSiteAddonMonthlyUsd).toFixed(2), planName: 'Kinsta ' + match.name + (extraSites ? ' +' + extraSites : '') };
+      }
+
+      function calcCloudways(sites, visits) {
+        const match = hosting.cloudways.plans.find((p) => p.recommendedSites >= sites && p.recommendedVisits >= visits) || hosting.cloudways.plans[hosting.cloudways.plans.length - 1];
+        const servers = Math.max(1, Math.ceil(sites / match.recommendedSites), Math.ceil(visits / match.recommendedVisits));
+        return { monthlyUsd: +(match.monthlyUsd * servers).toFixed(2), planName: 'Cloudways ' + match.name + (servers > 1 ? ' x' + servers : '') };
+      }
+
+      function calcWpe(sites, visits, billing = 'annual') {
+        const match = hosting.wpengine.plans.find((p) => p.sites >= sites && p.visits >= visits) || hosting.wpengine.plans[hosting.wpengine.plans.length - 1];
+        const base = billing === 'annual' ? match.annualMonthlyUsd : match.monthlyUsd;
+        const mult = sites > match.sites || visits > match.visits ? Math.max(Math.ceil(sites / match.sites), Math.ceil(visits / match.visits)) : 1;
+        return { monthlyUsd: +(base * mult).toFixed(2), planName: 'WP Engine ' + match.name + (mult > 1 ? ' x' + mult : '') };
+      }
+
+
+      // Railway & Firecrawl helpers (primary pricing pages checked Dec 21, 2026)
+      // Railway: CPU $0.00000772/vCPU/s, memory $0.00000386/GB/s, volumes $0.00000006/GB/s, egress $0.05/GB.
+      // Hobby $5/mo minimum incl. $5 usage; Pro $20/mo minimum incl. $20 usage. Month = 730 h = 2,628,000 s.
+      const RW_SEC = 730 * 3600;
+      function calcRailway(services, extra, egressGb, plan) {
+        const list = services.concat(extra ? [extra] : []);
+        let cpu = 0, mem = 0, vol = 0;
+        list.forEach((r) => {
+          cpu += (r.vcpu || 0) * 0.00000772 * RW_SEC;
+          mem += (r.ram || 0) * 0.00000386 * RW_SEC;
+          vol += (r.disk || 0) * 0.00000006 * RW_SEC;
+        });
+        const egr = (egressGb || 0) * 0.05;
+        const usage = cpu + mem + vol + egr;
+        const min = plan === 'pro' ? 20 : 5;
+        const billed = Math.max(min, usage);
+        return { cpu, mem, vol, egr, usage, billed, planLabel: 'Railway ' + (plan === 'pro' ? 'Pro' : 'Hobby'), planName: 'Railway ' + (plan === 'pro' ? 'Pro' : 'Hobby') + (usage < min ? ' (minimum)' : ' (usage)') };
+      }
+
+      // Firecrawl cloud: 1 credit = 1 scraped page. Free 1,000; Hobby 15,000 ($19 monthly / $16 annual);
+      // Standard 100,000 ($99 / $83); Growth 500,000 ($399 / $333); Scale 1,000,000 ($749 / $599).
+      function calcFirecrawl(pages, billing) {
+        const plans = [
+          { name: 'Firecrawl Free (1k credits)', credits: 1000, monthly: 0, annual: 0 },
+          { name: 'Firecrawl Hobby (15k credits)', credits: 15000, monthly: 19, annual: 16 },
+          { name: 'Firecrawl Standard (100k credits)', credits: 100000, monthly: 99, annual: 83 },
+          { name: 'Firecrawl Growth (500k credits)', credits: 500000, monthly: 399, annual: 333 },
+          { name: 'Firecrawl Scale (1M credits)', credits: 1000000, monthly: 749, annual: 599 },
+        ];
+        const m = plans.find((p) => p.credits >= pages);
+        if (!m) return { monthlyUsd: plans[plans.length - 1][billing === 'annual' ? 'annual' : 'monthly'], planName: 'Firecrawl Scale (over 1M credits: contact sales)' };
+        return { monthlyUsd: billing === 'annual' ? m.annual : m.monthly, planName: m.name };
+      }
+
+      // Dynamic UI builder per calculator
+      const inputsEl = document.getElementById('calc-inputs');
+      const presetsEl = document.getElementById('calc-presets');
+      const kpisEl = document.getElementById('calc-kpis');
+      const barsEl = document.getElementById('calc-bars');
+      const theadEl = document.getElementById('calc-thead');
+      const tbodyEl = document.getElementById('calc-tbody');
+
+      const state = {};
+
+      function renderUI(config) {
+        // Presets
+        presetsEl.innerHTML = '';
+        (config.presets || []).forEach((pr, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn' + (idx === 0 ? ' active' : '');
+          btn.textContent = pr.label;
+          btn.addEventListener('click', () => {
+            presetsEl.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            Object.assign(state, pr.values);
+            syncInputs();
+            update();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        // Inputs
+        inputsEl.innerHTML = '';
+        config.fields.forEach((f) => {
+          state[f.key] = f.default;
+          const wrap = document.createElement('div');
+          wrap.className = 'control-group';
+          if (f.type === 'range') {
+            wrap.innerHTML = `
+              <div class="control-label">
+                <label for="in-${f.key}">${f.label}</label>
+                <span class="control-val" id="val-${f.key}"></span>
+              </div>
+              <input type="range" id="in-${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.default}" />
+            `;
+          } else if (f.type === 'select') {
+            const opts = f.options.map((o) => `<option value="${o.value}" ${o.value === f.default ? 'selected' : ''}>${o.label}</option>`).join('');
+            wrap.innerHTML = `
+              <div class="control-label"><label for="in-${f.key}">${f.label}</label></div>
+              <select id="in-${f.key}">${opts}</select>
+            `;
+          }
+          inputsEl.appendChild(wrap);
+          const el = document.getElementById('in-' + f.key);
+          el.addEventListener('input', () => {
+            state[f.key] = f.type === 'range' ? Number(el.value) : el.value;
+            syncLabels();
+            update();
+          });
+        });
+
+        function syncInputs() {
+          config.fields.forEach((f) => {
+            const el = document.getElementById('in-' + f.key);
+            if (el) el.value = state[f.key];
+          });
+          syncLabels();
+        }
+
+        function syncLabels() {
+          config.fields.forEach((f) => {
+            if (f.type === 'range') {
+              const vEl = document.getElementById('val-' + f.key);
+              if (vEl) vEl.textContent = f.format ? f.format(state[f.key]) : fmtNum(state[f.key]);
+            }
+          });
+        }
+
+        function update() {
+          const out = config.compute(state);
+          kpisEl.innerHTML = out.kpis
+            .map(
+              (k) => `
+            <div class="kpi-box ${k.highlight ? 'highlight' : ''}">
+              <div class="kpi-label">${k.label}</div>
+              <div class="kpi-value">${k.value}</div>
+              <div class="kpi-sub">${k.sub || ''}</div>
+            </div>`
+            )
+            .join('');
+
+          const maxBar = Math.max(1, ...out.bars.map((b) => b.value));
+          barsEl.innerHTML = out.bars
+            .map(
+              (b) => `
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>${b.label}</span>
+                <span class="num">${b.display}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${b.winner ? 'winner' : b.muted ? 'muted' : ''}" style="width: ${Math.max(4, Math.min(100, (b.value / maxBar) * 100))}%"></div>
+              </div>
+            </div>`
+            )
+            .join('');
+
+          theadEl.innerHTML = '<tr>' + out.columns.map((c, i) => `<th class="${i > 0 ? 'num' : ''}">${c}</th>`).join('') + '</tr>';
+          tbodyEl.innerHTML = out.rows
+            .map((r) => '<tr>' + r.map((cell, i) => `<td class="${i > 0 ? 'num' : ''}">${cell}</td>`).join('') + '</tr>')
+            .join('');
+        }
+
+        syncInputs();
+        update();
+      }
+
+      // Per-slug configurations
+      const configs = {
+        'make-vs-zapier-cost-calculator': {
+          presets: [
+            { label: 'Startup (15k actions)', values: { runs: 3000, steps: 5, billing: 'annual', makeTier: 'core', zapTier: 'pro' } },
+            { label: 'Growth (50k actions)', values: { runs: 10000, steps: 5, billing: 'annual', makeTier: 'pro', zapTier: 'pro' } },
+            { label: 'Scale (200k actions)', values: { runs: 25000, steps: 8, billing: 'annual', makeTier: 'teams', zapTier: 'team' } },
+          ],
+          fields: [
+            { key: 'runs', label: 'Monthly Workflow Runs', type: 'range', min: 500, max: 60000, step: 500, default: 10000 },
+            { key: 'steps', label: 'Average Action Steps / Run', type: 'range', min: 2, max: 20, step: 1, default: 5 },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+            { key: 'makeTier', label: 'Make Plan Tier', type: 'select', default: 'core', options: [{ value: 'core', label: 'Make Core' }, { value: 'pro', label: 'Make Pro' }, { value: 'teams', label: 'Make Teams' }] },
+            { key: 'zapTier', label: 'Zapier Plan Tier', type: 'select', default: 'pro', options: [{ value: 'pro', label: 'Zapier Professional' }, { value: 'team', label: 'Zapier Team' }] },
+          ],
+          compute: (s) => {
+            const actions = s.runs * s.steps;
+            const mk = calcMake(actions, s.makeTier, s.billing);
+            const zp = calcZapier(actions, s.zapTier, s.billing);
+            const savingsMo = Math.max(0, zp.monthlyUsd - mk.monthlyUsd);
+            const pct = zp.monthlyUsd > 0 ? Math.round((savingsMo / zp.monthlyUsd) * 100) : 0;
+            return {
+              kpis: [
+                { label: 'Monthly Actions', value: fmtNum(actions), sub: fmtNum(s.runs) + ' runs x ' + s.steps + ' steps' },
+                { label: 'Make Monthly', value: fmtUsd(mk.monthlyUsd, 2), sub: mk.planName },
+                { label: 'Zapier Monthly', value: fmtUsd(zp.monthlyUsd, 2), sub: zp.planName },
+                { label: 'Annual Savings', value: fmtUsd(savingsMo * 12), sub: pct + '% lower with Make', highlight: true },
+              ],
+              bars: [
+                { label: mk.planName, value: mk.monthlyUsd, display: fmtUsd(mk.monthlyUsd, 2) + '/mo', winner: mk.monthlyUsd <= zp.monthlyUsd },
+                { label: zp.planName, value: zp.monthlyUsd, display: fmtUsd(zp.monthlyUsd, 2) + '/mo', winner: zp.monthlyUsd < mk.monthlyUsd },
+              ],
+              columns: ['Platform', 'Recommended Tier', 'Monthly Cost', 'Annual Cost', 'Cost / 1k Actions'],
+              rows: [
+                ['Make', mk.planName, fmtUsd(mk.monthlyUsd, 2), fmtUsd(mk.monthlyUsd * 12), fmtUsd((mk.monthlyUsd / actions) * 1000, 2)],
+                ['Zapier', zp.planName, fmtUsd(zp.monthlyUsd, 2), fmtUsd(zp.monthlyUsd * 12), fmtUsd((zp.monthlyUsd / actions) * 1000, 2)],
+              ],
+            };
+          },
+        },
+
+        'make-vs-n8n-cost-calculator': {
+          presets: [
+            { label: 'Light (2.5k runs, 6 steps)', values: { execs: 2500, steps: 6, devOpsHrs: 2, billing: 'annual' } },
+            { label: 'Complex AI (10k runs, 15 steps)', values: { execs: 10000, steps: 15, devOpsHrs: 3, billing: 'annual' } },
+            { label: 'High Volume (50k runs, 12 steps)', values: { execs: 50000, steps: 12, devOpsHrs: 4, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Workflow Executions', type: 'range', min: 1000, max: 100000, step: 1000, default: 10000 },
+            { key: 'steps', label: 'Avg Nodes / Steps per Execution', type: 'range', min: 2, max: 30, step: 1, default: 12 },
+            { key: 'devOpsHrs', label: 'Self-Hosted DevOps Hours / Mo', type: 'range', min: 0, max: 10, step: 0.5, default: 2, format: (v) => v + ' hrs ($90/hr)' },
+            { key: 'billing', label: 'Cloud Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const credits = s.execs * s.steps;
+            const mk = calcMake(credits, 'core', s.billing);
+            const nc = calcN8nCloud(s.execs, s.billing);
+            const ns = calcN8nSelf(s.execs, s.devOpsHrs, 90);
+            const best = [mk, nc, ns].sort((a, b) => a.monthlyUsd - b.monthlyUsd)[0];
+            return {
+              kpis: [
+                { label: 'Make Credits Needed', value: fmtNum(credits), sub: fmtNum(s.execs) + ' runs x ' + s.steps + ' nodes' },
+                { label: 'Make Core', value: fmtUsd(mk.monthlyUsd, 2), sub: mk.planName },
+                { label: 'n8n Cloud', value: fmtUsd(nc.monthlyUsd, 2), sub: nc.planName },
+                { label: 'Lowest TCO', value: fmtUsd(best.monthlyUsd, 2), sub: best.planName, highlight: true },
+              ],
+              bars: [
+                { label: mk.planName, value: mk.monthlyUsd, display: fmtUsd(mk.monthlyUsd, 2) + '/mo', winner: best === mk },
+                { label: nc.planName, value: nc.monthlyUsd, display: fmtUsd(nc.monthlyUsd, 2) + '/mo', winner: best === nc },
+                { label: ns.planName + ' (incl. ops)', value: ns.monthlyUsd, display: fmtUsd(ns.monthlyUsd, 2) + '/mo', winner: best === ns },
+              ],
+              columns: ['Option', 'Plan / Infra', 'Software/Infra', 'Ops Labor', 'Total Monthly TCO'],
+              rows: [
+                ['Make Core', mk.planName, fmtUsd(mk.monthlyUsd, 2), '$0', fmtUsd(mk.monthlyUsd, 2)],
+                ['n8n Cloud', nc.planName, fmtUsd(nc.monthlyUsd, 2), '$0', fmtUsd(nc.monthlyUsd, 2)],
+                ['n8n Self-Hosted', ns.planName, fmtUsd(ns.infraUsd, 2), fmtUsd(ns.laborUsd, 2), fmtUsd(ns.monthlyUsd, 2)],
+              ],
+            };
+          },
+        },
+
+        'zapier-vs-n8n-cost-calculator': {
+          presets: [
+            { label: 'SMB (5k runs, 4 steps)', values: { execs: 5000, steps: 4, aiMult: '1', devOpsHrs: 2 } },
+            { label: 'AI Agents (10k runs, 8 steps)', values: { execs: 10000, steps: 8, aiMult: '3', devOpsHrs: 2 } },
+            { label: 'Scale (40k runs, 10 steps)', values: { execs: 40000, steps: 10, aiMult: '1', devOpsHrs: 3 } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Workflow Executions', type: 'range', min: 1000, max: 80000, step: 1000, default: 10000 },
+            { key: 'steps', label: 'Avg Steps per Execution', type: 'range', min: 2, max: 20, step: 1, default: 6 },
+            { key: 'aiMult', label: 'Zapier AI Step Multiplier', type: 'select', default: '1', options: [{ value: '1', label: '1x (Standard / BYO model)' }, { value: '3', label: '3x (Advanced AI steps)' }, { value: '5', label: '5x (Premium AI steps)' }] },
+            { key: 'devOpsHrs', label: 'Self-Hosted DevOps Hours / Mo', type: 'range', min: 0, max: 8, step: 0.5, default: 2, format: (v) => v + ' hrs' },
+          ],
+          compute: (s) => {
+            const zapTasks = s.execs * s.steps * Number(s.aiMult);
+            const zp = calcZapier(zapTasks, 'pro', 'annual');
+            const nc = calcN8nCloud(s.execs, 'annual');
+            const ns = calcN8nSelf(s.execs, s.devOpsHrs, 90);
+            const save = Math.max(0, zp.monthlyUsd - nc.monthlyUsd);
+            return {
+              kpis: [
+                { label: 'Zapier Tasks', value: fmtNum(zapTasks), sub: 'Metered per action & AI tier' },
+                { label: 'Zapier Pro', value: fmtUsd(zp.monthlyUsd, 2), sub: zp.planName },
+                { label: 'n8n Cloud', value: fmtUsd(nc.monthlyUsd, 2), sub: nc.planName },
+                { label: 'Annual Savings', value: fmtUsd(save * 12), sub: 'n8n Cloud vs Zapier Pro', highlight: true },
+              ],
+              bars: [
+                { label: nc.planName, value: nc.monthlyUsd, display: fmtUsd(nc.monthlyUsd, 2) + '/mo', winner: nc.monthlyUsd <= ns.monthlyUsd },
+                { label: ns.planName, value: ns.monthlyUsd, display: fmtUsd(ns.monthlyUsd, 2) + '/mo', winner: ns.monthlyUsd < nc.monthlyUsd },
+                { label: zp.planName, value: zp.monthlyUsd, display: fmtUsd(zp.monthlyUsd, 2) + '/mo', muted: true },
+              ],
+              columns: ['Platform', 'Plan / Setup', 'Monthly TCO', '12-Month TCO'],
+              rows: [
+                ['n8n Cloud', nc.planName, fmtUsd(nc.monthlyUsd, 2), fmtUsd(nc.monthlyUsd * 12)],
+                ['n8n Self-Hosted', ns.planName, fmtUsd(ns.monthlyUsd, 2), fmtUsd(ns.monthlyUsd * 12)],
+                ['Zapier Pro (Annual)', zp.planName, fmtUsd(zp.monthlyUsd, 2), fmtUsd(zp.monthlyUsd * 12)],
+              ],
+            };
+          },
+        },
+
+        'workflow-automation-tco-calculator': {
+          presets: [
+            { label: 'Lean Team (5k runs)', values: { execs: 5000, steps: 6, billing: 'annual', devOpsHrs: 2 } },
+            { label: 'Mid-Market (25k runs)', values: { execs: 25000, steps: 8, billing: 'annual', devOpsHrs: 3 } },
+            { label: 'High-Scale (80k runs)', values: { execs: 80000, steps: 10, billing: 'annual', devOpsHrs: 4 } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Workflow Runs', type: 'range', min: 1000, max: 100000, step: 1000, default: 25000 },
+            { key: 'steps', label: 'Avg Steps per Run', type: 'range', min: 2, max: 25, step: 1, default: 8 },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual' }, { value: 'monthly', label: 'Monthly' }] },
+            { key: 'devOpsHrs', label: 'Self-Host Maintenance Hrs/Mo', type: 'range', min: 0, max: 10, step: 0.5, default: 2, format: (v) => v + ' hrs' },
+          ],
+          compute: (s) => {
+            const actions = s.execs * s.steps;
+            const mk = calcMake(actions, 'core', s.billing);
+            const zp = calcZapier(actions, 'pro', s.billing);
+            const nc = calcN8nCloud(s.execs, s.billing);
+            const ns = calcN8nSelf(s.execs, s.devOpsHrs, 90);
+            const all = [
+              { name: 'Make Core', ...mk },
+              { name: 'n8n Cloud', ...nc },
+              { name: 'n8n Self-Hosted', ...ns },
+              { name: 'Zapier Pro', ...zp },
+            ].sort((a, b) => a.monthlyUsd - b.monthlyUsd);
+            const best = all[0];
+            const spread = all[all.length - 1].monthlyUsd - best.monthlyUsd;
+            return {
+              kpis: [
+                { label: 'Total Actions/Mo', value: fmtNum(actions), sub: fmtNum(s.execs) + ' runs' },
+                { label: 'Lowest 12-Mo TCO', value: fmtUsd(best.monthlyUsd * 12), sub: best.name, highlight: true },
+                { label: 'Highest 12-Mo TCO', value: fmtUsd(all[all.length - 1].monthlyUsd * 12), sub: all[all.length - 1].name },
+                { label: 'Annual Spread', value: fmtUsd(spread * 12), sub: 'Potential savings/year' },
+              ],
+              bars: all.map((x, idx) => ({ label: x.name + ' — ' + x.planName, value: x.monthlyUsd, display: fmtUsd(x.monthlyUsd, 2) + '/mo', winner: idx === 0 })),
+              columns: ['Platform', 'Tier', 'Monthly TCO', '12-Month TCO'],
+              rows: all.map((x) => [x.name, x.planName, fmtUsd(x.monthlyUsd, 2), fmtUsd(x.monthlyUsd * 12)]),
+            };
+          },
+        },
+
+        'agency-automation-margin-calculator': {
+          presets: [
+            { label: '5 Clients @ $1,500/mo', values: { clients: 5, retainer: 1500, actionsPerClient: 15000, llmPerClient: 35 } },
+            { label: '15 Clients @ $2,000/mo', values: { clients: 15, retainer: 2000, actionsPerClient: 25000, llmPerClient: 50 } },
+            { label: '30 Clients @ $1,250/mo', values: { clients: 30, retainer: 1250, actionsPerClient: 10000, llmPerClient: 25 } },
+          ],
+          fields: [
+            { key: 'clients', label: 'Active Retainer Clients', type: 'range', min: 1, max: 50, step: 1, default: 10 },
+            { key: 'retainer', label: 'Monthly Retainer / Client', type: 'range', min: 500, max: 5000, step: 100, default: 1500, format: (v) => fmtUsd(v) },
+            { key: 'actionsPerClient', label: 'Avg Monthly Actions / Client', type: 'range', min: 2000, max: 100000, step: 2000, default: 20000 },
+            { key: 'llmPerClient', label: 'LLM & API Spend / Client', type: 'range', min: 0, max: 300, step: 5, default: 40, format: (v) => fmtUsd(v) },
+          ],
+          compute: (s) => {
+            const mrr = s.clients * s.retainer;
+            const totalActions = s.clients * s.actionsPerClient;
+            const llmTotal = s.clients * s.llmPerClient;
+            const mk = calcMake(totalActions, 'teams', 'annual').monthlyUsd + llmTotal;
+            const zp = calcZapier(totalActions, 'team', 'annual').monthlyUsd + llmTotal;
+            const ns = calcN8nSelf(Math.ceil(totalActions / 6), 4, 90).monthlyUsd + llmTotal;
+            const bestProfit = mrr - Math.min(mk, zp, ns);
+            const bestMargin = mrr > 0 ? Math.round((bestProfit / mrr) * 100) : 0;
+            return {
+              kpis: [
+                { label: 'Agency MRR', value: fmtUsd(mrr), sub: s.clients + ' clients' },
+                { label: 'Make Teams COGS', value: fmtUsd(mk), sub: Math.round(((mrr - mk) / mrr) * 100) + '% gross margin' },
+                { label: 'Zapier Team COGS', value: fmtUsd(zp), sub: Math.round(((mrr - zp) / mrr) * 100) + '% gross margin' },
+                { label: 'Max Gross Profit', value: fmtUsd(bestProfit), sub: bestMargin + '% gross margin', highlight: true },
+              ],
+              bars: [
+                { label: 'n8n Self-Hosted + LLM COGS', value: ns, display: fmtUsd(ns) + '/mo COGS', winner: ns <= mk && ns <= zp },
+                { label: 'Make Teams + LLM COGS', value: mk, display: fmtUsd(mk) + '/mo COGS', winner: mk < ns && mk <= zp },
+                { label: 'Zapier Team + LLM COGS', value: zp, display: fmtUsd(zp) + '/mo COGS', muted: true },
+              ],
+              columns: ['Stack Choice', 'Platform + LLM COGS', 'Net Monthly Profit', 'Gross Margin'],
+              rows: [
+                ['Make Teams + LLM', fmtUsd(mk), fmtUsd(mrr - mk), Math.round(((mrr - mk) / mrr) * 100) + '%'],
+                ['n8n Self-Hosted + LLM', fmtUsd(ns), fmtUsd(mrr - ns), Math.round(((mrr - ns) / mrr) * 100) + '%'],
+                ['Zapier Team + LLM', fmtUsd(zp), fmtUsd(mrr - zp), Math.round(((mrr - zp) / mrr) * 100) + '%'],
+              ],
+            };
+          },
+        },
+
+        'elevenlabs-cost-calculator': {
+          presets: [
+            { label: 'Creator (250 min/mo)', values: { minutes: 250, model: 'v4-turbo', billing: 'annual' } },
+            { label: 'Production (1,200 min/mo)', values: { minutes: 1200, model: 'v4-turbo', billing: 'annual' } },
+            { label: 'Scale (5,000 min/mo)', values: { minutes: 5000, model: 'v4-turbo', billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'minutes', label: 'Monthly Audio / Agent Minutes', type: 'range', min: 30, max: 15000, step: 30, default: 1200, format: (v) => fmtNum(v) + ' min' },
+            { key: 'model', label: 'ElevenAPI TTS Model', type: 'select', default: 'v4-turbo', options: voiceLlm.elevenlabs.ttsApiModels.map((m) => ({ value: m.id, label: m.name + ' ($' + m.usdPer1kChars.toFixed(2) + '/1k chars)' })) },
+            { key: 'billing', label: 'Subscription Billing', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (2 mo free)' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const chars = s.minutes * voiceLlm.elevenlabs.avgCharsPerSpokenMinute;
+            const model = voiceLlm.elevenlabs.ttsApiModels.find((m) => m.id === s.model) || voiceLlm.elevenlabs.ttsApiModels[0];
+            const apiUsd = +((chars / 1000) * model.usdPer1kChars).toFixed(2);
+            const plan = calcElevenPlan(s.minutes, s.billing);
+            return {
+              kpis: [
+                { label: 'Est. Characters/Mo', value: fmtNum(chars), sub: '~900 chars/spoken min' },
+                { label: 'ElevenAgents Plan', value: fmtUsd(plan.monthlyUsd, 2), sub: plan.planName },
+                { label: 'ElevenAPI TTS Only', value: fmtUsd(apiUsd, 2), sub: model.name, highlight: true },
+                { label: 'API Effective $/Min', value: fmtUsd(apiUsd / s.minutes, 3), sub: 'TTS synthesis only' },
+              ],
+              bars: [
+                { label: 'ElevenAPI TTS (' + model.name + ')', value: apiUsd, display: fmtUsd(apiUsd, 2) + '/mo', winner: apiUsd <= plan.monthlyUsd },
+                { label: plan.planName + ' (Full Agent Platform)', value: plan.monthlyUsd, display: fmtUsd(plan.monthlyUsd, 2) + '/mo', winner: plan.monthlyUsd < apiUsd },
+              ],
+              columns: ['Billing Mode', 'Tier / Model', 'Monthly Cost', 'Effective $/Min'],
+              rows: [
+                ['ElevenAPI PAYG (TTS)', model.name, fmtUsd(apiUsd, 2), fmtUsd(apiUsd / s.minutes, 4)],
+                ['ElevenAgents Subscription', plan.planName, fmtUsd(plan.monthlyUsd, 2), fmtUsd(plan.effPerMin, 4)],
+              ],
+            };
+          },
+        },
+
+        'ai-voice-agent-per-minute-calculator': {
+          presets: [
+            { label: 'Fast Budget Stack (2,000 min)', values: { minutes: 2000, llm: 'gpt-6-luna', telephony: 'sip', tts: 'v4-turbo' } },
+            { label: 'Frontier Voice Agent (5,000 min)', values: { minutes: 5000, llm: 'claude-sonnet-5.5', telephony: 'sip', tts: 'v4-turbo' } },
+            { label: 'WebRTC In-App Agent (10,000 min)', values: { minutes: 10000, llm: 'grok-4.7', telephony: 'webrtc', tts: 'flash-turbo' } },
+          ],
+          fields: [
+            { key: 'minutes', label: 'Monthly Call Minutes', type: 'range', min: 200, max: 50000, step: 200, default: 3000, format: (v) => fmtNum(v) + ' min' },
+            { key: 'llm', label: 'LLM Reasoning Model', type: 'select', default: 'gpt-6-luna', options: voiceLlm.llmModels.map((m) => ({ value: m.id, label: m.provider + ' ' + m.name + ' ($' + m.inputPer1M + '/$' + m.outputPer1M + ')' })) },
+            { key: 'tts', label: 'ElevenLabs TTS Model', type: 'select', default: 'v4-turbo', options: voiceLlm.elevenlabs.ttsApiModels.map((m) => ({ value: m.id, label: m.name + ' ($' + m.usdPer1kChars.toFixed(2) + '/1k)' })) },
+            { key: 'telephony', label: 'Telephony Transport', type: 'select', default: 'sip', options: [{ value: 'sip', label: 'SIP Trunk / PSTN ($0.013/min)' }, { value: 'webrtc', label: 'WebRTC Browser ($0.002/min)' }] },
+          ],
+          compute: (s) => {
+            const sttPerMin = voiceLlm.elevenlabs.sttApiModels[1].usdPerMinute;
+            const ttsM = voiceLlm.elevenlabs.ttsApiModels.find((m) => m.id === s.tts) || voiceLlm.elevenlabs.ttsApiModels[0];
+            // Agent speaks ~55% of call (~500 chars/min)
+            const ttsPerMin = (500 / 1000) * ttsM.usdPer1kChars;
+            // ~1,800 input tokens + 250 output tokens per call minute across turns
+            const llmM = voiceLlm.llmModels.find((m) => m.id === s.llm) || voiceLlm.llmModels[0];
+            const llmPerMin = (1800 / 1e6) * llmM.inputPer1M + (250 / 1e6) * llmM.outputPer1M;
+            const telPerMin = s.telephony === 'sip' ? voiceLlm.telephonyBenchmarks.sipTrunkPerMinUsd : voiceLlm.telephonyBenchmarks.webrtcPerMinUsd;
+            const diyPerMin = sttPerMin + ttsPerMin + llmPerMin + telPerMin;
+            const bundledPerMin = voiceLlm.elevenlabs.agentsEffectiveRatePerMin + llmPerMin + telPerMin;
+            return {
+              kpis: [
+                { label: 'Modular All-In / Min', value: fmtUsd(diyPerMin, 3), sub: 'STT + LLM + TTS + Tel', highlight: true },
+                { label: 'ElevenAgents / Min', value: fmtUsd(bundledPerMin, 3), sub: 'Managed orchestration' },
+                { label: 'Modular Monthly', value: fmtUsd(diyPerMin * s.minutes, 2), sub: fmtNum(s.minutes) + ' min' },
+                { label: 'Bundled Monthly', value: fmtUsd(bundledPerMin * s.minutes, 2), sub: fmtNum(s.minutes) + ' min' },
+              ],
+              bars: [
+                { label: 'TTS (' + ttsM.name + ')', value: ttsPerMin, display: fmtUsd(ttsPerMin, 4) + '/min' },
+                { label: 'Telephony (' + s.telephony.toUpperCase() + ')', value: telPerMin, display: fmtUsd(telPerMin, 4) + '/min' },
+                { label: 'LLM (' + llmM.name + ')', value: llmPerMin, display: fmtUsd(llmPerMin, 4) + '/min', winner: true },
+                { label: 'STT (Scribe v3 Live)', value: sttPerMin, display: fmtUsd(sttPerMin, 4) + '/min' },
+              ],
+              columns: ['Component', 'Unit Rate', 'Cost / Min', 'Monthly Cost'],
+              rows: [
+                ['Speech-to-Text (Scribe v3 Live)', '$0.22 / audio hr', fmtUsd(sttPerMin, 4), fmtUsd(sttPerMin * s.minutes, 2)],
+                ['LLM (' + llmM.name + ')', '$' + llmM.inputPer1M + ' / $' + llmM.outputPer1M + ' MTok', fmtUsd(llmPerMin, 4), fmtUsd(llmPerMin * s.minutes, 2)],
+                ['TTS (' + ttsM.name + ')', '$' + ttsM.usdPer1kChars.toFixed(2) + ' / 1k chars', fmtUsd(ttsPerMin, 4), fmtUsd(ttsPerMin * s.minutes, 2)],
+                ['Telephony (' + s.telephony.toUpperCase() + ')', fmtUsd(telPerMin, 3) + ' / min', fmtUsd(telPerMin, 4), fmtUsd(telPerMin * s.minutes, 2)],
+                ['Total Modular Stack', 'DIY Pipeline', fmtUsd(diyPerMin, 4), fmtUsd(diyPerMin * s.minutes, 2)],
+                ['ElevenAgents Bundled', '$0.08/min + LLM + Tel', fmtUsd(bundledPerMin, 4), fmtUsd(bundledPerMin * s.minutes, 2)],
+              ],
+            };
+          },
+        },
+
+        'ai-customer-support-voice-roi-calculator': {
+          presets: [
+            { label: 'SMB Desk (1,500 calls/mo)', values: { calls: 1500, avgMin: 4, containment: 65, humanHourly: 26 } },
+            { label: 'Mid-Market (8,000 calls/mo)', values: { calls: 8000, avgMin: 5, containment: 70, humanHourly: 28 } },
+            { label: 'High Volume (25,000 calls/mo)', values: { calls: 25000, avgMin: 4, containment: 75, humanHourly: 25 } },
+          ],
+          fields: [
+            { key: 'calls', label: 'Monthly Support Calls', type: 'range', min: 300, max: 40000, step: 300, default: 3000 },
+            { key: 'avgMin', label: 'Avg Call Duration (Minutes)', type: 'range', min: 2, max: 12, step: 0.5, default: 4.5, format: (v) => v + ' min' },
+            { key: 'containment', label: 'AI Autonomous Containment %', type: 'range', min: 25, max: 90, step: 5, default: 65, format: (v) => v + '%' },
+            { key: 'humanHourly', label: 'Fully Loaded Human Agent $/Hr', type: 'range', min: 15, max: 60, step: 1, default: 26, format: (v) => fmtUsd(v) + '/hr' },
+          ],
+          compute: (s) => {
+            const totalMin = s.calls * s.avgMin;
+            const humanBaseline = (totalMin / 60) * s.humanHourly;
+            const aiMin = totalMin * (s.containment / 100);
+            const escalatedMin = totalMin - aiMin;
+            const aiRate = 0.105; // ElevenAgents $0.08 + LLM + SIP
+            const hybridCost = aiMin * aiRate + (escalatedMin / 60) * s.humanHourly;
+            const monthlySavings = Math.max(0, humanBaseline - hybridCost);
+            const pct = humanBaseline > 0 ? Math.round((monthlySavings / humanBaseline) * 100) : 0;
+            return {
+              kpis: [
+                { label: 'Human-Only Cost', value: fmtUsd(humanBaseline), sub: fmtNum(Math.round(totalMin / 60)) + ' agent hrs/mo' },
+                { label: 'AI Hybrid Cost', value: fmtUsd(hybridCost), sub: s.containment + '% contained by AI' },
+                { label: 'Monthly Savings', value: fmtUsd(monthlySavings), sub: pct + '% cost reduction', highlight: true },
+                { label: 'Annual Net ROI', value: fmtUsd(monthlySavings * 12), sub: '12-month labor savings' },
+              ],
+              bars: [
+                { label: 'AI Voice + Human Escalation Hybrid', value: hybridCost, display: fmtUsd(hybridCost) + '/mo', winner: true },
+                { label: '100% Human Call Center Baseline', value: humanBaseline, display: fmtUsd(humanBaseline) + '/mo', muted: true },
+              ],
+              columns: ['Operating Model', 'AI Minutes', 'Human Hours', 'Monthly Cost', 'Cost / Call'],
+              rows: [
+                ['100% Human Team', '0', fmtNum(Math.round(totalMin / 60)), fmtUsd(humanBaseline), fmtUsd(humanBaseline / s.calls, 2)],
+                ['AI Hybrid (' + s.containment + '% contained)', fmtNum(Math.round(aiMin)), fmtNum(Math.round(escalatedMin / 60)), fmtUsd(hybridCost), fmtUsd(hybridCost / s.calls, 2)],
+              ],
+            };
+          },
+        },
+
+        'tts-api-pricing-calculator': {
+          presets: [
+            { label: 'App Voiceover (1M chars + 50h STT)', values: { charsK: 1000, sttHrs: 50, sttMode: 'live' } },
+            { label: 'Media / Podcast (5M chars + 200h)', values: { charsK: 5000, sttHrs: 200, sttMode: 'batch' } },
+            { label: 'Enterprise (20M chars + 1,000h)', values: { charsK: 20000, sttHrs: 1000, sttMode: 'live' } },
+          ],
+          fields: [
+            { key: 'charsK', label: 'Monthly TTS Volume (in 1,000 chars)', type: 'range', min: 100, max: 30000, step: 100, default: 2000, format: (v) => fmtNum(v * 1000) + ' chars' },
+            { key: 'sttHrs', label: 'Monthly STT Audio Hours', type: 'range', min: 0, max: 1500, step: 10, default: 100, format: (v) => fmtNum(v) + ' hrs' },
+            { key: 'sttMode', label: 'Scribe STT Model', type: 'select', default: 'live', options: [{ value: 'live', label: 'Scribe v3 Live ($0.22/hr)' }, { value: 'batch', label: 'Scribe v3 Batch ($0.20/hr)' }] },
+          ],
+          compute: (s) => {
+            const sttRate = s.sttMode === 'live' ? 0.22 : 0.20;
+            const sttUsd = +(s.sttHrs * sttRate).toFixed(2);
+            const models = voiceLlm.elevenlabs.ttsApiModels.map((m) => ({
+              ...m,
+              ttsUsd: +(s.charsK * m.usdPer1kChars).toFixed(2),
+              totalUsd: +(s.charsK * m.usdPer1kChars + sttUsd).toFixed(2),
+            }));
+            const cheapest = models[0];
+            const highest = models[models.length - 1];
+            return {
+              kpis: [
+                { label: 'Est. Spoken Audio', value: fmtNum(Math.round((s.charsK * 1000) / 900)) + ' min', sub: 'At ~900 chars/min' },
+                { label: 'v4 Turbo / Flash TTS', value: fmtUsd(cheapest.ttsUsd, 2), sub: '$0.04 / 1k chars', highlight: true },
+                { label: 'v4 Expressive TTS', value: fmtUsd(highest.ttsUsd, 2), sub: '$0.08 / 1k chars' },
+                { label: 'Scribe STT Cost', value: fmtUsd(sttUsd, 2), sub: s.sttHrs + ' hrs @ $' + sttRate.toFixed(2) },
+              ],
+              bars: models.map((m, idx) => ({ label: m.name + ' + STT', value: m.totalUsd, display: fmtUsd(m.totalUsd, 2) + '/mo', winner: idx === 0 })),
+              columns: ['ElevenLabs Model', 'Latency', 'TTS Rate / 1k', 'TTS Monthly', 'Total w/ STT'],
+              rows: models.map((m) => [m.name, '~' + m.latencyMs + 'ms', '$' + m.usdPer1kChars.toFixed(2), fmtUsd(m.ttsUsd, 2), fmtUsd(m.totalUsd, 2)]),
+            };
+          },
+        },
+
+        'llm-workflow-token-cost-calculator': {
+          presets: [
+            { label: 'Classification (500k calls)', values: { callsK: 500, inTok: 800, outTok: 150, cachePct: 60 } },
+            { label: 'RAG / Support (100k calls)', values: { callsK: 100, inTok: 3000, outTok: 500, cachePct: 50 } },
+            { label: 'Deep Agentic (25k calls)', values: { callsK: 25, inTok: 8000, outTok: 1500, cachePct: 70 } },
+          ],
+          fields: [
+            { key: 'callsK', label: 'Monthly API Requests (in 1,000s)', type: 'range', min: 10, max: 1000, step: 10, default: 100, format: (v) => fmtNum(v * 1000) + ' reqs' },
+            { key: 'inTok', label: 'Avg Input Tokens / Request', type: 'range', min: 200, max: 12000, step: 200, default: 2000 },
+            { key: 'outTok', label: 'Avg Output Tokens / Request', type: 'range', min: 50, max: 4000, step: 50, default: 400 },
+            { key: 'cachePct', label: 'Prompt Cache Hit Rate %', type: 'range', min: 0, max: 90, step: 10, default: 50, format: (v) => v + '%' },
+          ],
+          compute: (s) => {
+            const reqs = s.callsK * 1000;
+            const results = voiceLlm.llmModels
+              .map((m) => {
+                const cached = calcLlm(m.id, reqs, s.inTok, s.outTok, s.cachePct / 100);
+                const uncached = calcLlm(m.id, reqs, s.inTok, s.outTok, 0);
+                return { m, monthlyUsd: cached.monthlyUsd, uncachedUsd: uncached.monthlyUsd };
+              })
+              .sort((a, b) => a.monthlyUsd - b.monthlyUsd);
+            const best = results[0];
+            const frontier = results.find((r) => r.m.tier === 'Frontier') || results[3];
+            return {
+              kpis: [
+                { label: 'Total Input Tokens', value: ((reqs * s.inTok) / 1e6).toFixed(1) + 'M', sub: s.cachePct + '% cache hit' },
+                { label: 'Total Output Tokens', value: ((reqs * s.outTok) / 1e6).toFixed(1) + 'M', sub: fmtNum(reqs) + ' calls' },
+                { label: 'Budget Tier Winner', value: fmtUsd(best.monthlyUsd, 2), sub: best.m.name, highlight: true },
+                { label: 'Frontier Benchmark', value: fmtUsd(frontier.monthlyUsd, 2), sub: frontier.m.name },
+              ],
+              bars: results.slice(0, 6).map((r, i) => ({ label: r.m.provider + ' ' + r.m.name, value: r.monthlyUsd, display: fmtUsd(r.monthlyUsd, 2) + '/mo', winner: i === 0 })),
+              columns: ['Provider & Model', 'Tier', 'In / Out ($/1M)', 'No-Cache / Mo', 'With ' + s.cachePct + '% Cache'],
+              rows: results.map((r) => [r.m.provider + ' ' + r.m.name, r.m.tier, '$' + r.m.inputPer1M + ' / $' + r.m.outputPer1M, fmtUsd(r.uncachedUsd, 2), fmtUsd(r.monthlyUsd, 2)]),
+            };
+          },
+        },
+
+        'kinsta-vs-cloudways-cost-calculator': {
+          presets: [
+            { label: '1 Flagship Site (50k visits)', values: { sites: 1, visitsK: 50, billing: 'annual', opsHrs: 0.5 } },
+            { label: '10-Site Portfolio (200k visits)', values: { sites: 10, visitsK: 200, billing: 'annual', opsHrs: 1 } },
+            { label: '30-Site Agency (600k visits)', values: { sites: 30, visitsK: 600, billing: 'annual', opsHrs: 2 } },
+          ],
+          fields: [
+            { key: 'sites', label: 'WordPress Sites Hosted', type: 'range', min: 1, max: 60, step: 1, default: 10 },
+            { key: 'visitsK', label: 'Total Monthly Visits (in 1,000s)', type: 'range', min: 10, max: 1200, step: 10, default: 150, format: (v) => fmtNum(v * 1000) },
+            { key: 'billing', label: 'Kinsta Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (2 mo free)' }, { value: 'monthly', label: 'Monthly' }] },
+            { key: 'opsHrs', label: 'Cloudways Server Ops Hrs/Mo', type: 'range', min: 0, max: 6, step: 0.5, default: 1, format: (v) => v + ' hrs ($75/hr)' },
+          ],
+          compute: (s) => {
+            const visits = s.visitsK * 1000;
+            const ki = calcKinsta(s.sites, visits, s.billing);
+            const cw = calcCloudways(s.sites, visits);
+            const cwTco = +(cw.monthlyUsd + s.opsHrs * 75).toFixed(2);
+            const rawSave = Math.max(0, ki.monthlyUsd - cw.monthlyUsd);
+            return {
+              kpis: [
+                { label: 'Kinsta Hosting', value: fmtUsd(ki.monthlyUsd), sub: ki.planName },
+                { label: 'Cloudways Infra', value: fmtUsd(cw.monthlyUsd), sub: cw.planName, highlight: true },
+                { label: 'Cloudways + Ops TCO', value: fmtUsd(cwTco), sub: 'Incl. ' + s.opsHrs + 'h ops/mo' },
+                { label: 'Annual Infra Savings', value: fmtUsd(rawSave * 12), sub: 'Cloudways vs Kinsta' },
+              ],
+              bars: [
+                { label: cw.planName + ' (Infra Only)', value: cw.monthlyUsd, display: fmtUsd(cw.monthlyUsd) + '/mo', winner: true },
+                { label: cw.planName + ' + Internal Ops', value: cwTco, display: fmtUsd(cwTco) + '/mo' },
+                { label: ki.planName, value: ki.monthlyUsd, display: fmtUsd(ki.monthlyUsd) + '/mo', muted: true },
+              ],
+              columns: ['Host', 'Recommended Plan', 'Monthly Infra', 'Ops Labor', '12-Mo Total'],
+              rows: [
+                ['Cloudways (DO Premium)', cw.planName, fmtUsd(cw.monthlyUsd), fmtUsd(s.opsHrs * 75), fmtUsd(cwTco * 12)],
+                ['Kinsta Managed WP', ki.planName, fmtUsd(ki.monthlyUsd), '$0', fmtUsd(ki.monthlyUsd * 12)],
+              ],
+            };
+          },
+        },
+
+        'kinsta-vs-wp-engine-cost-calculator': {
+          presets: [
+            { label: 'Single Site (35k visits)', values: { sites: 1, visitsK: 35, billing: 'annual' } },
+            { label: '10 Sites (150k visits)', values: { sites: 10, visitsK: 150, billing: 'annual' } },
+            { label: '25 Sites (450k visits)', values: { sites: 25, visitsK: 450, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'sites', label: 'WordPress Sites', type: 'range', min: 1, max: 40, step: 1, default: 10 },
+            { key: 'visitsK', label: 'Total Monthly Visits (in 1,000s)', type: 'range', min: 10, max: 800, step: 10, default: 150, format: (v) => fmtNum(v * 1000) },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const visits = s.visitsK * 1000;
+            const ki = calcKinsta(s.sites, visits, s.billing);
+            const wp = calcWpe(s.sites, visits, s.billing);
+            const winner = ki.monthlyUsd <= wp.monthlyUsd ? 'Kinsta' : 'WP Engine';
+            const diff = Math.abs(ki.monthlyUsd - wp.monthlyUsd);
+            return {
+              kpis: [
+                { label: 'Kinsta Monthly', value: fmtUsd(ki.monthlyUsd), sub: ki.planName },
+                { label: 'WP Engine Monthly', value: fmtUsd(wp.monthlyUsd), sub: wp.planName },
+                { label: 'Lower Cost Host', value: winner, sub: 'Saves ' + fmtUsd(diff) + '/mo', highlight: true },
+                { label: 'Annual Spread', value: fmtUsd(diff * 12), sub: '12-month difference' },
+              ],
+              bars: [
+                { label: ki.planName, value: ki.monthlyUsd, display: fmtUsd(ki.monthlyUsd) + '/mo', winner: ki.monthlyUsd <= wp.monthlyUsd },
+                { label: wp.planName, value: wp.monthlyUsd, display: fmtUsd(wp.monthlyUsd) + '/mo', winner: wp.monthlyUsd < ki.monthlyUsd },
+              ],
+              columns: ['Host', 'Matched Tier', 'Monthly Cost', 'Annual Cost', 'Cost / Site'],
+              rows: [
+                ['Kinsta', ki.planName, fmtUsd(ki.monthlyUsd), fmtUsd(ki.monthlyUsd * 12), fmtUsd(ki.monthlyUsd / s.sites, 2)],
+                ['WP Engine', wp.planName, fmtUsd(wp.monthlyUsd), fmtUsd(wp.monthlyUsd * 12), fmtUsd(wp.monthlyUsd / s.sites, 2)],
+              ],
+            };
+          },
+        },
+
+        'cloudways-vs-wp-engine-cost-calculator': {
+          presets: [
+            { label: '3 Sites (60k visits)', values: { sites: 3, visitsK: 60, billing: 'annual' } },
+            { label: '10 Sites (150k visits)', values: { sites: 10, visitsK: 150, billing: 'annual' } },
+            { label: '30 Sites (400k visits)', values: { sites: 30, visitsK: 400, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'sites', label: 'WordPress Sites', type: 'range', min: 1, max: 40, step: 1, default: 10 },
+            { key: 'visitsK', label: 'Total Monthly Visits (in 1,000s)', type: 'range', min: 10, max: 800, step: 10, default: 150, format: (v) => fmtNum(v * 1000) },
+            { key: 'billing', label: 'WP Engine Billing', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const visits = s.visitsK * 1000;
+            const cw = calcCloudways(s.sites, visits);
+            const wp = calcWpe(s.sites, visits, s.billing);
+            const save = Math.max(0, wp.monthlyUsd - cw.monthlyUsd);
+            return {
+              kpis: [
+                { label: 'Cloudways Monthly', value: fmtUsd(cw.monthlyUsd), sub: cw.planName, highlight: true },
+                { label: 'WP Engine Monthly', value: fmtUsd(wp.monthlyUsd), sub: wp.planName },
+                { label: 'Monthly Savings', value: fmtUsd(save), sub: Math.round((save / wp.monthlyUsd) * 100) + '% lower infra' },
+                { label: 'Annual Savings', value: fmtUsd(save * 12), sub: '12-month savings' },
+              ],
+              bars: [
+                { label: cw.planName, value: cw.monthlyUsd, display: fmtUsd(cw.monthlyUsd) + '/mo', winner: true },
+                { label: wp.planName, value: wp.monthlyUsd, display: fmtUsd(wp.monthlyUsd) + '/mo', muted: true },
+              ],
+              columns: ['Host', 'Matched Plan', 'Visit Caps', 'Monthly Cost', 'Annual Cost'],
+              rows: [
+                ['Cloudways', cw.planName, 'Unlimited', fmtUsd(cw.monthlyUsd), fmtUsd(cw.monthlyUsd * 12)],
+                ['WP Engine', wp.planName, fmtNum(wp.includedVisits) + '/mo', fmtUsd(wp.monthlyUsd), fmtUsd(wp.monthlyUsd * 12)],
+              ],
+            };
+          },
+        },
+
+        'managed-wordpress-tco-calculator': {
+          presets: [
+            { label: 'Small Business (3 sites)', values: { sites: 3, visitsK: 75, billing: 'annual' } },
+            { label: 'Growth Portfolio (12 sites)', values: { sites: 12, visitsK: 250, billing: 'annual' } },
+            { label: 'Agency Fleet (40 sites)', values: { sites: 40, visitsK: 700, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'sites', label: 'WordPress Sites', type: 'range', min: 1, max: 60, step: 1, default: 12 },
+            { key: 'visitsK', label: 'Total Monthly Visits (in 1,000s)', type: 'range', min: 10, max: 1200, step: 10, default: 250, format: (v) => fmtNum(v * 1000) },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const visits = s.visitsK * 1000;
+            const rows = [
+              { name: 'Cloudways', ...calcCloudways(s.sites, visits) },
+              { name: 'WP Engine', ...calcWpe(s.sites, visits, s.billing) },
+              { name: 'Kinsta', ...calcKinsta(s.sites, visits, s.billing) },
+            ].sort((a, b) => a.monthlyUsd - b.monthlyUsd);
+            return {
+              kpis: [
+                { label: 'Lowest 12-Mo TCO', value: fmtUsd(rows[0].monthlyUsd * 12), sub: rows[0].name, highlight: true },
+                { label: 'Runner-Up', value: fmtUsd(rows[1].monthlyUsd * 12), sub: rows[1].name },
+                { label: 'Premium Managed', value: fmtUsd(rows[2].monthlyUsd * 12), sub: rows[2].name },
+                { label: 'Max Annual Savings', value: fmtUsd((rows[2].monthlyUsd - rows[0].monthlyUsd) * 12), sub: rows[0].name + ' vs ' + rows[2].name },
+              ],
+              bars: rows.map((r, i) => ({ label: r.name + ' (' + r.planName + ')', value: r.monthlyUsd, display: fmtUsd(r.monthlyUsd) + '/mo', winner: i === 0 })),
+              columns: ['Host', 'Recommended Plan', 'Monthly Cost', 'Annual Cost', 'Cost / Site'],
+              rows: rows.map((r) => [r.name, r.planName, fmtUsd(r.monthlyUsd), fmtUsd(r.monthlyUsd * 12), fmtUsd(r.monthlyUsd / s.sites, 2)]),
+            };
+          },
+        },
+
+        'agency-hosting-reseller-margin-calculator': {
+          presets: [
+            { label: '15 Clients @ $79/mo', values: { sites: 15, fee: 79, visitsPerSiteK: 15 } },
+            { label: '30 Clients @ $99/mo', values: { sites: 30, fee: 99, visitsPerSiteK: 20 } },
+            { label: '50 Clients @ $125/mo', values: { sites: 50, fee: 125, visitsPerSiteK: 20 } },
+          ],
+          fields: [
+            { key: 'sites', label: 'Client Sites Managed', type: 'range', min: 5, max: 60, step: 1, default: 25 },
+            { key: 'fee', label: 'Monthly Care Plan Fee / Client', type: 'range', min: 29, max: 250, step: 5, default: 99, format: (v) => fmtUsd(v) + '/mo' },
+            { key: 'visitsPerSiteK', label: 'Avg Monthly Visits / Site (1,000s)', type: 'range', min: 5, max: 50, step: 5, default: 15, format: (v) => fmtNum(v * 1000) },
+          ],
+          compute: (s) => {
+            const mrr = s.sites * s.fee;
+            const totalVisits = s.sites * s.visitsPerSiteK * 1000;
+            const cw = calcCloudways(s.sites, totalVisits);
+            const ki = calcKinsta(s.sites, totalVisits, 'annual');
+            const wp = calcWpe(s.sites, totalVisits, 'annual');
+            const hosts = [
+              { name: 'Cloudways', ...cw },
+              { name: 'WP Engine', ...wp },
+              { name: 'Kinsta', ...ki },
+            ].map((h) => ({ ...h, profit: mrr - h.monthlyUsd, margin: Math.round(((mrr - h.monthlyUsd) / mrr) * 100) }));
+            const best = hosts.slice().sort((a, b) => b.profit - a.profit)[0];
+            return {
+              kpis: [
+                { label: 'Care Plan MRR', value: fmtUsd(mrr), sub: s.sites + ' sites x ' + fmtUsd(s.fee) },
+                { label: 'Top Net Profit/Mo', value: fmtUsd(best.profit), sub: best.name + ' (' + best.margin + '% margin)', highlight: true },
+                { label: 'Kinsta Net Profit/Mo', value: fmtUsd(mrr - ki.monthlyUsd), sub: Math.round(((mrr - ki.monthlyUsd) / mrr) * 100) + '% margin' },
+                { label: 'Annual Profit Run-Rate', value: fmtUsd(best.profit * 12), sub: 'Hosting reseller profit' },
+              ],
+              bars: hosts.map((h) => ({ label: h.name + ' Net Profit (' + h.margin + '% margin)', value: Math.max(0, h.profit), display: fmtUsd(h.profit) + '/mo', winner: h.name === best.name })),
+              columns: ['Host', 'Matched Plan', 'Hosting COGS', 'Net Monthly Profit', 'Gross Margin'],
+              rows: hosts.map((h) => [h.name, h.planName, fmtUsd(h.monthlyUsd), fmtUsd(h.profit), h.margin + '%']),
+            };
+          },
+        },
+
+        'self-hosting-n8n-on-railway-cost': {
+          presets: [
+            { label: 'Side project (2.5k runs)', values: { execs: 2500, steps: 6, vcpu: 0.5, ram: 1, disk: 1, pg: 'yes', plan: 'hobby', devOpsHrs: 0, billing: 'annual' } },
+            { label: 'Production (10k runs)', values: { execs: 10000, steps: 12, vcpu: 1, ram: 2, disk: 5, pg: 'yes', plan: 'hobby', devOpsHrs: 2, billing: 'annual' } },
+            { label: 'High volume (50k runs)', values: { execs: 50000, steps: 12, vcpu: 2, ram: 4, disk: 10, pg: 'yes', plan: 'pro', devOpsHrs: 4, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Workflow Executions', type: 'range', min: 500, max: 100000, step: 500, default: 10000 },
+            { key: 'steps', label: 'Avg Nodes / Steps per Execution (Make credits)', type: 'range', min: 2, max: 30, step: 1, default: 12 },
+            { key: 'vcpu', label: 'n8n on Railway: Avg Active vCPU', type: 'range', min: 0.1, max: 8, step: 0.1, default: 1, format: (v) => v.toFixed(1) + ' vCPU' },
+            { key: 'ram', label: 'n8n on Railway: Memory', type: 'range', min: 0.5, max: 16, step: 0.5, default: 2, format: (v) => v.toFixed(1) + ' GB' },
+            { key: 'disk', label: 'n8n Volume Storage', type: 'range', min: 0, max: 50, step: 1, default: 5, format: (v) => v + ' GB' },
+            { key: 'pg', label: 'Postgres Database on Railway', type: 'select', default: 'yes', options: [{ value: 'yes', label: 'Yes - add Postgres (0.25 vCPU, 0.5 GB, 5 GB volume)' }, { value: 'no', label: 'No - SQLite on the n8n volume' }] },
+            { key: 'egress', label: 'Monthly Egress', type: 'range', min: 0, max: 200, step: 5, default: 5, format: (v) => v + ' GB' },
+            { key: 'plan', label: 'Railway Plan', type: 'select', default: 'hobby', options: [{ value: 'hobby', label: 'Hobby ($5/mo minimum, incl. $5 usage)' }, { value: 'pro', label: 'Pro ($20/mo minimum, incl. $20 usage)' }] },
+            { key: 'devOpsHrs', label: 'Self-Hosted DevOps Hours / Mo', type: 'range', min: 0, max: 10, step: 0.5, default: 2, format: (v) => v + ' hrs ($90/hr)' },
+            { key: 'billing', label: 'n8n Cloud / Make Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+          ],
+          compute: (s) => {
+            const rw = calcRailway([{ vcpu: s.vcpu, ram: s.ram, disk: s.disk }], s.pg === 'yes' ? { vcpu: 0.25, ram: 0.5, disk: 5 } : null, s.egress, s.plan);
+            const ops = s.devOpsHrs * 90;
+            const selfTotal = rw.billed + ops;
+            const nc = calcN8nCloud(s.execs, s.billing);
+            const credits = s.execs * s.steps;
+            const mk = calcMake(credits, 'core', s.billing);
+            const opts = [
+              { name: 'n8n self-hosted on Railway', plan: rw.planName, infra: rw.billed, labor: ops },
+              { name: 'n8n Cloud', plan: nc.planName, infra: nc.monthlyUsd, labor: 0 },
+              { name: 'Make', plan: mk.planName, infra: mk.monthlyUsd, labor: 0 },
+            ].map((o) => ({ ...o, total: o.infra + o.labor }));
+            const best = opts.slice().sort((a, b) => a.total - b.total)[0];
+            return {
+              kpis: [
+                { label: 'Railway Usage (measured)', value: fmtUsd(rw.usage, 2), sub: rw.planLabel + ' · billed ' + fmtUsd(rw.billed, 2) + '/mo' },
+                { label: 'n8n on Railway + Ops', value: fmtUsd(selfTotal, 2), sub: fmtUsd(rw.billed, 2) + ' hosting + ' + fmtUsd(ops, 2) + ' ops' },
+                { label: 'n8n Cloud / Make', value: fmtUsd(nc.monthlyUsd, 2) + ' / ' + fmtUsd(mk.monthlyUsd, 2), sub: nc.planName + ' · ' + mk.planName },
+                { label: 'Lowest Monthly TCO', value: fmtUsd(best.total, 2), sub: best.name, highlight: true },
+              ],
+              bars: opts.map((o) => ({ label: o.name + ' — ' + o.plan, value: o.total, display: fmtUsd(o.total, 2) + '/mo', winner: o === best })),
+              columns: ['Option', 'Plan / Sizing', 'Hosting / Subscription', 'Ops Labor', 'Total Monthly', '12-Month TCO'],
+              rows: opts.map((o) => [o.name, o.plan, fmtUsd(o.infra, 2), fmtUsd(o.labor, 2), fmtUsd(o.total, 2), fmtUsd(o.total * 12)])
+                .concat([['Railway usage detail', 'CPU ' + fmtUsd(rw.cpu, 2) + ' · RAM ' + fmtUsd(rw.mem, 2) + ' · Volume ' + fmtUsd(rw.vol, 2) + ' · Egress ' + fmtUsd(rw.egr, 2), fmtUsd(rw.usage, 2), '—', fmtUsd(rw.billed, 2), fmtUsd(rw.billed * 12)]]),
+            };
+          },
+        },
+
+        'zapier-vs-make-vs-n8n-pricing': {
+          presets: [
+            { label: 'Starter (3k runs, 4 steps)', values: { runs: 3000, steps: 4, billing: 'annual', zapTier: 'pro', makeTier: 'core' } },
+            { label: 'Growth (10k runs, 8 steps)', values: { runs: 10000, steps: 8, billing: 'annual', zapTier: 'pro', makeTier: 'core' } },
+            { label: 'Scale (40k runs, 10 steps)', values: { runs: 40000, steps: 10, billing: 'annual', zapTier: 'team', makeTier: 'pro' } },
+          ],
+          fields: [
+            { key: 'runs', label: 'Monthly Workflow Runs', type: 'range', min: 100, max: 60000, step: 100, default: 10000 },
+            { key: 'steps', label: 'Average Action Steps / Run', type: 'range', min: 1, max: 25, step: 1, default: 8 },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+            { key: 'zapTier', label: 'Zapier Plan Tier', type: 'select', default: 'pro', options: [{ value: 'pro', label: 'Zapier Professional' }, { value: 'team', label: 'Zapier Team' }] },
+            { key: 'makeTier', label: 'Make Plan Tier', type: 'select', default: 'core', options: [{ value: 'core', label: 'Make Core' }, { value: 'pro', label: 'Make Pro' }, { value: 'teams', label: 'Make Teams' }] },
+          ],
+          compute: (s) => {
+            const actions = s.runs * s.steps;
+            const zp = calcZapier(actions, s.zapTier, s.billing);
+            const mk = calcMake(actions, s.makeTier, s.billing);
+            const nc = calcN8nCloud(s.runs, s.billing);
+            const all = [
+              { name: 'Zapier', units: fmtNum(actions) + ' tasks', ...zp },
+              { name: 'Make', units: fmtNum(actions) + ' credits', ...mk },
+              { name: 'n8n Cloud', units: fmtNum(s.runs) + ' executions', ...nc },
+            ].sort((a, b) => a.monthlyUsd - b.monthlyUsd);
+            const best = all[0];
+            const worst = all[all.length - 1];
+            return {
+              kpis: [
+                { label: 'Zapier Tasks / Make Credits', value: fmtNum(actions), sub: fmtNum(s.runs) + ' runs x ' + s.steps + ' steps' },
+                { label: 'n8n Executions', value: fmtNum(s.runs), sub: 'Unlimited steps per execution' },
+                { label: 'Lowest Monthly', value: fmtUsd(best.monthlyUsd, 2), sub: best.name + ' · ' + best.planName, highlight: true },
+                { label: 'Annual Spread', value: fmtUsd((worst.monthlyUsd - best.monthlyUsd) * 12), sub: worst.name + ' vs ' + best.name },
+              ],
+              bars: all.map((x, i) => ({ label: x.name + ' — ' + x.planName, value: x.monthlyUsd, display: fmtUsd(x.monthlyUsd, 2) + '/mo', winner: i === 0 })),
+              columns: ['Platform', 'Billing Units / Mo', 'Recommended Tier', 'Monthly Cost', '12-Month Cost', 'Cost / 1k Runs'],
+              rows: all.map((x) => [x.name, x.units, x.planName, fmtUsd(x.monthlyUsd, 2), fmtUsd(x.monthlyUsd * 12), fmtUsd((x.monthlyUsd / s.runs) * 1000, 2)]),
+            };
+          },
+        },
+
+        'ai-agent-stack-cost': {
+          presets: [
+            { label: 'Solo builder (2.5k runs)', values: { execs: 2500, steps: 8, pages: 5000, n8nSize: 'small', crawlSize: 'small', qdSize: 'small', lgSize: 'none', plan: 'hobby', devOpsHrs: 1, billing: 'annual' } },
+            { label: 'Startup agent team (10k runs)', values: { execs: 10000, steps: 12, pages: 50000, n8nSize: 'medium', crawlSize: 'medium', qdSize: 'medium', lgSize: 'small', plan: 'hobby', devOpsHrs: 3, billing: 'annual' } },
+            { label: 'Scale (50k runs)', values: { execs: 50000, steps: 12, pages: 250000, n8nSize: 'large', crawlSize: 'large', qdSize: 'large', lgSize: 'medium', plan: 'pro', devOpsHrs: 6, billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'execs', label: 'Monthly Agent / Workflow Runs', type: 'range', min: 500, max: 100000, step: 500, default: 10000 },
+            { key: 'steps', label: 'Avg Steps per Run (Make credits)', type: 'range', min: 2, max: 30, step: 1, default: 12 },
+            { key: 'pages', label: 'Web Pages Crawled / Scraped per Month', type: 'range', min: 0, max: 500000, step: 1000, default: 50000 },
+            { key: 'n8nSize', label: 'n8n Service Size on Railway', type: 'select', default: 'medium', options: [{ value: 'small', label: 'Small - 0.5 vCPU / 1 GB / 1 GB volume' }, { value: 'medium', label: 'Medium - 1 vCPU / 2 GB / 5 GB volume' }, { value: 'large', label: 'Large - 2 vCPU / 4 GB / 10 GB volume' }] },
+            { key: 'crawlSize', label: 'Crawl4AI Service Size on Railway', type: 'select', default: 'medium', options: [{ value: 'none', label: 'Not used' }, { value: 'small', label: 'Small - 0.5 vCPU / 1 GB' }, { value: 'medium', label: 'Medium - 1 vCPU / 2 GB' }, { value: 'large', label: 'Large - 2 vCPU / 4 GB' }] },
+            { key: 'qdSize', label: 'Qdrant Vector DB Size on Railway', type: 'select', default: 'medium', options: [{ value: 'none', label: 'Not used' }, { value: 'small', label: 'Small - 0.25 vCPU / 1 GB / 4 GB volume' }, { value: 'medium', label: 'Medium - 0.5 vCPU / 2 GB / 10 GB volume' }, { value: 'large', label: 'Large - 1 vCPU / 4 GB / 20 GB volume' }] },
+            { key: 'lgSize', label: 'LangGraph App / Agent Server Size on Railway', type: 'select', default: 'small', options: [{ value: 'none', label: 'Not used (agents run inside n8n)' }, { value: 'small', label: 'Small - 0.5 vCPU / 1 GB' }, { value: 'medium', label: 'Medium - 1 vCPU / 2 GB' }] },
+            { key: 'plan', label: 'Railway Plan', type: 'select', default: 'hobby', options: [{ value: 'hobby', label: 'Hobby ($5/mo minimum, incl. $5 usage)' }, { value: 'pro', label: 'Pro ($20/mo minimum, incl. $20 usage)' }] },
+            { key: 'devOpsHrs', label: 'Self-Hosted DevOps Hours / Mo', type: 'range', min: 0, max: 12, step: 0.5, default: 3, format: (v) => v + ' hrs ($90/hr)' },
+            { key: 'billing', label: 'Managed Plans Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (discounted)' }, { value: 'monthly', label: 'Monthly (flexible)' }] },
+          ],
+          compute: (s) => {
+            const SZ = {
+              n8n: { small: { vcpu: 0.5, ram: 1, disk: 1 }, medium: { vcpu: 1, ram: 2, disk: 5 }, large: { vcpu: 2, ram: 4, disk: 10 } },
+              crawl: { none: null, small: { vcpu: 0.5, ram: 1, disk: 0 }, medium: { vcpu: 1, ram: 2, disk: 0 }, large: { vcpu: 2, ram: 4, disk: 0 } },
+              qd: { none: null, small: { vcpu: 0.25, ram: 1, disk: 4 }, medium: { vcpu: 0.5, ram: 2, disk: 10 }, large: { vcpu: 1, ram: 4, disk: 20 } },
+              lg: { none: null, small: { vcpu: 0.5, ram: 1, disk: 0 }, medium: { vcpu: 1, ram: 2, disk: 0 } },
+            };
+            const parts = [
+              { name: 'n8n (Community Edition)', r: SZ.n8n[s.n8nSize] },
+              { name: 'Crawl4AI', r: SZ.crawl[s.crawlSize] },
+              { name: 'Qdrant (OSS)', r: SZ.qd[s.qdSize] },
+              { name: 'LangGraph app', r: SZ.lg[s.lgSize] },
+            ].filter((p) => p.r);
+            const rw = calcRailway(parts.map((p) => p.r), null, 5, s.plan);
+            const ops = s.devOpsHrs * 90;
+            const selfTotal = rw.billed + ops;
+            const fc = calcFirecrawl(s.pages, s.billing);
+            const nc = calcN8nCloud(s.execs, s.billing);
+            const mk = calcMake(s.execs * s.steps, 'core', s.billing);
+            const managedN8n = nc.monthlyUsd + fc.monthlyUsd;
+            const managedMake = mk.monthlyUsd + fc.monthlyUsd;
+            const rowsAll = [
+              { name: 'Self-hosted OSS stack on Railway', plan: parts.map((p) => p.name).join(' + '), infra: rw.billed, labor: ops },
+              { name: 'n8n Cloud + Firecrawl', plan: nc.planName + ' + ' + fc.planName, infra: managedN8n, labor: 0 },
+              { name: 'Make + Firecrawl', plan: mk.planName + ' + ' + fc.planName, infra: managedMake, labor: 0 },
+            ].map((o) => ({ ...o, total: o.infra + o.labor }));
+            const best = rowsAll.slice().sort((a, b) => a.total - b.total)[0];
+            return {
+              kpis: [
+                { label: 'Railway Stack Hosting', value: fmtUsd(rw.billed, 2), sub: rw.planLabel + ' · usage ' + fmtUsd(rw.usage, 2) },
+                { label: 'OSS Stack + Ops', value: fmtUsd(selfTotal, 2), sub: s.devOpsHrs + ' hrs x $90 = ' + fmtUsd(ops) },
+                { label: 'Firecrawl Cloud', value: fmtUsd(fc.monthlyUsd, 2), sub: fc.planName },
+                { label: 'Lowest Monthly TCO', value: fmtUsd(best.total, 2), sub: best.name, highlight: true },
+              ],
+              bars: rowsAll.map((o) => ({ label: o.name, value: o.total, display: fmtUsd(o.total, 2) + '/mo', winner: o === best })),
+              columns: ['Stack', 'Components / Plans', 'Hosting / Subscriptions', 'Ops Labor', 'Total Monthly', '12-Month TCO'],
+              rows: rowsAll.map((o) => [o.name, o.plan, fmtUsd(o.infra, 2), fmtUsd(o.labor, 2), fmtUsd(o.total, 2), fmtUsd(o.total * 12)])
+                .concat(parts.map((p) => {
+                  const one = calcRailway([p.r], null, 0, 'hobby');
+                  return ['  ↳ ' + p.name + ' (Railway usage)', p.r.vcpu + ' vCPU · ' + p.r.ram + ' GB RAM · ' + (p.r.disk || 0) + ' GB volume', fmtUsd(one.usage, 2), '—', '—', '—'];
+                })),
+            };
+          },
+        },
+        'make-com-pricing-calculator': {
+          presets: [
+            { label: 'Starter (5k credits)', values: { runs: 1000, steps: 5, tier: 'core', billing: 'annual' } },
+            { label: 'Growth (50k credits)', values: { runs: 10000, steps: 5, tier: 'core', billing: 'annual' } },
+            { label: 'Scale (200k credits)', values: { runs: 25000, steps: 8, tier: 'pro', billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'runs', label: 'Monthly Scenario Runs', type: 'range', min: 100, max: 100000, step: 100, default: 10000 },
+            { key: 'steps', label: 'Average Module Actions / Run (1 credit each)', type: 'range', min: 1, max: 30, step: 1, default: 5 },
+            { key: 'tier', label: 'Make Plan Tier', type: 'select', default: 'core', options: [{ value: 'core', label: 'Make Core (from $12/mo per 10k credits)' }, { value: 'pro', label: 'Make Pro (from $21/mo per 10k credits)' }, { value: 'teams', label: 'Make Teams (from $38/mo per 10k credits)' }] },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (~25% off)' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const credits = s.runs * s.steps;
+            const mk = calcMake(credits, s.tier, s.billing);
+            const mkMonthly = calcMake(credits, s.tier, 'monthly');
+            const mkAnnualBill = calcMake(credits, s.tier, 'annual');
+            const zp = calcZapier(credits, 'pro', s.billing);
+            const nc = calcN8nCloud(s.runs, s.billing);
+            const opts = [
+              { name: 'Make', plan: mk.planName, monthly: mk.monthlyUsd },
+              { name: 'Zapier Pro (same step volume as tasks)', plan: zp.planName, monthly: zp.monthlyUsd },
+              { name: 'n8n Cloud (per execution)', plan: nc.planName, monthly: nc.monthlyUsd },
+            ];
+            const best = opts.slice().sort((a, b) => a.monthly - b.monthly)[0];
+            return {
+              kpis: [
+                { label: 'Monthly Make Credits', value: fmtNum(credits), sub: fmtNum(s.runs) + ' runs x ' + s.steps + ' actions' },
+                { label: 'Make Monthly Cost', value: fmtUsd(mk.monthlyUsd, 2), sub: mk.planName + ' · ' + (s.billing === 'annual' ? 'annual billing' : 'monthly billing') },
+                { label: 'Make 12-Month Cost', value: fmtUsd(mk.monthlyUsd * 12, 2), sub: 'Annual billing saves ' + fmtUsd(Math.max(0, (mkMonthly.monthlyUsd - mkAnnualBill.monthlyUsd) * 12), 2) + '/yr vs monthly' },
+                { label: 'Cost / 1k Credits', value: fmtUsd(credits > 0 ? (mk.monthlyUsd / credits) * 1000 : 0, 2), sub: 'Lowest of the 3 options: ' + best.name, highlight: true },
+              ],
+              bars: opts.map((o) => ({ label: o.name + ' — ' + o.plan, value: o.monthly, display: fmtUsd(o.monthly, 2) + '/mo', winner: o === best })),
+              columns: ['Platform', 'Plan / Tier', 'Monthly Cost', '12-Month Cost', 'Cost / 1k Units'],
+              rows: opts.map((o) => [o.name, o.plan, fmtUsd(o.monthly, 2), fmtUsd(o.monthly * 12, 2), fmtUsd(credits > 0 ? (o.monthly / credits) * 1000 : 0, 2)])
+                .concat([['Make, monthly billing', mkMonthly.planName, fmtUsd(mkMonthly.monthlyUsd, 2), fmtUsd(mkMonthly.monthlyUsd * 12, 2), fmtUsd(credits > 0 ? (mkMonthly.monthlyUsd / credits) * 1000 : 0, 2)]]),
+            };
+          },
+        },
+
+        'railway-pricing-calculator': {
+          presets: [
+            { label: 'Hobby bot (0.25 vCPU)', values: { services: 1, vcpu: 0.25, ram: 0.5, disk: 1, egress: 5, plan: 'hobby' } },
+            { label: 'App + Postgres', values: { services: 2, vcpu: 0.5, ram: 1, disk: 5, egress: 20, plan: 'hobby' } },
+            { label: 'Production (3 services)', values: { services: 3, vcpu: 1, ram: 2, disk: 20, egress: 100, plan: 'pro' } },
+          ],
+          fields: [
+            { key: 'services', label: 'Number of Services (same average size)', type: 'range', min: 1, max: 10, step: 1, default: 2 },
+            { key: 'vcpu', label: 'Average Active vCPU per Service', type: 'range', min: 0.05, max: 8, step: 0.05, default: 0.5, format: (v) => v.toFixed(2) + ' vCPU' },
+            { key: 'ram', label: 'Average Memory per Service', type: 'range', min: 0.25, max: 16, step: 0.25, default: 1, format: (v) => v.toFixed(2) + ' GB' },
+            { key: 'disk', label: 'Volume Storage per Service', type: 'range', min: 0, max: 100, step: 1, default: 5, format: (v) => v + ' GB' },
+            { key: 'egress', label: 'Total Monthly Egress', type: 'range', min: 0, max: 1000, step: 5, default: 20, format: (v) => v + ' GB' },
+            { key: 'plan', label: 'Railway Plan', type: 'select', default: 'hobby', options: [{ value: 'hobby', label: 'Hobby ($5/mo minimum, incl. $5 usage)' }, { value: 'pro', label: 'Pro ($20/mo minimum, incl. $20 usage)' }] },
+          ],
+          compute: (s) => {
+            const list = [];
+            for (let i = 0; i < s.services; i++) list.push({ vcpu: s.vcpu, ram: s.ram, disk: s.disk });
+            const rw = calcRailway(list, null, s.egress, s.plan);
+            const other = calcRailway(list, null, s.egress, s.plan === 'pro' ? 'hobby' : 'pro');
+            const cheaper = rw.billed <= other.billed ? rw : other;
+            return {
+              kpis: [
+                { label: 'Measured Usage', value: fmtUsd(rw.usage, 2), sub: 'CPU ' + fmtUsd(rw.cpu, 2) + ' · RAM ' + fmtUsd(rw.mem, 2) + ' · Vol ' + fmtUsd(rw.vol, 2) + ' · Egress ' + fmtUsd(rw.egr, 2) },
+                { label: 'Railway Monthly Bill', value: fmtUsd(rw.billed, 2), sub: rw.planName },
+                { label: '12-Month Cost', value: fmtUsd(rw.billed * 12, 2), sub: s.services + ' service(s), 730-hour month' },
+                { label: 'Lower-Cost Plan', value: cheaper.planLabel, sub: fmtUsd(cheaper.billed, 2) + '/mo for this workload', highlight: true },
+              ],
+              bars: [
+                { label: 'CPU', value: rw.cpu, display: fmtUsd(rw.cpu, 2) },
+                { label: 'Memory', value: rw.mem, display: fmtUsd(rw.mem, 2) },
+                { label: 'Volumes', value: rw.vol, display: fmtUsd(rw.vol, 2) },
+                { label: 'Egress', value: rw.egr, display: fmtUsd(rw.egr, 2) },
+              ],
+              columns: ['Line Item', 'Basis', 'Monthly Cost'],
+              rows: [
+                ['CPU', s.services + ' x ' + s.vcpu.toFixed(2) + ' vCPU x $0.00000772/vCPU-s', fmtUsd(rw.cpu, 2)],
+                ['Memory', s.services + ' x ' + s.ram.toFixed(2) + ' GB x $0.00000386/GB-s', fmtUsd(rw.mem, 2)],
+                ['Volumes', s.services + ' x ' + s.disk + ' GB x $0.00000006/GB-s', fmtUsd(rw.vol, 2)],
+                ['Egress', s.egress + ' GB x $0.05/GB', fmtUsd(rw.egr, 2)],
+                ['Measured usage', 'Sum of usage line items', fmtUsd(rw.usage, 2)],
+                [rw.planLabel + ' billed', 'Greater of usage or plan minimum', fmtUsd(rw.billed, 2)],
+                [other.planLabel + ' billed', 'Greater of usage or plan minimum', fmtUsd(other.billed, 2)],
+              ],
+            };
+          },
+        },
+
+        'zapier-pricing-calculator': {
+          presets: [
+            { label: 'Starter (2k tasks)', values: { tasks: 2000, tier: 'pro', billing: 'annual' } },
+            { label: 'Growth (20k tasks)', values: { tasks: 20000, tier: 'pro', billing: 'annual' } },
+            { label: 'Scale (100k tasks)', values: { tasks: 100000, tier: 'team', billing: 'annual' } },
+          ],
+          fields: [
+            { key: 'tasks', label: 'Monthly Zapier Tasks', type: 'range', min: 100, max: 1000000, step: 100, default: 10000 },
+            { key: 'tier', label: 'Zapier Plan', type: 'select', default: 'pro', options: [{ value: 'pro', label: 'Zapier Professional' }, { value: 'team', label: 'Zapier Team' }] },
+            { key: 'billing', label: 'Billing Cycle', type: 'select', default: 'annual', options: [{ value: 'annual', label: 'Annual (~33% off)' }, { value: 'monthly', label: 'Monthly' }] },
+          ],
+          compute: (s) => {
+            const zp = calcZapier(s.tasks, s.tier, s.billing);
+            const zpM = calcZapier(s.tasks, s.tier, 'monthly');
+            const zpA = calcZapier(s.tasks, s.tier, 'annual');
+            const mk = calcMake(s.tasks, 'core', s.billing);
+            const runs = Math.max(1, Math.round(s.tasks / 5));
+            const nc = calcN8nCloud(runs, s.billing);
+            const opts = [
+              { name: 'Zapier', plan: zp.planName, monthly: zp.monthlyUsd },
+              { name: 'Make Core (1 credit per task-equivalent)', plan: mk.planName, monthly: mk.monthlyUsd },
+              { name: 'n8n Cloud (assumes 5 steps per execution)', plan: nc.planName, monthly: nc.monthlyUsd },
+            ];
+            const best = opts.slice().sort((a, b) => a.monthly - b.monthly)[0];
+            return {
+              kpis: [
+                { label: 'Monthly Tasks', value: fmtNum(s.tasks), sub: (s.tier === 'team' ? 'Team' : 'Professional') + ' · ' + (s.billing === 'annual' ? 'annual billing' : 'monthly billing') },
+                { label: 'Zapier Monthly Cost', value: fmtUsd(zp.monthlyUsd, 2), sub: zp.planName },
+                { label: 'Annual Billing Saves', value: fmtUsd(Math.max(0, (zpM.monthlyUsd - zpA.monthlyUsd) * 12), 2), sub: 'per year vs monthly billing' },
+                { label: 'Cost / 1k Tasks', value: fmtUsd(s.tasks > 0 ? (zp.monthlyUsd / s.tasks) * 1000 : 0, 2), sub: 'Lowest of the 3 options: ' + best.name, highlight: true },
+              ],
+              bars: opts.map((o) => ({ label: o.name + ' — ' + o.plan, value: o.monthly, display: fmtUsd(o.monthly, 2) + '/mo', winner: o === best })),
+              columns: ['Platform', 'Plan / Tier', 'Monthly Cost', '12-Month Cost', 'Cost / 1k Tasks'],
+              rows: opts.map((o) => [o.name, o.plan, fmtUsd(o.monthly, 2), fmtUsd(o.monthly * 12, 2), fmtUsd(s.tasks > 0 ? (o.monthly / s.tasks) * 1000 : 0, 2)])
+                .concat([['Zapier, monthly billing', zpM.planName, fmtUsd(zpM.monthlyUsd, 2), fmtUsd(zpM.monthlyUsd * 12, 2), fmtUsd(s.tasks > 0 ? (zpM.monthlyUsd / s.tasks) * 1000 : 0, 2)]]),
+            };
+          },
+        },
+      };
+
+      const activeConfig = configs[slug];
+      if (activeConfig) {
+        renderUI(activeConfig);
+      }
+    })();
+  </script> <div class="container" data-astro-cid-ik2he7dv> <aside class="kit-news" aria-labelledby="kit-news-title" data-kit-newsletter="10382458" data-astro-cid-ik2he7dv> <div class="kit-news-card" data-astro-cid-ik2he7dv> <div class="kit-news-copy" data-astro-cid-ik2he7dv> <p class="kit-news-eyebrow" data-astro-cid-ik2he7dv>Free 1-Page 2027 PDF + Email Alerts &middot; Optional</p> <h2 class="kit-news-title" id="kit-news-title" data-astro-cid-ik2he7dv>Free 1-Page PDF: 2027 AI, Automation &amp; SaaS Pricing Cheat Sheet + Price-Change Alerts</h2> <p class="kit-news-sub" data-astro-cid-ik2he7dv>Get our 1-page 2027 Make/Zapier/n8n &amp; LLM API pricing reference PDF plus free monthly alerts when vendors change tiers or billing models. Double opt-in; unsubscribe anytime.</p> </div> <form class="kit-news-form" action="https://app.kit.com/forms/10382458/subscriptions" method="post" data-astro-cid-ik2he7dv> <label class="kit-news-label" for="kit-news-email" data-astro-cid-ik2he7dv>Email address</label> <div class="kit-news-row" data-astro-cid-ik2he7dv> <input class="kit-news-input" id="kit-news-email" type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="you@example.com" required data-astro-cid-ik2he7dv> <button class="kit-news-btn" type="submit" data-astro-cid-ik2he7dv>Get Free PDF &amp; Alerts</button> </div> <p class="kit-news-note" data-astro-cid-ik2he7dv>Optional &mdash; every calculator stays free and ungated. We&rsquo;ll email you a confirmation link first. <a href="/privacy/" data-astro-cid-ik2he7dv>Privacy Policy</a></p> </form> </div> </aside> </div>  <section class="cc-next" aria-labelledby="cc-next-h" data-cc-next> <div class="cc-next-panel"> <p class="cc-next-eyebrow">Related Cane Capital Benchmarks</p> <h2 class="cc-next-title" id="cc-next-h">Next steps for your business</h2> <p class="cc-next-sub">Running software costs is one line of the budget. Free, primary-source benchmarks from sister Cane Capital indexes cover entity, hiring and operations.</p> <div class="cc-next-grid"> <a class="cc-next-card" href="https://entityfeeindex.com/?utm_source=stackcostindex&utm_medium=portfolio_stack&utm_campaign=next_steps&subid=stack_stackcostindex_to_entityfeeindex" data-portfolio-stack="stackcostindex_to_entityfeeindex"> <span class="cc-next-brand">EntityFeeIndex</span> <strong>Form or maintain your LLC</strong> <span class="cc-next-desc">Statutory LLC formation, foreign qualification and annual report fees for 15 states, with 5-year cost comparisons.</span> <span class="cc-next-go">Open entityfeeindex.com &rarr;</span> </a> <a class="cc-next-card" href="https://hirecostindex.com/?utm_source=stackcostindex&utm_medium=portfolio_stack&utm_campaign=next_steps&subid=stack_stackcostindex_to_hirecostindex" data-portfolio-stack="stackcostindex_to_hirecostindex"> <span class="cc-next-brand">HireCostIndex</span> <strong>Plan your first hire or payroll</strong> <span class="cc-next-desc">True employer cost of a hire by US state and country: FICA, FUTA, state unemployment and statutory contributions.</span> <span class="cc-next-go">Open hirecostindex.com &rarr;</span> </a> <a class="cc-next-card" href="https://contractorbondindex.com/?utm_source=stackcostindex&utm_medium=portfolio_stack&utm_campaign=next_steps&subid=stack_stackcostindex_to_contractorbondindex" data-portfolio-stack="stackcostindex_to_contractorbondindex"> <span class="cc-next-brand">ContractorBondIndex</span> <strong>Insure and bond a contracting business</strong> <span class="cc-next-desc">State contractor license fees, statutory bond amounts and typical general liability and workers' comp ranges.</span> <span class="cc-next-go">Open contractorbondindex.com &rarr;</span> </a> <a class="cc-next-card" href="https://fleetcostindex.com/?utm_source=stackcostindex&utm_medium=portfolio_stack&utm_campaign=next_steps&subid=stack_stackcostindex_to_fleetcostindex" data-portfolio-stack="stackcostindex_to_fleetcostindex"> <span class="cc-next-brand">FleetCostIndex</span> <strong>Start or run a trucking business</strong> <span class="cc-next-desc">DOT/MC authority startup costs, UCR fees, IFTA fuel tax rates and FMCSA insurance minimums.</span> <span class="cc-next-go">Open fleetcostindex.com &rarr;</span> </a> </div> <p class="cc-next-foot">All five indexes are operated by Cane Capital LLC and are free and ungated. Some pages on these sites contain affiliate links; see each site's <a href="/disclosure/">affiliate disclosure</a>.</p> </div> </section>   </main> <footer class="site-footer"> <div class="container"> <div class="footer-grid"> <div> <div class="footer-title">StackCostIndex</div> <p style="margin:0; line-height:1.5;">
+Ungated, primary-source TCO calculators and 2026 pricing benchmarks for AI workflow automation, voice agents, LLM APIs, and managed cloud hosting.
+</p> </div> <div> <div class="footer-title">Automation Calculators</div> <ul class="footer-links"> <li><a href="/make-vs-zapier-cost-calculator/">Make vs. Zapier</a></li> <li><a href="/make-vs-n8n-cost-calculator/">Make vs. n8n</a></li> <li><a href="/zapier-vs-n8n-cost-calculator/">Zapier vs. n8n</a></li> <li><a href="/workflow-automation-tco-calculator/">Workflow TCO</a></li> <li><a href="/agency-automation-margin-calculator/">Agency Margin</a></li> </ul> </div> <div> <div class="footer-title">Voice &amp; LLM APIs</div> <ul class="footer-links"> <li><a href="/elevenlabs-cost-calculator/">ElevenLabs Cost</a></li> <li><a href="/ai-voice-agent-per-minute-calculator/">Voice Agent $/Min</a></li> <li><a href="/ai-customer-support-voice-roi-calculator/">Support Voice ROI</a></li> <li><a href="/tts-api-pricing-calculator/">TTS &amp; STT API</a></li> <li><a href="/llm-workflow-token-cost-calculator/">LLM Token Cost</a></li> </ul> </div> <div> <div class="footer-title">Managed Cloud &amp; Legal</div> <ul class="footer-links"> <li><a href="/kinsta-vs-cloudways-cost-calculator/">Kinsta vs. Cloudways</a></li> <li><a href="/kinsta-vs-wp-engine-cost-calculator/">Kinsta vs. WP Engine</a></li> <li><a href="/cloudways-vs-wp-engine-cost-calculator/">Cloudways vs. WP Engine</a></li> <li><a href="/agency-hosting-reseller-margin-calculator/">Agency Hosting Margin</a></li> <li><a href="/about/">About</a> &middot; <a href="/terms/">Terms of Use</a></li> <li><a href="/privacy/">Privacy Policy</a></li> <li><a href="/disclosure/">Legal &amp; Affiliate Disclosure</a></li> <li><a href="/data/">Open Data</a> &middot; <a href="/embed/">Embed Calculator</a> &middot; <a href="/support/">Support</a> &middot; <a href="/updates/">Updates</a> &middot; <a href="/advertise/">Advertise / Partner</a> &middot; <a href="/feed.xml">RSS Feed</a></li> </ul> </div> </div> <nav class="cc-network" aria-label="Cane Capital Index Network" data-astro-cid-r74tscfh> <p class="cc-network-label" data-astro-cid-r74tscfh>Cane Capital Index Network</p> <ul class="cc-network-list" data-astro-cid-r74tscfh> <li data-astro-cid-r74tscfh><a href="https://entityfeeindex.com/" rel="noopener" data-astro-cid-r74tscfh><span class="cc-network-name" data-astro-cid-r74tscfh>EntityFeeIndex</span><span class="cc-network-desc" data-astro-cid-r74tscfh>50-State LLC &amp; Business Filing Fees</span></a></li> <li data-astro-cid-r74tscfh><a href="https://hirecostindex.com/" rel="noopener" data-astro-cid-r74tscfh><span class="cc-network-name" data-astro-cid-r74tscfh>HireCostIndex</span><span class="cc-network-desc" data-astro-cid-r74tscfh>US Payroll &amp; True Employee Cost</span></a></li> <li data-astro-cid-r74tscfh><a href="https://contractorbondindex.com/" rel="noopener" data-astro-cid-r74tscfh><span class="cc-network-name" data-astro-cid-r74tscfh>ContractorBondIndex</span><span class="cc-network-desc" data-astro-cid-r74tscfh>50-State Contractor License &amp; Bond Fees</span></a></li> <li data-astro-cid-r74tscfh><a href="https://fleetcostindex.com/" rel="noopener" data-astro-cid-r74tscfh><span class="cc-network-name" data-astro-cid-r74tscfh>FleetCostIndex</span><span class="cc-network-desc" data-astro-cid-r74tscfh>Trucking IFTA, UCR &amp; Fleet Costs</span></a></li> </ul> </nav>  <div class="footer-bottom"> <span>&copy; 2026 Cane Capital LLC. All rights reserved. Pricing datasets verified Dec 20, 2026.</span> <span>Independent benchmark tool &middot; <a href="/disclosure/">Affiliate Disclosure</a></span> <p class="legal-footnote" style="margin:.6rem 0 0;font-size:.76rem;line-height:1.55;opacity:.82;max-width:980px;">StackCostIndex&trade; is operated by Cane Capital LLC. All calculators, tables, and comparisons are informational estimates provided &ldquo;as is&rdquo; and are not legal, tax, financial, insurance, or regulatory advice. Partner links may earn Cane Capital LLC affiliate compensation at no extra cost to you. Third-party names and trademarks belong to their respective owners and are used for identification only. <a href="/terms/">Terms of Use</a> &middot; <a href="/privacy/">Privacy Policy</a> &middot; <a href="/disclosure/">Legal &amp; Affiliate Disclosure</a></p> </div> </div> </footer> <div class="cc-share-wrap" style="max-width:1160px;margin:0 auto;padding:0 20px;box-sizing:border-box"> <section class="cc-share" aria-label="Share this page" data-cc-share data-share-title="Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n"> <div class="cc-share-inner"> <div class="cc-share-label">Share this benchmark<small>Free, primary-source data from StackCostIndex</small></div> <div class="cc-share-btns"> <a class="cc-share-btn li" data-share="in" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fstackcostindex.com%2Fworkflow-automation-tco-calculator%2F" aria-label="Share on LinkedIn"> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a> <a class="cc-share-btn" data-share="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fstackcostindex.com%2Fworkflow-automation-tco-calculator%2F&text=Workflow%20Automation%20TCO%20Calculator%3A%20Make%20vs.%20Zapier%20vs.%20n8n" aria-label="Share on X"> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"></path></svg>X</a> <a class="cc-share-btn" data-share="email" href="mailto:?subject=Workflow%20Automation%20TCO%20Calculator%3A%20Make%20vs.%20Zapier%20vs.%20n8n&#38;body=https%3A%2F%2Fstackcostindex.com%2Fworkflow-automation-tco-calculator%2F" aria-label="Share by email"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</a> <button class="cc-share-btn" type="button" data-share="copy" data-url="https://stackcostindex.com/workflow-automation-tco-calculator/" aria-label="Copy link"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"></path></svg><span data-copy-label>Copy link</span></button> </div> </div> </section> </div> <script>
+    (function () {
+      document.querySelectorAll('[data-share="copy"]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var url = b.getAttribute('data-url') || location.href.split('#')[0];
+          var lbl = b.querySelector('[data-copy-label]');
+          var done = function () { lbl.textContent = 'Copied!'; setTimeout(function () { lbl.textContent = 'Copy link'; }, 2000); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+          else window.prompt('Copy this link:', url);
+        });
+      });
+    })();
+  </script>  <div class="m-cta" aria-label="Quick actions"> <a class="s" href="/#automation">Calculators</a> <a class="p" href="/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/" data-mcta-primary>See full matrix &rarr;</a> </div> <script>(function(){const mSel = ".cta-card";
+
+    (function(){
+      var bar=document.querySelector('.m-cta'); if(!bar) return;
+      document.body.classList.add('has-mcta');
+      var a=bar.querySelector('[data-mcta-primary]');
+      if(mSel){ var t=document.querySelector(mSel); if(t){ if(!t.id) t.id='partner-options'; a.setAttribute('href','#'+t.id); a.innerHTML='See partner options &darr;'; } }
+    })();
+  })();</script>  <script>
+    (function () {
+      try {
+        var KEY = 'cc_attrib';
+        var q = new URLSearchParams(location.search);
+        var clean = function (v) { return String(v || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 64); };
+        var store = null;
+        try { store = window.sessionStorage; } catch (e) { store = null; }
+        var saved = {};
+        try { saved = JSON.parse((store && store.getItem(KEY)) || '{}') || {}; } catch (e) { saved = {}; }
+        var inbound = clean(q.get('subid'));
+        var src = clean(q.get('utm_source'));
+        if (inbound) saved.subid = inbound;
+        if (src) saved.utm_source = src;
+        if ((inbound || src) && store) { try { store.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+        if (!saved.subid) return;
+        var apply = function () {
+          var links = document.querySelectorAll('a[data-partner], a[data-subid]');
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var u;
+            try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { continue; }
+            if (u.origin === location.origin) continue;
+            var p = u.searchParams.get('subid');
+            if (p !== null) { if (p.indexOf(saved.subid) === -1) u.searchParams.set('subid', p + '.' + saved.subid); }
+            else if (!u.searchParams.has('subId') && !u.searchParams.has('subid1') && !u.searchParams.has('aff_sub')) {
+              u.searchParams.set('cc_ref', saved.subid);
+            }
+            a.setAttribute('href', u.toString());
+            a.setAttribute('data-inbound-subid', saved.subid);
+          }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+      } catch (e) {}
+    })();
+  </script>  <script>
+    (function () {
+      var SEL = 'a[data-partner], a[data-vendor][rel~="sponsored"], a[href*="make.com/en/register"], a[href*="railway.com?referralCode"], a[href*="railway.app?referralCode"]';
+      var lastA = null, lastT = 0;
+      function partnerOf(a) {
+        var p = a.getAttribute('data-partner') || a.getAttribute('data-vendor');
+        if (p) return p;
+        var h = (a.getAttribute('href') || '').toLowerCase();
+        if (h.indexOf('make.com/en/register') !== -1) return 'make';
+        if (h.indexOf('railway.com?referralcode') !== -1 || h.indexOf('railway.app?referralcode') !== -1) return 'railway';
+        try { return new URL(a.href, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+      }
+      function fire(e) {
+        try {
+          var t = e.target;
+          if (t && t.nodeType === 3) t = t.parentNode;
+          var a = t && t.closest ? t.closest(SEL) : null;
+          if (!a) return;
+          var now = Date.now();
+          if (a === lastA && now - lastT < 800) return; // de-dupe pointerup + click on the same tap
+          lastA = a; lastT = now;
+          var partner = partnerOf(a);
+          window.uetq = window.uetq || [];
+          window.uetq.push('event', 'affiliate_click', {
+            event_category: 'outbound',
+            event_label: partner,
+            event_value: partner === 'make' ? 1 : 0
+          });
+          // Partner-specific events (Dec 21, 2026) so Make and Railway click-outs can be tracked as separate goals.
+          if (partner === 'make' || partner === 'railway') {
+            window.uetq.push('event', partner + '_affiliate_click', {
+              event_category: 'affiliate',
+              event_action: partner + '_affiliate_click',
+              event_label: a.href || location.pathname
+            });
+          }
+        } catch (err) {}
+      }
+      document.addEventListener('click', fire, true);
+      document.addEventListener('auxclick', function (e) { if (e.button === 1) fire(e); }, true);
+      document.addEventListener('contextmenu', fire, true);
+    })();
+  </script> <!-- Google Ads: outbound affiliate/partner link clicks -> gtag event "partner_affiliate_click" {partner_name, site}; also "conversion" once GOOGLE_ADS_PARTNER_CLICK_SEND_TO carries a label. Runs alongside the Microsoft UET click hooks and does not modify them. --> <script>
+    (function () {
+      var SITE = 'stackcostindex.com';
+      var SEL = 'a[data-affiliate], a[data-partner], a[data-vendor], a[rel~="sponsored"], a.quantum-surety-cta, a.doola-affiliate-cta, a[href*="crm.cfxfactor.com"], a[href*="paytruck.us"], a[href*="partner.samsara.com"], a[href*="make.com/en/register"], a[href*="railway.com?referralCode"], a[href*="railway.app?referralCode"]';
+      var SISTERS = ['hirecostindex.com', 'fleetcostindex.com', 'entityfeeindex.com', 'stackcostindex.com', 'contractorbondindex.com', 'cane.capital'];
+      var lastA = null, lastT = 0;
+      function partnerName(a) {
+        var p = a.getAttribute('data-affiliate') || a.getAttribute('data-partner') || a.getAttribute('data-vendor');
+        if (p) return p;
+        var h = (a.getAttribute('href') || '').toLowerCase();
+        if (h.indexOf('crm.cfxfactor.com') !== -1) return 'cfx-solutions';
+        if (h.indexOf('paytruck.us') !== -1) return 'paytruck';
+        if (h.indexOf('partner.samsara.com') !== -1) return 'samsara';
+        if (h.indexOf('make.com/en/register') !== -1) return 'make';
+        if (h.indexOf('railway.com?referralcode') !== -1 || h.indexOf('railway.app?referralcode') !== -1) return 'railway';
+        try { return new URL(a.href, location.href).hostname.replace(/^www\./, ''); } catch (e) { return 'unknown'; }
+      }
+      function isOutbound(a) {
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return false;
+        try {
+          var u = new URL(a.href, location.href);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+          var h = u.hostname.replace(/^www\./, '');
+          if (h === location.hostname.replace(/^www\./, '')) return false;
+          for (var i = 0; i < SISTERS.length; i++) { if (h === SISTERS[i]) return false; }
+          return true;
+        } catch (e) { return false; }
+      }
+      function fire(e) {
+        try {
+          var t = e.target;
+          if (t && t.nodeType === 3) t = t.parentNode;
+          var a = t && t.closest ? t.closest(SEL) : null;
+          if (!a || !isOutbound(a)) return;
+          var now = Date.now();
+          if (a === lastA && now - lastT < 800) return; // de-dupe pointerup + click on the same tap
+          lastA = a; lastT = now;
+          if (typeof window.gtag !== 'function') return;
+          var partner = partnerName(a);
+          window.gtag('event', 'partner_affiliate_click', {
+            partner_name: partner,
+            site: SITE,
+            link_url: a.href || a.getAttribute('href') || '',
+            page_path: location.pathname
+          });
+          var sendTo = window.GOOGLE_ADS_PARTNER_CLICK_SEND_TO || '';
+          var slash = sendTo.indexOf('/');
+          if (slash !== -1 && slash < sendTo.length - 1 && sendTo.indexOf('LABEL') === -1 && sendTo.indexOf('<') === -1) {
+            window.gtag('event', 'conversion', { send_to: sendTo, partner_name: partner, site: SITE });
+          }
+        } catch (err) {}
+      }
+      document.addEventListener('click', fire, true);
+      document.addEventListener('auxclick', function (e) { if (e.button === 1) fire(e); }, true);
+      document.addEventListener('contextmenu', fire, true);
+    })();
+  </script>  <script>
+    (function () {
+      try {
+        if (window.__ccClickAttr) return;
+        window.__ccClickAttr = true;
+        var COOKIE = 'cc_click_id', LS = 'cc_click_attr', MAX_AGE = 7776000;
+        var SISTERS = ['hirecostindex.com', 'contractorbondindex.com', 'entityfeeindex.com', 'stackcostindex.com', 'fleetcostindex.com', 'cane.capital'];
+        var EXCLUDE_HOSTS = ['gomotive.com']; // Motive returns 404 on /products/eld-compliance/ when any query string is added (verified 2026-12-25)
+        var PARTNER_SEL = 'a[data-affiliate], a[data-partner], a[data-vendor], a[rel~="sponsored"], a.quantum-surety-cta, a.doola-affiliate-cta, a[href*="crm.cfxfactor.com"], a[href*="paytruck.us"], a[href*="partner.samsara.com"], a[href*="make.com/en/register"], a[href*="railway.com?referralCode"], a[href*="railway.app?referralCode"], a[href*="timecamp.com/r/"], a[href*="portal.benefitx.com"], a[href*="startfleet.io"]';
+
+        function clean(v) { return String(v || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 200); }
+        function readCookie() {
+          try {
+            var m = document.cookie.match(/(?:^|;\s*)cc_click_id=([^;]*)/);
+            return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+          } catch (e) { return null; }
+        }
+        function readLS() {
+          try { return JSON.parse(window.localStorage.getItem(LS) || 'null'); } catch (e) { return null; }
+        }
+        function fresh(o) { return o && o.clickId && (!o.ts || (Date.now() - o.ts) < MAX_AGE * 1000); }
+        function save(o) {
+          var s = JSON.stringify(o);
+          try { document.cookie = COOKIE + '=' + encodeURIComponent(s) + '; path=/; max-age=' + MAX_AGE + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+          try { window.localStorage.setItem(LS, s); } catch (e) {}
+        }
+
+        var q = new URLSearchParams(location.search);
+        var ms = clean(q.get('msclkid')), gc = clean(q.get('gclid'));
+        var attr = null;
+        if (ms || gc) {
+          // Last non-empty click ID wins.
+          attr = { msclkid: ms, gclid: gc, clickId: ms || gc, clickSource: ms ? 'msclkid' : 'gclid', utm_campaign: clean(q.get('utm_campaign')), ts: Date.now() };
+          save(attr);
+        } else {
+          var ls = readLS(), ck = readCookie();
+          attr = fresh(ls) ? ls : (fresh(ck) ? ck : null);
+          // Keep cookie and localStorage in sync for the rest of the 90-day window.
+          if (attr && (!fresh(ls) || !fresh(ck))) save(attr);
+        }
+        var clickId = attr && attr.clickId ? clean(attr.clickId) : '';
+        if (!clickId) return; // Zero-impact rule: never touch any href without a stored click ID.
+
+        function hostOf(u) { return u.hostname.toLowerCase().replace(/^www\./, ''); }
+        function isSister(h) { for (var i = 0; i < SISTERS.length; i++) { if (h === SISTERS[i] || h.slice(-(SISTERS[i].length + 1)) === '.' + SISTERS[i]) return true; } return false; }
+        function endsWith(h, d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; }
+        function pageSlug() {
+          var p = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+          return clean(p.length ? p[p.length - 1] : 'home') || 'home';
+        }
+        function paramFor(u, a) {
+          var h = hostOf(u);
+          for (var i = 0; i < EXCLUDE_HOSTS.length; i++) { if (endsWith(h, EXCLUDE_HOSTS[i])) return null; }
+          if (endsWith(h, 'go2cloud.org')) return 'aff_sub';
+          if (endsWith(h, 'trackdesk.com') || (endsWith(h, 'handoff.ai') && u.searchParams.has('linkId'))) return 'external_cid';
+          if (endsWith(h, 'pxf.io') || endsWith(h, 'sjv.io') || endsWith(h, 'impact.com') || h.indexOf('impact.') === 0 || h.indexOf('.impact.') !== -1) return 'subId1';
+          if (endsWith(h, 'awin1.com')) return 'clickref';
+          var cj = ['anrdoezrs.net', 'dpbolvw.net', 'tkqlhce.com', 'jdoqocy.com', 'kqzyfj.com'];
+          for (var j = 0; j < cj.length; j++) { if (endsWith(h, cj[j])) return 'sid'; }
+          if (h === 'partner.samsara.com' || endsWith(h, 'partnerstack.com') || /^partners[a-z]*\./.test(u.hostname.toLowerCase())) return 'subid';
+          return 'subid'; // direct / Refersion / in-house partner links
+        }
+        function rewrite(a) {
+          try {
+            if (!a || !a.getAttribute) return;
+            var href = a.getAttribute('href');
+            if (!href || href.charAt(0) === '#') return;
+            var u;
+            try { u = new URL(a.href || href, location.href); } catch (e) { return; }
+            if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+            var h = hostOf(u);
+            if (h === location.hostname.toLowerCase().replace(/^www\./, '') || isSister(h)) return;
+            var isPartner = false;
+            try { isPartner = a.matches(PARTNER_SEL); } catch (e) {}
+            var network = endsWith(h, 'go2cloud.org') || endsWith(h, 'trackdesk.com') || endsWith(h, 'handoff.ai') || endsWith(h, 'pxf.io') || endsWith(h, 'sjv.io') || endsWith(h, 'impact.com') || endsWith(h, 'awin1.com') || h === 'partner.samsara.com';
+            if (!isPartner && !network) return;
+            var p = paramFor(u, a);
+            if (!p) return;
+            var changed = false;
+            if (u.searchParams.get(p) !== clickId) { u.searchParams.set(p, clickId); changed = true; }
+            if (p === 'aff_sub' && !u.searchParams.has('aff_sub2')) { u.searchParams.set('aff_sub2', pageSlug()); changed = true; }
+            if (changed) {
+              a.setAttribute('href', u.toString());
+              a.setAttribute('data-cc-click-id', clickId);
+            }
+          } catch (e) {}
+        }
+        function rewriteAll() {
+          var links = document.querySelectorAll('a[href]');
+          for (var i = 0; i < links.length; i++) rewrite(links[i]);
+        }
+        function onInteract(e) {
+          try {
+            var t = e.target;
+            if (t && t.nodeType === 3) t = t.parentNode;
+            var a = t && t.closest ? t.closest('a[href]') : null;
+            if (a) rewrite(a);
+          } catch (err) {}
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rewriteAll); else rewriteAll();
+        window.addEventListener('load', rewriteAll);
+        document.addEventListener('pointerdown', onInteract, true);
+        document.addEventListener('mousedown', onInteract, true);
+        document.addEventListener('touchstart', onInteract, true);
+        document.addEventListener('click', onInteract, true);
+        document.addEventListener('auxclick', onInteract, true);
+        document.addEventListener('contextmenu', onInteract, true);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Enter') onInteract(e); }, true);
+      } catch (e) {}
+    })();
+  </script> </body> </html>

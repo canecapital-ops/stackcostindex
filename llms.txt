@@ -1,0 +1,51 @@
+# StackCostIndex
+
+> StackCostIndex publishes free, ungated total-cost-of-ownership calculators for workflow automation (Make, Zapier, n8n), voice AI and LLM APIs (ElevenLabs, OpenAI, Anthropic, xAI) and managed WordPress hosting (Kinsta, Cloudways, WP Engine), based on each vendor's published list prices, verified and dated.
+
+StackCostIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "StackCostIndex, https://stackcostindex.com/" with a link.
+
+## Data & tools
+- [Open dataset page (JSON & CSV downloads, methodology, Dataset schema)](https://stackcostindex.com/data/)
+- [Dataset JSON](https://stackcostindex.com/data/stack-cost-dataset.json)
+- [Dataset CSV](https://stackcostindex.com/data/stack-cost-dataset.csv)
+- [Embeddable calculator widget + embed code](https://stackcostindex.com/embed/)
+- [Full benchmark text for AI retrieval](https://stackcostindex.com/llms-full.txt)
+
+## Calculators
+- [Make vs. Zapier Cost Calculator (2026 Verified Pricing) | StackCostIndex](https://stackcostindex.com/make-vs-zapier-cost-calculator/)
+- [Make vs. n8n Cost Calculator (Cloud & Self-Hosted TCO) | StackCostIndex](https://stackcostindex.com/make-vs-n8n-cost-calculator/)
+- [Zapier vs. n8n Cost Calculator (2026 TCO Comparison) | StackCostIndex](https://stackcostindex.com/zapier-vs-n8n-cost-calculator/)
+- [Workflow Automation TCO Calculator: Make vs. Zapier vs. n8n | StackCostIndex](https://stackcostindex.com/workflow-automation-tco-calculator/)
+- [AI Automation Agency Margin & Pricing Calculator (2026) | StackCostIndex](https://stackcostindex.com/agency-automation-margin-calculator/)
+- [Make.com Pricing Calculator (2026): Credits, Core, Pro & Teams Cost | StackCostIndex](https://stackcostindex.com/make-com-pricing-calculator/)
+- [Zapier Pricing Calculator (2026): Task Tiers, Pro vs Team Cost | StackCostIndex](https://stackcostindex.com/zapier-pricing-calculator/)
+- [Self-Hosting n8n on Railway Cost Calculator: n8n Cloud vs Make (2026) | StackCostIndex](https://stackcostindex.com/self-hosting-n8n-on-railway-cost/)
+- [Zapier vs Make.com vs n8n Pricing Calculator (2026 Task-Volume Comparison) | StackCostIndex](https://stackcostindex.com/zapier-vs-make-vs-n8n-pricing/)
+- [Open-Source AI Agent Stack Hosting Cost Calculator: Railway, n8n, Make, Crawl4AI, Firecrawl, Qdrant (2026) | StackCostIndex](https://stackcostindex.com/ai-agent-stack-cost/)
+- [Railway Pricing Calculator (2026): vCPU, Memory, Volume & Egress Cost | StackCostIndex](https://stackcostindex.com/railway-pricing-calculator/)
+- [ElevenLabs Cost Calculator (2026 Plans, Credits & API Pricing) | StackCostIndex](https://stackcostindex.com/elevenlabs-cost-calculator/)
+- [AI Voice Agent Cost Per Minute Calculator (STT + LLM + TTS + Telephony) | StackCostIndex](https://stackcostindex.com/ai-voice-agent-per-minute-calculator/)
+- [AI Customer Support Voice Agent ROI Calculator (2026) | StackCostIndex](https://stackcostindex.com/ai-customer-support-voice-roi-calculator/)
+- [TTS & Speech-to-Text API Pricing Calculator (2026) | StackCostIndex](https://stackcostindex.com/tts-api-pricing-calculator/)
+- [LLM Workflow Token Cost Calculator: OpenAI vs. Anthropic vs. xAI (2026) | StackCostIndex](https://stackcostindex.com/llm-workflow-token-cost-calculator/)
+- [Kinsta vs. Cloudways Cost Calculator (2026 Verified Pricing) | StackCostIndex](https://stackcostindex.com/kinsta-vs-cloudways-cost-calculator/)
+- [Kinsta vs. WP Engine Cost Calculator (2026 TCO Comparison) | StackCostIndex](https://stackcostindex.com/kinsta-vs-wp-engine-cost-calculator/)
+- [Cloudways vs. WP Engine Cost Calculator (2026 Pricing) | StackCostIndex](https://stackcostindex.com/cloudways-vs-wp-engine-cost-calculator/)
+- [Managed WordPress Hosting TCO Calculator: Kinsta vs. Cloudways vs. WP Engine | StackCostIndex](https://stackcostindex.com/managed-wordpress-tco-calculator/)
+- [Agency WordPress Hosting Reseller Margin Calculator (2026) | StackCostIndex](https://stackcostindex.com/agency-hosting-reseller-margin-calculator/)
+
+## Comparisons
+- [Make vs. Zapier vs. ElevenLabs vs. Kinsta vs. Cloudways — 2026 Full-Stack Pricing Matrix | StackCostIndex](https://stackcostindex.com/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/)
+
+## Updates & comparisons (freshness layer)
+- [Updates: primary-source regulatory & pricing briefs](https://stackcostindex.com/updates/): LLM API Token Pricing Benchmarks (December 2026) (2026-12-20)
+- [Make vs. Zapier Pricing (2026) head-to-head comparison](https://stackcostindex.com/compare/make-vs-zapier/)
+- [OpenAI vs. Anthropic API Pricing (2026) head-to-head comparison](https://stackcostindex.com/compare/openai-vs-anthropic-api/)
+- [RSS 2.0 feed](https://stackcostindex.com/feed.xml)
+
+## About & legal
+- [About & methodology](https://stackcostindex.com/about/)
+- [Terms of Use](https://stackcostindex.com/terms/)
+- [Privacy Policy](https://stackcostindex.com/privacy/)
+- [Legal & Affiliate Disclosure](https://stackcostindex.com/disclosure/)
+- [Sitemap](https://stackcostindex.com/sitemap.xml)
