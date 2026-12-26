@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import catalog from '../../data/calculators/catalog.json';
 import { SITE_URL } from '../lib/schema';
 
+// /embed/ is intentionally excluded: it is noindex,follow (iframe embed widget), and listing it
+// in sitemap.xml triggers Search Console "Submitted URL marked 'noindex'" errors.
 export const GET: APIRoute = () => {
   const staticPaths = [
     '/',
@@ -13,7 +15,6 @@ export const GET: APIRoute = () => {
     '/data/', '/compare/make-vs-zapier/', '/compare/openai-vs-anthropic-api/',
     '/compare/n8n-cloud-vs-self-hosted-railway/',
     '/compare/openai-vs-anthropic-vs-grok-api-pricing/', '/updates/', '/advertise/',
-    '/embed/',
   ];
   const calcPaths = catalog.calculators.map((c) => `/${c.slug}/`);
   const all = [...staticPaths, ...calcPaths];
