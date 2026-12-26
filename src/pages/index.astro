@@ -48,7 +48,7 @@ const hostCalcs = catalog.calculators.filter((c) => c.category === 'hosting');
           <span style="font-size:0.8rem; color:var(--ink-muted);">Live verified Dec 20, 2026 rate cards</span>
         </div>
 
-        <div class="tab-bar" role="tablist">
+        <div class="tab-bar" role="group" aria-label="Stack TCO switcher">
           <button type="button" class="tab-btn active" data-tab="auto">1. Automation TCO</button>
           <button type="button" class="tab-btn" data-tab="voice">2. Voice Agent $/Min</button>
           <button type="button" class="tab-btn" data-tab="cloud">3. Managed Cloud TCO</button>
