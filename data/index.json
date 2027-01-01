@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "name": "StackCostIndex",
+  "url": "https://stackcostindex.com/",
+  "publisher": {
+    "name": "Cane Capital LLC"
+  },
+  "description": "AI, automation, voice and managed cloud pricing benchmarks. Free, ungated, primary-source data with official source URLs and last-verified dates.",
+  "lastVerified": "2026-12-20",
+  "datasets": [
+    {
+      "name": "StackCostIndex AI, Automation & Cloud Pricing Dataset",
+      "recordCount": 417,
+      "dateModified": "2026-12-20",
+      "landingPage": "https://stackcostindex.com/data/",
+      "endpoints": [
+        {
+          "url": "https://stackcostindex.com/data/stack-cost-dataset.json",
+          "format": "application/json"
+        },
+        {
+          "url": "https://stackcostindex.com/data/stack-cost-dataset.csv",
+          "format": "text/csv"
+        }
+      ],
+      "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use."
+    }
+  ],
+  "calculators": [
+    "https://stackcostindex.com/make-vs-zapier-cost-calculator/",
+    "https://stackcostindex.com/make-vs-n8n-cost-calculator/",
+    "https://stackcostindex.com/zapier-vs-n8n-cost-calculator/",
+    "https://stackcostindex.com/workflow-automation-tco-calculator/",
+    "https://stackcostindex.com/agency-automation-margin-calculator/",
+    "https://stackcostindex.com/make-com-pricing-calculator/",
+    "https://stackcostindex.com/zapier-pricing-calculator/",
+    "https://stackcostindex.com/elevenlabs-cost-calculator/",
+    "https://stackcostindex.com/ai-voice-agent-per-minute-calculator/",
+    "https://stackcostindex.com/ai-customer-support-voice-roi-calculator/",
+    "https://stackcostindex.com/tts-api-pricing-calculator/",
+    "https://stackcostindex.com/llm-workflow-token-cost-calculator/",
+    "https://stackcostindex.com/kinsta-vs-cloudways-cost-calculator/",
+    "https://stackcostindex.com/kinsta-vs-wp-engine-cost-calculator/",
+    "https://stackcostindex.com/cloudways-vs-wp-engine-cost-calculator/",
+    "https://stackcostindex.com/managed-wordpress-tco-calculator/",
+    "https://stackcostindex.com/agency-hosting-reseller-margin-calculator/",
+    "https://stackcostindex.com/railway-pricing-calculator/"
+  ],
+  "comparisons": [
+    "https://stackcostindex.com/compare/make-vs-zapier-vs-elevenlabs-vs-kinsta-vs-cloudways/"
+  ],
+  "discovery": {
+    "sitemap": "https://stackcostindex.com/sitemap.xml",
+    "robots": "https://stackcostindex.com/robots.txt",
+    "llmsTxt": "https://stackcostindex.com/llms.txt",
+    "llmsFullTxt": "https://stackcostindex.com/llms-full.txt",
+    "dataCatalog": "https://stackcostindex.com/data/index.json",
+    "agentManifest": "https://stackcostindex.com/.well-known/agent-manifest.json",
+    "embeddableWidget": "https://stackcostindex.com/embed/",
+    "manifest": "https://stackcostindex.com/manifest.webmanifest"
+  },
+  "pages": {
+    "about": "https://stackcostindex.com/about/",
+    "terms": "https://stackcostindex.com/terms/",
+    "privacy": "https://stackcostindex.com/privacy/",
+    "disclosure": "https://stackcostindex.com/disclosure/"
+  },
+  "usage": "Quote and cite with attribution to StackCostIndex and a link. See https://stackcostindex.com/terms/ for terms, including restrictions on commercial cloning and bulk scraping.",
+  "contact": "https://stackcostindex.com/about/"
+}
